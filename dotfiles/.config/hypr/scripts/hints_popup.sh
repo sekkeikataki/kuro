@@ -2,7 +2,7 @@
 # ==============================================================================
 # Script: hints_popup.sh
 # Purpose: Displays a Rofi popup containing beginner hints and keybinds.
-#          Designed to replicate the JaKooLit hints system.
+#          Designed for the Elite Black/Red Theme.
 # Dependencies: rofi-wayland
 # ==============================================================================
 
