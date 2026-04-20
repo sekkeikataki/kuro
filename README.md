@@ -1,6 +1,8 @@
 # Elite Black/Red Hyprland Configuration
 
-A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, inspired by modern minimal designs.
+A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, inspired by modern minimal designs. This setup is built for performance, aesthetics, and ease of use.
+
+---
 
 ## 🚀 Quick Installation
 
@@ -20,59 +22,76 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
    ```
 3. **Follow the prompts**: The script will install dependencies and deploy configurations safely (with backups).
 
-### Post-Installation
-- **Monitors**: Open `~/.config/hypr/hyprland.conf` and adjust the `monitor` lines to match your specific hardware.
-- **Keybinds**: Press `SUPER + H` to view basic hints or `SUPER + SHIFT + K` for a full searchable keybind list.
+---
+
+## 🛠️ Components & Architecture
+
+| Component | Tool | Rationale & Feature |
+| :--- | :--- | :--- |
+| **Window Manager** | **Hyprland** | Dynamic tiling with GPU-accelerated animations and smart gaps. |
+| **Status Bar** | **Waybar** | Features custom modules for Network, CPU, RAM, Battery, and Media. |
+| **App Launcher** | **Rofi** | Custom carbon-themed drun, window, and script menus. |
+| **Notifications** | **SwayNC** | High-contrast red notifications with an integrated action center. |
+| **Power Menu** | **wlogout** | Elegant full-screen overlay for session management. |
+| **Terminal** | **Alacritty** | Blazing fast terminal with JetBrains Mono Nerd Font integration. |
+| **Wallpapers** | **swww** | Hardware-accelerated wallpaper daemon with smooth fade transitions. |
+| **Clipboard** | **cliphist** | Persistent clipboard that handles both text and images. |
 
 ---
 
-## 🛠️ Components & Why They're Used
+## 🎨 Design Philosophy
+- **Colors**: Deep Black (`#000000`) background with Vibrant Red (`#FF0000`) accents.
+- **Typography**: `JetBrains Mono Nerd Font` for consistent, readable iconography and text.
+- **Opacity**: Active windows are 100% opaque, while inactive windows and UI elements use a subtle 80-90% transparency with background blur.
+- **Animations**: Snap-to-position windows and smooth workspace cross-fades.
 
-| Component | Tool | Purpose & Rationale |
-| :--- | :--- | :--- |
-| **Window Manager** | **Hyprland** | A dynamic tiling Wayland compositor that provides smooth animations and highly customizable window rules. |
-| **Status Bar** | **Waybar** | Chosen for its extreme flexibility and low resource usage. It provides real-time system monitoring (CPU, RAM, Battery, Network). |
-| **App Launcher** | **Rofi** | A themed application and window switcher. We use the `rofi-wayland` fork for native Wayland support and custom carbon-red aesthetics. |
-| **Notifications** | **SwayNC** | A notification daemon with a built-in control center, allowing you to manage "Do Not Disturb" and clear notifications with a modern UI. |
-| **Power Menu** | **wlogout** | Provides a visually appealing, full-screen logout/shutdown menu with custom red-accented icons. |
-| **Terminal** | **Alacritty** | A cross-platform, GPU-accelerated terminal emulator focused on performance and simplicity. |
-| **Wallpapers** | **swww** | A specialized Wayland wallpaper daemon that supports smooth transition effects and animated GIF wallpapers. |
-| **Clipboard** | **cliphist** | Used to maintain a persistent clipboard history that is searchable via Rofi (`SUPER + V`). |
-| **Screenshots** | **Grim/Slurp** | The industry standard for Wayland; `Grim` captures the pixels while `Slurp` allows you to select specific areas of the screen. |
+---
+
+## 📜 Custom Scripts & Automation
+
+This configuration includes a suite of custom scripts located in `~/.config/hypr/scripts/` and `~/.config/rofi/scripts/`:
+
+### Hyprland Utilities
+- **`battery_monitor.sh`**: Background daemon that sends urgent notifications when battery levels drop below 15% or reach 100%.
+- **`media_osd.sh`**: A custom On-Screen Display widget for volume and brightness controls, providing visual feedback without a heavy status bar update.
+- **`screenshot_tool.sh`**: Automated screen capture. Fullscreen (`SUPER+S`) or region selection (`SUPER+SHIFT+S`). Images are saved to `~/Pictures/Screenshots/`.
+- **`hints_popup.sh`**: A quick-start guide that displays essential shortcuts in a themed popup.
+
+### Rofi Menus
+- **`wallpaper_select.sh`**: A visual menu to browse and apply wallpapers from your library.
+- **`network_manager.sh`**: A complete Rofi interface for `nmcli` to connect to Wi-Fi and toggle Ethernet.
+- **`keybinds.sh`**: A searchable database of every shortcut defined in your `hyprland.conf`.
+- **`throttled_launcher.sh`**: A specialized launcher that uses `trickle` to limit the bandwidth of specific applications on startup.
 
 ---
 
 ## ⌨️ Key Bindings (SUPER = Win key)
 
-### System Controls
-- `SUPER + Return` : Open Alacritty Terminal
-- `SUPER + Q` : Close active window
-- `SUPER + SHIFT + Q` : Open Logout Menu (wlogout)
-- `SUPER + D` or `SUPER + Space` : Application Launcher (Rofi)
-- `SUPER + Tab` : Window Switcher
-- `SUPER + F` : Toggle Fullscreen
-- `SUPER + SHIFT + F` : Toggle Fullscreen (Global)
-
-### Productivity & Tools
-- `SUPER + W` : Wallpaper Selector (Themed menu)
-- `SUPER + V` : Clipboard History (Searchable via Rofi)
-- `SUPER + S` : Screenshot (Full Screen)
-- `SUPER + SHIFT + S` : Screenshot (Area Select)
-- `SUPER + H` : Show Keybind Hints Popup
-- `SUPER + SHIFT + K` : Full Keybind Search Menu
-
-### Navigation & Workspaces
-- `SUPER + Arrow Keys` : Change focus (Left, Right, Up, Down)
-- `SUPER + [1-0]` : Switch to Workspace 1-10
-- `SUPER + SHIFT + [1-0]` : Move Window to Workspace 1-10
+| Shortcut | Action |
+| :--- | :--- |
+| `SUPER + Return` | Open Terminal (Alacritty) |
+| `SUPER + Q` | Close Active Window |
+| `SUPER + SHIFT + Q` | Power/Session Menu (wlogout) |
+| `SUPER + Space` | Application Launcher (Rofi) |
+| `SUPER + Tab` | Active Window Switcher |
+| `SUPER + F` | Toggle Fullscreen |
+| `SUPER + W` | Change Wallpaper |
+| `SUPER + V` | Clipboard History Manager |
+| `SUPER + S` | Screenshot (Fullscreen) |
+| `SUPER + SHIFT + S` | Screenshot (Select Area) |
+| `SUPER + H` | Keybind Hints |
+| `SUPER + SHIFT + K` | Search All Keybinds |
+| `SUPER + Arrow Keys` | Move Focus |
+| `SUPER + [0-9]` | Switch Workspaces |
 
 ---
 
-## 🤖 Automated Updates
+## 🤖 Automated Sync & Maintenance
 This repository is managed by **Antigravity AI**.
-- To push latest changes: Simply say **"push"**.
-- Antigravity will automatically sanitize all files and check for security leaks before every update.
+- **The "Push" Command**: Simply say **"push"** in our conversation.
+- **Security Check**: Antigravity automatically runs a `security_check` to ensure no sensitive paths or keys are pushed.
+- **Sanitization**: All absolute paths (e.g., `/home/username`) are automatically converted to `~` before release.
 
 ## Credits
-- Based on JaKooLit's Hyprland Dots architecture.
-- Themes and scripts optimized by Antigravity AI.
+- **JaKooLit**: For the foundational Hyprland Dots architecture.
+- **Antigravity AI**: For the theme optimization and automation logic.
