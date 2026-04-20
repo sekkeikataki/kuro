@@ -6,6 +6,10 @@
 *.pem
 *.session
 
+# Exclude internal automation
+release_sync.sh
+*_sync.sh
+
 # Exclude large/cache files
 .cache/
 *.log
