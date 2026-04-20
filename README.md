@@ -4,6 +4,16 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
 
 ---
 
+## ✨ Premium Features
+- **Smart Installer**: Detects your AUR helper (`yay`/`paru`) and handles all dependencies automatically.
+- **Intelligent Backups**: Every installation automatically creates date-stamped backups of your existing `~/.config/` files.
+- **Dynamic Theming**: Pre-configured "Elite Carbon" themes for Rofi, Waybar, and Alacritty.
+- **Bandwidth Control**: Integrated `trickle` support for launching apps with data-saving limits.
+- **Optimized Workflow**: Searchable clipboard, searchable keybinds, and quick-access network management.
+- **AI-Managed Release**: Built-in scripts for secure, sanitized updates to your personal repository.
+
+---
+
 ## 🚀 Quick Installation
 
 ### Prerequisites
