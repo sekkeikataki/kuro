@@ -1,17 +1,23 @@
 [
     {
-        "output": "DP-2",
+        // --- Main Bar Configuration ---
         "name": "top-bar",
-        "layer": "top",
-        "position": "top",
-        "mod": "dock",
-        "exclusive": true,
-        "passthrough": false,
-        "gtk-layer-shell": true,
-        "height": 40,
+        "layer": "top",             // Display on top of windows
+        "position": "top",          // Bar position
+        "mod": "dock",              // Act as a system dock
+        "exclusive": true,          // Reserve space for the bar
+        "passthrough": false,       // Don't pass clicks through the bar
+        "gtk-layer-shell": true,    // Use GTK layer shell for better Wayland support
+        "height": 40,               // Bar height in pixels
+
+        // --- Module Layout ---
         "modules-left": ["clock", "custom/launcher"],
         "modules-center": ["hyprland/workspaces"],
-        "modules-right": ["tray", "network", "pulseaudio", "custom/power"],
+        "modules-right": ["tray", "network", "pulseaudio", "battery", "custom/power"],
+
+        // --- Module Definitions ---
+
+        // Network: Shows Wi-Fi/Ethernet status and bandwidth
         "network": {
             "format-wifi": " {bandwidthDownBytes}",
             "format-ethernet": "󰈀 {bandwidthDownBytes}",
@@ -20,6 +26,8 @@
             "on-click": "~/.config/rofi/scripts/network_manager.sh",
             "tooltip-format": "󰈀 {ifname} via {gwaddr}\n󰊗 {bandwidthUpBits} 󰊖 {bandwidthDownBits}"
         },
+
+        // Workspaces: Shows your active/inactive Hyprland workspaces
         "hyprland/workspaces": {
             "format": "{icon}",
             "on-click": "activate",
@@ -29,10 +37,14 @@
                 "active": "", "default": ""
             }
         },
+
+        // Clock: Shows current time and date
         "clock": {
             "format": " {:%H:%M}",
             "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
         },
+
+        // Audio: Controls volume and shows output device
         "pulseaudio": {
             "format": "{icon} {volume}%",
             "format-muted": "󰝟 Muted",
@@ -47,6 +59,8 @@
             },
             "on-click": "pavucontrol"
         },
+
+        // Battery: Shows capacity and charging status
         "battery": {
             "states": { "warning": 30, "critical": 15 },
             "format": "{icon} {capacity}%",
@@ -55,70 +69,15 @@
             "format-alt": "{icon} {time}",
             "format-icons": ["", "", "", "", ""]
         },
+
+        // Custom Launcher: Opens the Rofi app menu
         "custom/launcher": {
             "format": "󰣇",
             "on-click": "rofi -show drun",
             "tooltip": false
         },
-        "custom/power": {
-            "format": "",
-            "on-click": "wlogout",
-            "tooltip": false
-        }
-    },
-    {
-        "output": "HDMI-A-1",
-        "name": "top-bar-1080p",
-        "layer": "top",
-        "position": "top",
-        "mod": "dock",
-        "exclusive": true,
-        "passthrough": false,
-        "gtk-layer-shell": true,
-        "height": 30,
-        "modules-left": ["clock", "custom/launcher"],
-        "modules-center": ["hyprland/workspaces"],
-        "modules-right": ["tray", "pulseaudio", "battery", "custom/power"],
-        "hyprland/workspaces": {
-            "format": "{icon}",
-            "on-click": "activate",
-            "format-icons": {
-                "1": "❶", "2": "❷", "3": "❸", "4": "❹", "5": "❺",
-                "6": "❻", "7": "❼", "8": "❽", "9": "❾", "10": "❿",
-                "active": "", "default": ""
-            }
-        },
-        "clock": {
-            "format": " {:%H:%M}",
-            "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
-        },
-        "pulseaudio": {
-            "format": "{icon} {volume}%",
-            "format-muted": "󰝟 Muted",
-            "format-icons": {
-                "headphone": "󰋋",
-                "hands-free": "󰋋",
-                "headset": "󰋋",
-                "phone": "",
-                "portable": "",
-                "car": "",
-                "default": ["󰕿", "󰖀", "󰕾"]
-            },
-            "on-click": "pavucontrol"
-        },
-        "battery": {
-            "states": { "warning": 30, "critical": 15 },
-            "format": "{icon} {capacity}%",
-            "format-charging": " {capacity}%",
-            "format-plugged": " {capacity}%",
-            "format-alt": "{icon} {time}",
-            "format-icons": ["", "", "", "", ""]
-        },
-        "custom/launcher": {
-            "format": "󰣇",
-            "on-click": "rofi -show drun",
-            "tooltip": false
-        },
+
+        // Custom Power: Opens the Logout menu
         "custom/power": {
             "format": "",
             "on-click": "wlogout",

@@ -1,110 +1,116 @@
 #!/bin/bash
+# ==============================================================================
+# Automated Release Sync Script
+# Purpose: This script takes your local configs, hides your personal data,
+#          and pushes them to your public/private GitHub repository.
+# ==============================================================================
 
-# --- Automated Release Sync Script ---
-# This script automates the process of sanitizing local configs and pushing them to the release repo.
+# --- Path Configuration ---
+RELEASE_DIR="$HOME/hyprland-config-release"  # Where your GitHub repo is located
+DOTFILES_DIR="$RELEASE_DIR/dotfiles/.config" # Where configs are stored in the repo
+SOURCE_DIR="$HOME/.config"                   # Where your actual system configs live
 
-RELEASE_DIR="$HOME/hyprland-config-release"
-DOTFILES_DIR="$RELEASE_DIR/dotfiles/.config"
-SOURCE_DIR="$HOME/.config"
-# Note: You can set GITHUB_TOKEN in your environment or pass it as an argument
+# GitHub Authentication (uses a Personal Access Token)
 PAT="${1:-$GITHUB_TOKEN}"
 
-# --- Colors ---
+# --- Color Definitions ---
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m'
 
-# --- Functions ---
+# --- Utility Functions ---
 print_info() { echo -e "${BLUE}INFO: $1${NC}"; }
 print_success() { echo -e "${GREEN}SUCCESS: $1${NC}"; }
 print_error() { echo -e "${RED}ERROR: $1${NC}"; }
 print_warning() { echo -e "${YELLOW}WARNING: $1${NC}"; }
 
-# --- Sanitization & Sync ---
+# --- Step 1: Sync & Sanitization ---
+# This part copies your configs and replaces your username with '~' for privacy.
 sync_configs() {
-    print_info "Syncing and sanitizing configurations..."
+    print_info "Starting synchronization and sanitization..."
     
     COMPONENTS=("hypr" "rofi" "waybar" "swaync" "wlogout")
-    
     mkdir -p "$DOTFILES_DIR"
     
     for COMP in "${COMPONENTS[@]}"; do
         if [ -d "$SOURCE_DIR/$COMP" ]; then
-            # Sync to release dir
+            # 1. Clear the old version in the repo
             rm -rf "$DOTFILES_DIR/$COMP"
+            # 2. Copy the fresh version from your system
             cp -r "$SOURCE_DIR/$COMP" "$DOTFILES_DIR/"
             
-            # Sanitize wlogout paths specifically
-            if [ "$COMP" == "wlogout" ]; then
-                [ -f "$DOTFILES_DIR/wlogout/style.css" ] && sed -i "s|$HOME/|~/|g" "$DOTFILES_DIR/wlogout/style.css"
-            fi
-            
-            # General sanitization (replace user home with ~)
+            # 3. Privacy Scan: Replace '/home/yourname/' with '~/' in all files.
+            # This makes sure people can use the config without having your exact username.
             find "$DOTFILES_DIR/$COMP" -type f -not -path '*/.*' -exec sed -i "s|$HOME/|~/|g" {} + 2>/dev/null
         fi
     done
-    print_success "Sync and sanitization complete."
+    print_success "Configs have been synced and anonymized."
 }
 
-# --- Security Check ---
+# --- Step 2: Security Audit ---
+# This part scans the files for anything that looks like a password or personal name.
 security_check() {
-    print_info "Running security scan..."
-    # Check for hardcoded username (excluding .git and README)
+    print_info "Running a security scan to prevent leaks..."
+    
+    # 1. Search for your system username
     USER_NAME=$(whoami)
     LEAKS=$(grep -rI "$USER_NAME" "$RELEASE_DIR" --exclude-dir=".git" --exclude="README.md" --exclude="setup.sh" --exclude="release_sync.sh")
     if [ ! -z "$LEAKS" ]; then
-        print_error "Security leak detected! Hardcoded paths found in files:"
+        print_error "CRITICAL: Your username was found inside the configs! Please fix these files before pushing:"
         echo "$LEAKS"
         exit 1
     fi
     
-    # Check for passwords/keys (basic check)
+    # 2. Search for words like 'password', 'token', or 'key'
+    # We ignore normal words like 'keybind' or 'keybinds'.
     SENSITIVE=$(grep -rIiE "password|key|token" "$RELEASE_DIR" --exclude-dir=".git" | grep -vE "keybind|keybinds|hint|README|setup.sh|rofi/scripts/keybinds.sh|swaync/config.json|media_osd.sh")
     if [ ! -z "$SENSITIVE" ]; then
-        print_warning "Possible sensitive information detected. Please review manually:"
+        print_warning "Review required: Possible sensitive information found:"
         echo "$SENSITIVE"
     fi
     
-    print_success "Security scan passed."
+    print_success "Security scan finished."
 }
 
-# --- Git Push ---
+# --- Step 3: Git Push ---
+# This part actually sends the changes to GitHub.
 push_to_github() {
-    print_info "Preparing git commit..."
+    print_info "Preparing the GitHub commit..."
     cd "$RELEASE_DIR" || exit
     git add .
     
-    # Check if there are changes
+    # Only proceed if something actually changed
     if git diff-index --quiet HEAD --; then
-        print_info "No changes to push."
+        print_info "Nothing has changed. No push needed."
         exit 0
     fi
     
+    # Create a generic commit message with the date and time
     COMMIT_MSG="Update: Automated synchronization on $(date +'%Y-%m-%d %H:%M')"
     git commit -m "$COMMIT_MSG"
     
-    print_info "Pushing to GitHub..."
+    print_info "Uploading changes to GitHub..."
     
     if [ -n "$PAT" ]; then
-        # Use PAT for push
+        # If we have a token, use it to log in automatically.
         REMOTE_URL="https://sekkeikataki:${PAT}@github.com/sekkeikataki/hyprland-config-release.git"
         git push "$REMOTE_URL" main
     else
-        # Try normal push
+        # Otherwise, try a normal push (might ask for password).
         git push origin main
     fi
     
     if [ $? -eq 0 ]; then
-        print_success "Changes pushed to GitHub successfully!"
+        print_success "GitHub has been updated successfully!"
     else
-        print_error "Push failed. Check your connection or credentials."
+        print_error "GitHub upload failed. Check your internet or token."
         exit 1
     fi
 }
 
-# --- Main ---
+# --- Main Execution ---
 sync_configs
 security_check
 push_to_github

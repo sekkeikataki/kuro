@@ -10,7 +10,7 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
 - **Dynamic Theming**: Pre-configured "Elite Carbon" themes for Rofi, Waybar, and Alacritty.
 - **Bandwidth Control**: Integrated `trickle` support for launching apps with data-saving limits.
 - **Optimized Workflow**: Searchable clipboard, searchable keybinds, and quick-access network management.
-- **AI-Managed Release**: Built-in scripts for secure, sanitized updates.
+- **Security-Focused**: Built-in scripts for secure, sanitized updates.
 
 ---
 
@@ -20,17 +20,20 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
 - **Arch Linux** (or any Arch-based distribution).
 - **AUR Helper**: `yay` or `paru` must be installed.
 
-### Setup
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/sekkeikataki/hyprland-config-release.git
-   cd hyprland-config-release
-   ```
-2. **Run the interactive installer**:
-   ```bash
-   ./setup.sh
-   ```
-3. **Follow the prompts**: The script will install dependencies and deploy configurations safely (with backups).
+### 🛠️ Installation
+
+1.  **Clone the Repository**:
+    ```bash
+    git clone https://github.com/sekkeikataki/hyprland-config-release.git
+    cd hyprland-config-release
+    ```
+
+2.  **Run the Setup Script**:
+    ```bash
+    chmod +x setup.sh
+    ./setup.sh
+    ```
+    *The script will guide you through package installation and configuration deployment.*
 
 ---
 
@@ -96,7 +99,6 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 
 ---
 
-## 🤖 Automated Sync & Maintenance
-- **The "Push" Command**: Simply say **"push"** in the automation terminal.
-- **Security Check**: The sync engine automatically runs a `security_check` to ensure no sensitive paths or keys are pushed.
-- **Sanitization**: All absolute paths (e.g., `/home/username`) are automatically converted to `~` before release.
+---
+
+*Enjoy your premium Hyprland experience.*

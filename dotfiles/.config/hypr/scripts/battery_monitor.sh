@@ -1,47 +1,51 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Script: battery_monitor.sh
-# Purpose: Idempotent battery monitoring daemon for Hyprland.
-#          Sends notifications when the battery is critically low or fully charged.
-# Dependencies: libnotify (notify-send), acpi
+# Purpose: This script runs in the background and watches your battery level.
+#          It will send a popup notification if your battery is dying or full.
 # ==============================================================================
 
-# Ensure only one instance of this script is running
+# --- Setup & Safety ---
+# This part makes sure that if you start the script twice, the old one stops.
 if pgrep -f "battery_monitor.sh" | grep -v $$ > /dev/null; then
     exit 0
 fi
 
-# Check if a system battery exists (BAT* or CMB*). 
-# This prevents the script from running on desktops where only peripheral batteries might exist.
+# This checks if your computer actually HAS a battery (like a laptop).
+# If you are on a Desktop PC, the script will just stop here.
 if ! ls /sys/class/power_supply/BAT* >/dev/null 2>&1 && ! ls /sys/class/power_supply/CMB* >/dev/null 2>&1; then
     exit 0
 fi
 
+# --- The Monitoring Loop ---
+# This loop runs forever as long as your computer is on.
 while true; do
-    # Fetch battery status and percentage
+    # 1. Get the current battery status (Charging, Discharging, or Full)
     BATTERY_STATE=$(acpi -b | head -n 1 | grep -P -o '(Charging|Discharging|Full)')
+    
+    # 2. Get the current battery percentage (e.g., 85)
     BATTERY_PERCENT=$(acpi -b | head -n 1 | grep -P -o '[0-9]+(?=%)')
 
-    # If acpi doesn't return anything (e.g. desktop PC), exit the loop
+    # Safety check: if 'acpi' tool is missing, tell the user and stop.
     if [[ -z "$BATTERY_PERCENT" ]]; then
         if ! command -v acpi &> /dev/null; then
-             notify-send -u critical "Battery Monitor" "acpi is not installed. Please install it."
+             notify-send -u critical "Battery Monitor" "The 'acpi' tool is missing. Please install it."
         fi
         exit 0
     fi
 
-    # Low battery warning (Discharging and <= 20%)
+    # 3. Handle Low Battery (If unplugged and below 20%)
     if [[ "$BATTERY_STATE" == "Discharging" && "$BATTERY_PERCENT" -le 20 ]]; then
         notify-send -u critical -a "Battery Monitor" -t 5000 \
-            "Low Battery!" "Battery is at ${BATTERY_PERCENT}%. Please plug in the charger."
+            "Low Battery!" "Battery is at ${BATTERY_PERCENT}%. Please plug in your charger."
     fi
 
-    # Full battery warning (Charging and >= 98%)
+    # 4. Handle Full Battery (If charging and almost full)
     if [[ "$BATTERY_STATE" == "Charging" && "$BATTERY_PERCENT" -ge 98 ]]; then
         notify-send -u normal -a "Battery Monitor" -t 5000 \
-            "Battery Full!" "Battery is at ${BATTERY_PERCENT}%. You can unplug the charger."
+            "Battery Full!" "Battery is at ${BATTERY_PERCENT}%. You can unplug your charger now."
     fi
 
-    # Check every 5 minutes
+    # 5. Wait 5 minutes (300 seconds) before checking again to save power.
     sleep 300
 done
