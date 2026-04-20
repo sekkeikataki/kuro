@@ -1,0 +1,11 @@
+# Exclude sensitive files
+*secrets*
+*.env
+*.key
+*.token
+*.pem
+*.session
+
+# Exclude large/cache files
+.cache/
+*.log

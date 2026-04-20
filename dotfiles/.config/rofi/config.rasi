@@ -1,0 +1,181 @@
+/**
+ * Premium "Sleek Carbon" Rofi Theme - Horizontal List Variant
+ * Architect: Antigravity
+ */
+
+configuration {
+    modi:                        "drun,window";
+
+    show-icons:                  true;
+    display-drun:                "";
+    drun-display-format:         "{name}";
+    font:                        "JetBrainsMono Nerd Font 10";
+    
+    /* Mouse Support */
+    hover-select:               true;
+    me-select-entry:            "";
+    me-accept-entry:            "MousePrimary";
+}
+
+@import "colors-rofi.rasi"
+
+/* --- Global Properties --- */
+* {
+    background-alt:              rgba(26, 26, 26, 0.6);
+    selected:                    rgba(255, 51, 51, 0.8);
+    active:                      rgba(255, 51, 51, 0.1);
+    urgent:                      #E06C75;
+}
+
+/* --- Main Window --- */
+window {
+    transparency:                "real";
+    location:                    center;
+    anchor:                      center;
+    fullscreen:                  false;
+    width:                       600px;
+    x-offset:                    0px;
+    y-offset:                    0px;
+
+    enabled:                     true;
+    margin:                      0px;
+    padding:                     0px;
+    border:                      1px solid;
+    border-radius:               15px;
+    border-color:                rgba(255, 51, 51, 0.2);
+    background-color:            rgba(10, 10, 10, 0.95);
+    cursor:                      "default";
+}
+
+/* --- Main Box --- */
+mainbox {
+    enabled:                     true;
+    spacing:                     20px;
+    margin:                      0px;
+    padding:                     30px;
+    border:                      0px solid;
+    border-radius:               0px 0px 0px 0px;
+    border-color:                @accent;
+    background-color:            transparent;
+    children:                    [ "inputbar", "listview" ];
+}
+
+/* --- Input Bar --- */
+inputbar {
+    enabled:                     true;
+    spacing:                     10px;
+    margin:                      0px;
+    padding:                     0px;
+    border:                      0px solid;
+    border-radius:               0px;
+    border-color:                @accent;
+    background-color:            transparent;
+    text-color:                  @foreground;
+    children:                    [ "prompt", "entry" ];
+}
+
+prompt {
+    enabled:                     true;
+    background-color:            transparent;
+    text-color:                  @accent;
+    font:                        "JetBrainsMono Nerd Font 14";
+}
+
+entry {
+    enabled:                     true;
+    background-color:            transparent;
+    text-color:                  inherit;
+    cursor:                      text;
+    placeholder:                 "Search Applications...";
+    placeholder-color:           inherit;
+}
+
+/* --- List View --- */
+listview {
+    enabled:                     true;
+    columns:                     1;
+    lines:                       10;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    reverse:                     false;
+    fixed-height:                true;
+    fixed-columns:               true;
+    
+    spacing:                     5px;
+    margin:                      0px;
+    padding:                     0px;
+    border:                      0px solid;
+    border-radius:               0px;
+    border-color:                @accent;
+    background-color:            transparent;
+    text-color:                  @foreground;
+    cursor:                      "default";
+}
+
+/* --- Elements --- */
+element {
+    enabled:                     true;
+    spacing:                     15px;
+    margin:                      0px;
+    padding:                     8px 15px;
+    border:                      0px solid;
+    border-radius:               10px;
+    border-color:                @accent;
+    background-color:            transparent;
+    text-color:                  @foreground;
+    orientation:                 horizontal;
+    cursor:                      pointer;
+}
+
+element normal.normal {
+    background-color:            transparent;
+    text-color:                  @foreground;
+}
+
+element normal.active {
+    background-color:            @active;
+    text-color:                  #888888;
+    border:                      0px 0px 3px 0px;
+    border-color:                @selected;
+}
+
+element selected.normal {
+    background-color:            @background-alt;
+    border:                      1px solid;
+    border-color:                @accent;
+    text-color:                  @foreground;
+}
+
+element selected.active {
+    background-color:            @background-alt;
+    border:                      1px solid;
+    border-color:                @accent;
+    text-color:                  @foreground;
+}
+
+element alternate.active {
+    background-color:            @active;
+    text-color:                  #888888;
+    border:                      0px 0px 3px 0px;
+    border-color:                @selected;
+}
+
+
+element-icon {
+    background-color:            transparent;
+    text-color:                  inherit;
+    size:                        32px;
+    cursor:                      inherit;
+    vertical-align:              0.5;
+}
+
+element-text {
+    background-color:            transparent;
+    text-color:                  inherit;
+    highlight:                   inherit;
+    cursor:                      inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.0;
+}

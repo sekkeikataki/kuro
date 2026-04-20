@@ -1,0 +1,21 @@
+# Essential Packages
+hyprland
+waybar
+rofi-wayland
+swaync
+wlogout
+swww
+cliphist
+alacritty
+pavucontrol
+ttf-jetbrains-mono-nerd
+nm-connection-editor
+network-manager-applet
+bluez
+bluez-utils
+blueman
+# Optional but recommended
+grim
+slurp
+swappy
+wl-clipboard
