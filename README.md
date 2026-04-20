@@ -103,5 +103,4 @@ This repository is managed by **Antigravity AI**.
 - **Sanitization**: All absolute paths (e.g., `/home/username`) are automatically converted to `~` before release.
 
 ## Credits
-- **JaKooLit**: For the foundational Hyprland Dots architecture.
-- **Antigravity AI**: For the theme optimization and automation logic.
+- **Antigravity AI**: For the theme architecture, optimization, and automation logic.
