@@ -23,4 +23,4 @@ Super + Shift + Q : Power Menu (wlogout)"
 echo -e "$HINTS" | rofi -dmenu \
     -i \
     -p "Hints & Keybinds" \
-    -theme-str 'window {width: 400px;} listview {lines: 10;}'
+    -theme-str 'window {width: 600px;} listview {lines: 11;}'
