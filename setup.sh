@@ -20,7 +20,7 @@ show_banner() {
     echo "  ███████╗███████╗██║   ██║   ███████╗"
     echo "  ╚══════╝╚══════╝╚═╝   ╚═╝   ╚══════╝"
     echo -e "  ${NC}${RED}Elite Black/Red Hyprland Config${NC}"
-    echo -e "  ${CYAN}Developed by: Antigravity AI${NC}"
+    echo -e "  ${CYAN}Premium System Configuration${NC}"
     echo ""
 }
 

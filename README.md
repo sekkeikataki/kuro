@@ -10,7 +10,7 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
 - **Dynamic Theming**: Pre-configured "Elite Carbon" themes for Rofi, Waybar, and Alacritty.
 - **Bandwidth Control**: Integrated `trickle` support for launching apps with data-saving limits.
 - **Optimized Workflow**: Searchable clipboard, searchable keybinds, and quick-access network management.
-- **AI-Managed Release**: Built-in scripts for secure, sanitized updates to your personal repository.
+- **AI-Managed Release**: Built-in scripts for secure, sanitized updates.
 
 ---
 
@@ -97,10 +97,6 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 ---
 
 ## 🤖 Automated Sync & Maintenance
-This repository is managed by **Antigravity AI**.
-- **The "Push" Command**: Simply say **"push"** in our conversation.
-- **Security Check**: Antigravity automatically runs a `security_check` to ensure no sensitive paths or keys are pushed.
+- **The "Push" Command**: Simply say **"push"** in the automation terminal.
+- **Security Check**: The sync engine automatically runs a `security_check` to ensure no sensitive paths or keys are pushed.
 - **Sanitization**: All absolute paths (e.g., `/home/username`) are automatically converted to `~` before release.
-
-## Credits
-- **Antigravity AI**: For the theme architecture, optimization, and automation logic.

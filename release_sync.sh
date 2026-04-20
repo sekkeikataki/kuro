@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# --- Antigravity Release Sync Script ---
+# --- Automated Release Sync Script ---
 # This script automates the process of sanitizing local configs and pushing them to the release repo.
 
 RELEASE_DIR="$HOME/hyprland-config-release"
@@ -82,7 +82,7 @@ push_to_github() {
         exit 0
     fi
     
-    COMMIT_MSG="Update: Automated sync by Antigravity on $(date +'%Y-%m-%d %H:%M')"
+    COMMIT_MSG="Update: Automated synchronization on $(date +'%Y-%m-%d %H:%M')"
     git commit -m "$COMMIT_MSG"
     
     print_info "Pushing to GitHub..."
