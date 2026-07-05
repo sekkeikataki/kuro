@@ -6,6 +6,7 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
 
 ## ✨ Premium Features
 - **Interactive Installer**: A checklist menu where you pick exactly the components you want — installs `yay` for you if needed and only sets up what you selected.
+- **One-Command Updates**: `./setup.sh --update` upgrades an existing install in place — per-file config merging with backups, and a live session reload.
 - **Intelligent Backups**: Every installation automatically creates date-stamped backups of your existing `~/.config/` files.
 - **Dynamic Theming**: Pre-configured "Elite Carbon" themes for Rofi, Waybar, and Alacritty.
 - **Bandwidth Control**: Integrated `trickle` support for launching apps with data-saving limits.
@@ -48,6 +49,22 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
     | **GRUB Theme** | Elite boot theme (needs sudo) | ⬜ |
 
     The installer backs up any existing configs with date-stamped copies, preserves your per-machine `local.conf` on redeploys, and only enables the services (SSH, avahi, Sunshine) belonging to components you selected.
+
+### 🔄 Updating an Existing Install
+
+Already running this setup? Upgrade in place — no reinstall, no logout:
+
+```bash
+cd hyprland-config-release
+./setup.sh --update
+```
+
+Update mode:
+- **Pulls the latest repo** and remembers the components you picked at install time (no menu to re-answer).
+- **Installs only packages newly added** to your components (`--needed` skips everything you already have).
+- **Merges configs per-file**: untouched files are skipped, changed files are updated with your previous version kept next to them as `.bak_<date>`, and new files are simply added.
+- **Never touches `hypr/local.conf`** — keep your monitor layout and personal tweaks there and updates will never overwrite them.
+- **Live-reloads** Hyprland, Waybar, and SwayNC so changes apply immediately.
 
 ### 🖥️ Per-Machine Configuration
 

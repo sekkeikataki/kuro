@@ -3,11 +3,16 @@
 # Elite Black/Red Hyprland - Interactive Installer
 # A checklist-style installer: pick exactly the components you want,
 # and only those packages and services are set up.
-# Usage: ./setup.sh
+# Usage: ./setup.sh            Fresh install (component checklist)
+#        ./setup.sh --update   Upgrade an existing install: pulls the latest
+#                              repo, updates packages for YOUR components,
+#                              merges configs per-file (backups kept,
+#                              local.conf never touched), live-reloads.
 # ==============================================================================
 
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 PKG_FILE="$REPO_DIR/packages.txt"
+STATE_FILE="$HOME/.config/hypr/.installed_components"
 
 # --- Colors for Terminal Output ---
 RED='\033[0;31m'
@@ -109,6 +114,19 @@ selected() {
         [[ "$id" == "$1" ]] && return 0
     done
     return 1
+}
+
+# Remember which components this machine uses, so --update knows what to
+# upgrade without asking again.
+save_state() {
+    mkdir -p "$(dirname "$STATE_FILE")"
+    {
+        echo "core"
+        local id
+        for id in "${SELECTED_ARR[@]}"; do
+            [[ "$id" != "core" && "$id" != "grubtheme" ]] && echo "$id"
+        done
+    } > "$STATE_FILE"
 }
 
 # ==============================================================================
@@ -238,6 +256,113 @@ setup_grub_theme() {
 }
 
 # ==============================================================================
+# Update mode (--update): upgrade an existing install in place
+# ==============================================================================
+update_repo() {
+    print_info "Fetching the latest version of the repo..."
+    if git -C "$REPO_DIR" pull --ff-only; then
+        print_success "Repository is up to date."
+    else
+        print_warning "Could not fast-forward (local changes or diverged branch)."
+        print_warning "Continuing with the files as they are in this checkout."
+    fi
+    echo ""
+}
+
+update_packages() {
+    echo -e "${MAGENTA}--- Updating Packages for Your Components ---${NC}"
+    local pkgs=() grp=() id
+    for id in "${SELECTED_ARR[@]}"; do
+        mapfile -t grp < <(get_group_packages "$id")
+        pkgs+=("${grp[@]}")
+    done
+    if [ ${#pkgs[@]} -gt 0 ]; then
+        # --needed makes this a no-op for everything already installed,
+        # so only packages newly added to your components get pulled in.
+        $AUR_HELPER -S --needed "${pkgs[@]}" || print_warning "Some packages failed - check the output above."
+    fi
+    echo ""
+}
+
+deploy_updates() {
+    echo -e "${MAGENTA}--- Merging Configuration Updates (per-file) ---${NC}"
+    CONFIG_DIR="$HOME/.config"
+    DOTFILES_DIR="$REPO_DIR/dotfiles/.config"
+    local updated=0 added=0 f rel target ts
+    ts=$(date +%Y%m%d_%H%M%S)
+
+    while IFS= read -r -d '' f; do
+        rel="${f#"$DOTFILES_DIR"/}"
+        # Never touch the machine-specific config - that one is yours.
+        [[ "$rel" == "hypr/local.conf" ]] && continue
+        target="$CONFIG_DIR/$rel"
+        if [ ! -e "$target" ]; then
+            mkdir -p "$(dirname "$target")"
+            cp "$f" "$target"
+            echo -e "${GREEN}  + $rel (new)${NC}"
+            added=$((added+1))
+        elif ! cmp -s "$f" "$target"; then
+            cp "$target" "${target}.bak_${ts}"
+            cp "$f" "$target"
+            echo -e "${YELLOW}  ~ $rel (your previous version: ${rel}.bak_${ts})${NC}"
+            updated=$((updated+1))
+        fi
+    done < <(find "$DOTFILES_DIR" -type f -print0)
+
+    chmod +x "$CONFIG_DIR/hypr/scripts/"*.sh "$CONFIG_DIR/rofi/scripts/"*.sh 2>/dev/null
+
+    if [ $((updated + added)) -eq 0 ]; then
+        print_success "Configs were already up to date - nothing changed."
+    else
+        print_success "$added new file(s) added, $updated file(s) updated."
+        if [ "$updated" -gt 0 ]; then
+            print_info "Had personal edits in an updated file? Merge them back from its .bak"
+            print_info "copy - or keep personal tweaks in hypr/local.conf, which updates never touch."
+        fi
+    fi
+    echo ""
+}
+
+reload_session() {
+    # Apply the update to the running session - no logout needed.
+    [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] || return 0
+    command -v hyprctl >/dev/null 2>&1 || return 0
+    print_info "Reloading your live Hyprland session..."
+    hyprctl reload >/dev/null 2>&1
+    if pgrep -x waybar >/dev/null; then
+        pkill -x waybar
+        (setsid waybar >/dev/null 2>&1 &)
+    fi
+    command -v swaync-client >/dev/null 2>&1 && swaync-client -R -rs >/dev/null 2>&1
+    print_success "Session reloaded."
+}
+
+run_update() {
+    show_banner
+    echo -e "${CYAN}--- UPDATE MODE: upgrading your existing setup ---${NC}"
+    echo ""
+    update_repo
+    if [ -f "$STATE_FILE" ]; then
+        mapfile -t SELECTED_ARR < "$STATE_FILE"
+        print_info "This machine's components: ${SELECTED_ARR[*]}"
+    else
+        print_warning "No component record found (install predates update mode)."
+        print_warning "Pick your components once - they'll be remembered from now on:"
+        select_components
+        SELECTED_ARR=("core" "${SELECTED_ARR[@]}")
+    fi
+    echo ""
+    check_aur_helper
+    update_packages
+    deploy_updates
+    save_state
+    reload_session
+    echo -e "${GREEN}=========================================${NC}"
+    echo -e "${GREEN}   Update complete!                      ${NC}"
+    echo -e "${GREEN}=========================================${NC}"
+}
+
+# ==============================================================================
 # Phase 6: Final summary
 # ==============================================================================
 show_summary() {
@@ -257,12 +382,29 @@ show_summary() {
 }
 
 # --- Execution Flow ---
-show_banner
-check_aur_helper
-select_components
-install_packages
-deploy_dotfiles
-selected network && setup_interconnect
-selected streaming && setup_streaming
-selected grubtheme && setup_grub_theme
-show_summary
+case "${1:-}" in
+    -u|--update)
+        run_update
+        ;;
+    -h|--help)
+        echo "Usage: $0            Fresh install (interactive component checklist)"
+        echo "       $0 --update   Upgrade an existing install (pull, merge configs,"
+        echo "                     update packages for your components, live-reload)"
+        ;;
+    "")
+        show_banner
+        check_aur_helper
+        select_components
+        install_packages
+        deploy_dotfiles
+        save_state
+        selected network && setup_interconnect
+        selected streaming && setup_streaming
+        selected grubtheme && setup_grub_theme
+        show_summary
+        ;;
+    *)
+        print_error "Unknown option: $1 (try --help)"
+        exit 1
+        ;;
+esac
