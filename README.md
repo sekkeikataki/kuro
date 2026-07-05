@@ -100,6 +100,7 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 | `SUPER + SHIFT + K` | Search All Keybinds |
 | `SUPER + R` | Remote PC Menu (SSH / View Screen) |
 | `SUPER + SHIFT + R` | Share My Screen on LAN (Toggle) |
+| `SUPER + SHIFT + M` | Streaming Host Toggle (Sunshine) |
 | `SUPER + N` | Night Light Toggle |
 | `SUPER + SHIFT + P` | Cycle Power Modes |
 | `SUPER + SHIFT + B` | Battery Conservation Toggle (Lenovo) |
@@ -144,8 +145,10 @@ Run these dotfiles on all your machines and they can find and use each other ove
 - **Discovery**: machines advertise themselves via mDNS, so they're reachable as `<hostname>.local` — no IP addresses to remember. Enabled by the optional interconnect step in `setup.sh`.
 - **Remote PC menu** (`SUPER + R`): a Rofi menu that lists your other machines and offers:
   - **Open Terminal (SSH)** — a full shell on the other PC.
-  - **View Screen (VNC over SSH)** — starts `wayvnc` on the remote machine and views/controls its desktop through an SSH tunnel. Nothing is exposed on the network, and the server stops when you close the viewer. Requires SSH keys (`ssh-copy-id user@other-pc.local`, one time).
+  - **Stream Desktop (Moonlight)** — Parsec-style low-latency streaming via [Sunshine](https://app.lizardbyte.dev/Sunshine/): hardware-encoded H.264/HEVC at 60+ fps with audio and gamepad support. Smooth enough for video and gaming. First time per machine: pair Moonlight with the host (PIN entered at `https://<host>:47990`).
+  - **View Screen (VNC over SSH)** — starts `wayvnc` on the remote machine and views/controls its desktop through an SSH tunnel. Higher latency than Moonlight and no audio, but zero pairing and nothing exposed on the network — the right tool for quick admin work. Requires SSH keys (`ssh-copy-id user@other-pc.local`, one time).
 - **Share my screen** (`SUPER + SHIFT + R`): quick unauthenticated VNC share on port 5900 for another viewer on your LAN. A persistent warning is shown while it's on — use the SSH-tunneled option above when possible, and only use this on networks you trust.
+- **Streaming host toggle** (`SUPER + SHIFT + M`): starts/stops the Sunshine host on this machine so other PCs can stream from it with Moonlight. `setup.sh` can also enable it permanently as a user service.
 - **AI on the other computer**: once SSH keys are exchanged, an AI assistant (e.g. Claude Code) running on one machine can operate the other one — `ssh yoga.local 'command'` works passwordlessly, so you can ask it to build, fix, or fetch things on the second PC.
 - **App screen sharing fixed**: `xdg-desktop-portal-hyprland` is now installed and the portal environment is set at startup, so sharing your screen in Discord, browser calls, and OBS works.
 

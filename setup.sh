@@ -174,6 +174,16 @@ setup_interconnect() {
             ssh-keygen -t ed25519 -N "" -f "$HOME/.ssh/id_ed25519" -q
         fi
 
+        # Parsec-style desktop streaming host (Sunshine)
+        if command -v sunshine >/dev/null 2>&1; then
+            read -p "Also enable the Sunshine streaming host on this machine? (y/n): " confirm_sun
+            if [[ $confirm_sun == [yY] || $confirm_sun == [yY][eE][sS] ]]; then
+                systemctl --user enable --now sunshine
+                print_success "Sunshine enabled. Pair once from Moonlight on your other PC"
+                print_info "(the PIN prompt lives at https://localhost:47990 on this machine)."
+            fi
+        fi
+
         print_success "Interconnect enabled."
         print_info "Final step (one time, per direction): run"
         print_info "    ssh-copy-id $USER@<other-pc-hostname>.local"

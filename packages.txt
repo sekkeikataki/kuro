@@ -40,6 +40,9 @@ avahi
 nss-mdns
 wayvnc
 tigervnc
+# Parsec-style low-latency desktop streaming (hardware encode, audio, gamepads)
+sunshine
+moonlight-qt
 # Laptop / 2-in-1 features (harmless on desktops - the services only
 # activate when the matching hardware is detected)
 hypridle

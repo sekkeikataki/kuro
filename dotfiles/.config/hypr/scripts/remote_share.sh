@@ -1,16 +1,20 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Script: remote_share.sh
-# Purpose: Screen sharing server (wayvnc) for the multi-PC interconnect.
+# Purpose: Screen sharing servers for the multi-PC interconnect.
 # Modes:
-#   serve [port] - Foreground server on 127.0.0.1 (reachable only through an
+#   serve [port] - Foreground wayvnc on 127.0.0.1 (reachable only through an
 #                  SSH tunnel; this is what remote_connect.sh starts on the
 #                  other PC). Works over headless SSH: finds the Wayland
 #                  socket itself.
-#   toggle       - Quick LAN share on port 5900 for viewers on your network.
-#                  UNAUTHENTICATED - a loud warning is shown while active.
-#   stop         - Stop any running server.
-# Dependencies: wayvnc
+#   toggle       - Quick LAN wayvnc share on port 5900 for viewers on your
+#                  network. UNAUTHENTICATED - a loud warning is shown.
+#   stream       - Toggle the Sunshine streaming host: Parsec-style
+#                  low-latency desktop streaming (hardware encoding, audio,
+#                  gamepads). Connect from the other PC with Moonlight.
+#                  Pairing is PIN-protected via https://localhost:47990.
+#   stop         - Stop any running VNC server.
+# Dependencies: wayvnc (VNC modes), sunshine (stream mode)
 # ==============================================================================
 
 # When invoked over SSH there is no Wayland environment, so locate the
@@ -64,11 +68,26 @@ case "$1" in
                 "Anyone on your network can view and control this PC at ${IP:-this-pc}:5900. Toggle off with SUPER+SHIFT+R when done."
         fi
         ;;
+    stream)
+        if ! command -v sunshine >/dev/null 2>&1; then
+            notify-send -u critical -a "Desktop Streaming" "Sunshine is not installed."
+            exit 1
+        fi
+        if systemctl --user is-active -q sunshine; then
+            systemctl --user stop sunshine
+            notify-send -a "Desktop Streaming" -t 4000 -i network-workgroup \
+                "Streaming Host Off" "Sunshine has been stopped."
+        else
+            systemctl --user start sunshine
+            notify-send -a "Desktop Streaming" -t 8000 -i network-workgroup \
+                "Streaming Host On" "Connect with Moonlight from your other PC. First time: pair with the PIN at https://localhost:47990."
+        fi
+        ;;
     stop)
         pkill -x wayvnc 2>/dev/null
         ;;
     *)
-        echo "Usage: $0 {serve [port]|toggle|stop}"
+        echo "Usage: $0 {serve [port]|toggle|stream|stop}"
         exit 1
         ;;
 esac
