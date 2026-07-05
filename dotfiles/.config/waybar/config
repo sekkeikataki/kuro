@@ -4,7 +4,7 @@
         "name": "top-bar",
         "layer": "top",             // Display on top of windows
         "position": "top",          // Bar position
-        "mod": "dock",              // Act as a system dock
+        "mode": "dock",             // Act as a system dock
         "exclusive": true,          // Reserve space for the bar
         "passthrough": false,       // Don't pass clicks through the bar
         "gtk-layer-shell": true,    // Use GTK layer shell for better Wayland support

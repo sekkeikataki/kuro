@@ -71,12 +71,13 @@ deploy_dotfiles() {
     if [[ $confirm == [yY] || $confirm == [yY][eE][sS] ]]; then
         CONFIG_DIR="$HOME/.config"
         DOTFILES_DIR="$(pwd)/dotfiles/.config"
-        
+
         # List of folders to copy
-        COMPONENTS=("hypr" "rofi" "waybar" "swaync" "wlogout")
-        
+        COMPONENTS=("hypr" "rofi" "waybar" "swaync" "wlogout" "alacritty" "wallust")
+
         for COMP in "${COMPONENTS[@]}"; do
             TARGET="$CONFIG_DIR/$COMP"
+            BACKUP=""
             # If the folder already exists, we back it up instead of deleting it.
             if [ -d "$TARGET" ]; then
                 BACKUP="${TARGET}_backup_$(date +%Y%m%d_%H%M%S)"
@@ -85,17 +86,69 @@ deploy_dotfiles() {
             fi
             print_info "Copying $COMP configuration..."
             cp -r "$DOTFILES_DIR/$COMP" "$CONFIG_DIR/"
+
+            # Machine-specific settings (monitors etc.) live in hypr/local.conf.
+            # Restore the previous one so redeploys never wipe your layout.
+            if [ "$COMP" = "hypr" ] && [ -n "$BACKUP" ] && [ -f "$BACKUP/local.conf" ]; then
+                print_info "Preserving your existing machine-specific local.conf..."
+                cp "$BACKUP/local.conf" "$TARGET/local.conf"
+            fi
         done
-        
+
         # Make sure all scripts can actually run
         print_info "Setting executable permissions for custom scripts..."
         chmod +x "$CONFIG_DIR/hypr/scripts/"*.sh 2>/dev/null
         chmod +x "$CONFIG_DIR/rofi/scripts/"*.sh 2>/dev/null
-        
+
+        # Seed the wallpaper library so hyprlock and the wallpaper selector
+        # work out of the box (both read ~/Pictures/Wallpapers).
+        WALLPAPER_DIR="$HOME/Pictures/Wallpapers"
+        mkdir -p "$WALLPAPER_DIR"
+        if [ ! -f "$WALLPAPER_DIR/elite_v2.png" ]; then
+            print_info "Adding the default Elite wallpaper to $WALLPAPER_DIR..."
+            cp "$(pwd)/system/sddm/elite_v2.png" "$WALLPAPER_DIR/elite_v2.png"
+        fi
+
         print_success "Configurations have been successfully deployed."
     else
         print_warning "Skipping configuration deployment."
     fi
+    echo ""
+}
+
+# --- Phase 4: System Themes (GRUB + SDDM) - Optional ---
+deploy_system_themes() {
+    echo -e "${MAGENTA}--- Step 3: System Themes (Optional, requires sudo) ---${NC}"
+
+    # GRUB theme: we ONLY install the theme and point GRUB_THEME at it.
+    # We deliberately do NOT copy system/grub/config - it contains
+    # machine-specific kernel parameters (see the note in that file).
+    read -p "Install the Elite GRUB boot theme? (y/n): " confirm
+    if [[ $confirm == [yY] || $confirm == [yY][eE][sS] ]]; then
+        if [ -f /etc/default/grub ] && command -v grub-mkconfig >/dev/null 2>&1; then
+            print_info "Installing GRUB theme to /boot/grub/themes/elite..."
+            sudo mkdir -p /boot/grub/themes/elite
+            sudo cp -r "$(pwd)/system/grub/theme/." /boot/grub/themes/elite/
+            if grep -q '^GRUB_THEME=' /etc/default/grub; then
+                sudo sed -i 's|^GRUB_THEME=.*|GRUB_THEME="/boot/grub/themes/elite/theme.txt"|' /etc/default/grub
+            else
+                echo 'GRUB_THEME="/boot/grub/themes/elite/theme.txt"' | sudo tee -a /etc/default/grub >/dev/null
+            fi
+            print_info "Regenerating the GRUB config..."
+            sudo grub-mkconfig -o /boot/grub/grub.cfg
+            print_success "GRUB theme installed."
+        else
+            print_warning "GRUB not detected on this system. Skipping."
+        fi
+    else
+        print_warning "Skipping GRUB theme."
+    fi
+
+    # SDDM: the theme.conf targets whichever QML theme you use, so we only
+    # print instructions instead of guessing where to install it.
+    print_info "SDDM: to theme your login screen, copy system/sddm/theme.conf into"
+    print_info "your SDDM theme's folder (e.g. /usr/share/sddm/themes/<name>/) and"
+    print_info "system/sddm/elite_v2.png into its backgrounds/ directory."
     echo ""
 }
 
@@ -104,6 +157,7 @@ show_banner
 check_aur_helper
 install_packages
 deploy_dotfiles
+deploy_system_themes
 
 echo -e "${GREEN}========================================${NC}"
 echo -e "${GREEN}   Setup complete! Welcome to Hyprland   ${NC}"

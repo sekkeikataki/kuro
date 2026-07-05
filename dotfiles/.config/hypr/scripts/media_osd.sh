@@ -7,10 +7,9 @@
 # Usage: ./media_osd.sh [volume_up|volume_down|volume_mute|bright_up|bright_down]
 # ==============================================================================
 
+# Notifications use the x-canonical-private-synchronous hint below so they
+# overwrite each other instead of stacking.
 ACTION=$1
-
-# We use a unique replace ID so notifications overwrite each other instead of stacking.
-NOTIFY_ID=999
 
 case "$ACTION" in
     volume_up)

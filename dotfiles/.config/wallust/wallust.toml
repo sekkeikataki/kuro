@@ -1,0 +1,14 @@
+# ==============================================================================
+# File: wallust.toml
+# Purpose: Generates UI colors from the current wallpaper and writes them
+#          into the Waybar and Rofi color files. Invoked by
+#          wallpaper_select.sh ('wallust run <image>').
+# ==============================================================================
+
+backend = "resized"     # Fast: samples a downscaled copy of the image
+color_space = "lab"     # Perceptually accurate color extraction
+palette = "dark16"      # Dark palette to match the Elite Black theme
+
+[templates]
+waybar = { template = "colors-waybar.css", target = "~/.config/waybar/colors-waybar.css" }
+rofi = { template = "colors-rofi.rasi", target = "~/.config/rofi/colors-rofi.rasi" }

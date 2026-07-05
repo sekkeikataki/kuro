@@ -33,7 +33,11 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
     chmod +x setup.sh
     ./setup.sh
     ```
-    *The script will guide you through package installation and configuration deployment.*
+    *The script will guide you through package installation, configuration deployment, and (optionally) the GRUB boot theme.*
+
+### 🖥️ Per-Machine Configuration
+
+Monitor layout and other machine-specific settings live in `~/.config/hypr/local.conf`, so the same dotfiles run on a desktop and a laptop without edits to the shared config. Adjust it per machine (run `hyprctl monitors` for your monitor names) — `setup.sh` preserves your existing `local.conf` when redeploying.
 
 ---
 
@@ -68,7 +72,7 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 - **`battery_monitor.sh`**: Background daemon that sends urgent notifications when battery levels drop below 15% or reach 100%.
 - **`media_osd.sh`**: A custom On-Screen Display widget for volume and brightness controls, providing visual feedback without a heavy status bar update.
 - **`screenshot_tool.sh`**: Automated screen capture. Fullscreen (`SUPER+S`) or region selection (`SUPER+SHIFT+S`). Images are saved to `~/Pictures/Screenshots/`.
-- **`hints_popup.sh`**: A quick-start guide that displays essential shortcuts in a themed popup.
+- **`hints_popup.sh`**: A quick-start popup of essential shortcuts, generated live from `hyprland.conf` so it never goes stale.
 
 ### Rofi Menus
 - **`wallpaper_select.sh`**: A visual menu to browse and apply wallpapers from your library.
@@ -123,11 +127,24 @@ The same config runs on both a desktop and a convertible laptop. Every laptop fe
 | Night Light | `night_light.sh` (hyprsunset) | `SUPER + N` |
 | Power Mode Slider | `power_profile.sh` (power-profiles-daemon) | `SUPER + SHIFT + P` |
 | Lenovo Vantage Battery Care | `battery_conservation.sh` (caps charge ~80%) | `SUPER + SHIFT + B` |
-| Screen & Sleep Timeouts | `hypridle.conf` (dim → lock → screen off → suspend) | Auto-started on laptops only |
+| Screen & Sleep Timeouts | `hypridle.conf` (dim → lock → screen off → suspend) | Auto-started; desktops get a gentler profile (lock + screen off only, no suspend) |
 | Docked Lid Behavior | `clamshell.sh` | Lid close with external monitor = keep working; alone = lock |
 | Precision Touchpad Gestures | Hyprland gestures | 3-finger swipe switches workspaces |
 
 > **Note**: If tablet mode doesn't trigger on your convertible, run `hyprctl devices` and adjust the switch name in `hyprland.conf` to match your machine.
+
+---
+
+## 🖼️ Dynamic Theming (Wallust)
+
+Picking a wallpaper (`SUPER + W`) regenerates the Waybar and Rofi color files from the image via [wallust](https://codeberg.org/explosion-mental/wallust) — the config and templates ship in `dotfiles/.config/wallust/`. The Hyprland border/base theme stays Elite Black/Red by design.
+
+---
+
+## 🥾 Boot & Login Themes
+
+- **GRUB**: `setup.sh` offers to install the Elite GRUB theme (copies it to `/boot/grub/themes/elite` and sets `GRUB_THEME` in your existing `/etc/default/grub`). The file `system/grub/config` is a **reference only** — it contains machine-specific kernel parameters.
+- **SDDM**: copy `system/sddm/theme.conf` into your SDDM theme's folder (e.g. `/usr/share/sddm/themes/<name>/`) and `system/sddm/elite_v2.png` into its `backgrounds/` directory.
 
 ---
 

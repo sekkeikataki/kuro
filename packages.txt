@@ -8,7 +8,9 @@ swww
 cliphist
 alacritty
 pavucontrol
+hyprpolkitagent
 ttf-jetbrains-mono-nerd
+inter-font
 nm-connection-editor
 network-manager-applet
 bluez

@@ -15,7 +15,6 @@ window#waybar {
     margin: 0;
 }
 
-/* --- 1440p Scaling (Default) --- */
 window#waybar.top-bar {
     font-size: 14px;
 }
@@ -24,17 +23,6 @@ window#waybar.top-bar #workspaces button {
 }
 window#waybar.top-bar #custom-launcher {
     font-size: 18px;
-}
-
-/* --- 1080p Scaling --- */
-window#waybar.top-bar-1080p {
-    font-size: 11px;
-}
-window#waybar.top-bar-1080p #workspaces button {
-    font-size: 34px;
-}
-window#waybar.top-bar-1080p #custom-launcher {
-    font-size: 14px;
 }
 
 #workspaces {
