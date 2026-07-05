@@ -152,12 +152,45 @@ deploy_system_themes() {
     echo ""
 }
 
+# --- Phase 5: Multi-PC Interconnect - Optional ---
+setup_interconnect() {
+    echo -e "${MAGENTA}--- Step 4: Multi-PC Interconnect (Optional, requires sudo) ---${NC}"
+    echo "Lets your machines find each other as <hostname>.local and enables"
+    echo "SSH access + remote screen viewing between them (SUPER+R)."
+    read -p "Enable SSH and network discovery on this machine? (y/n): " confirm
+    if [[ $confirm == [yY] || $confirm == [yY][eE][sS] ]]; then
+        print_info "Enabling the SSH and mDNS discovery services..."
+        sudo systemctl enable --now sshd avahi-daemon
+
+        # Let this machine resolve <hostname>.local names (nss-mdns)
+        if ! grep -q 'mdns' /etc/nsswitch.conf; then
+            print_info "Enabling .local hostname resolution in /etc/nsswitch.conf..."
+            sudo sed -i 's/^hosts: */&mdns_minimal [NOTFOUND=return] /' /etc/nsswitch.conf
+        fi
+
+        # SSH key for passwordless access between your machines
+        if [ ! -f "$HOME/.ssh/id_ed25519" ]; then
+            print_info "Generating an SSH key for this machine..."
+            ssh-keygen -t ed25519 -N "" -f "$HOME/.ssh/id_ed25519" -q
+        fi
+
+        print_success "Interconnect enabled."
+        print_info "Final step (one time, per direction): run"
+        print_info "    ssh-copy-id $USER@<other-pc-hostname>.local"
+        print_info "so 'View Screen' and passwordless SSH work both ways."
+    else
+        print_warning "Skipping interconnect setup."
+    fi
+    echo ""
+}
+
 # --- Execution Flow ---
 show_banner
 check_aur_helper
 install_packages
 deploy_dotfiles
 deploy_system_themes
+setup_interconnect
 
 echo -e "${GREEN}========================================${NC}"
 echo -e "${GREEN}   Setup complete! Welcome to Hyprland   ${NC}"

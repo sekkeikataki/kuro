@@ -98,6 +98,8 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 | `SUPER + SHIFT + S` | Screenshot (Select Area) |
 | `SUPER + H` | Keybind Hints |
 | `SUPER + SHIFT + K` | Search All Keybinds |
+| `SUPER + R` | Remote PC Menu (SSH / View Screen) |
+| `SUPER + SHIFT + R` | Share My Screen on LAN (Toggle) |
 | `SUPER + N` | Night Light Toggle |
 | `SUPER + SHIFT + P` | Cycle Power Modes |
 | `SUPER + SHIFT + B` | Battery Conservation Toggle (Lenovo) |
@@ -132,6 +134,20 @@ The same config runs on both a desktop and a convertible laptop. Every laptop fe
 | Precision Touchpad Gestures | Hyprland gestures | 3-finger swipe switches workspaces |
 
 > **Note**: If tablet mode doesn't trigger on your convertible, run `hyprctl devices` and adjust the switch name in `hyprland.conf` to match your machine.
+
+---
+
+## 🌐 Multi-PC Interconnect & Screen Sharing
+
+Run these dotfiles on all your machines and they can find and use each other over your home network:
+
+- **Discovery**: machines advertise themselves via mDNS, so they're reachable as `<hostname>.local` — no IP addresses to remember. Enabled by the optional interconnect step in `setup.sh`.
+- **Remote PC menu** (`SUPER + R`): a Rofi menu that lists your other machines and offers:
+  - **Open Terminal (SSH)** — a full shell on the other PC.
+  - **View Screen (VNC over SSH)** — starts `wayvnc` on the remote machine and views/controls its desktop through an SSH tunnel. Nothing is exposed on the network, and the server stops when you close the viewer. Requires SSH keys (`ssh-copy-id user@other-pc.local`, one time).
+- **Share my screen** (`SUPER + SHIFT + R`): quick unauthenticated VNC share on port 5900 for another viewer on your LAN. A persistent warning is shown while it's on — use the SSH-tunneled option above when possible, and only use this on networks you trust.
+- **AI on the other computer**: once SSH keys are exchanged, an AI assistant (e.g. Claude Code) running on one machine can operate the other one — `ssh yoga.local 'command'` works passwordlessly, so you can ask it to build, fix, or fetch things on the second PC.
+- **App screen sharing fixed**: `xdg-desktop-portal-hyprland` is now installed and the portal environment is set at startup, so sharing your screen in Discord, browser calls, and OBS works.
 
 ---
 

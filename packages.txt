@@ -31,6 +31,15 @@ jq
 trickle
 # Dynamic color theming from wallpapers (wallpaper_select.sh)
 wallust
+# Screen sharing in apps (Discord, browser calls) - Wayland portals
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+# Multi-PC interconnect: SSH + mDNS discovery + VNC screen sharing
+openssh
+avahi
+nss-mdns
+wayvnc
+tigervnc
 # Laptop / 2-in-1 features (harmless on desktops - the services only
 # activate when the matching hardware is detected)
 hypridle
