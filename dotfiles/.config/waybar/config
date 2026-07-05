@@ -22,7 +22,7 @@
             "format-wifi": " {bandwidthDownBytes}",
             "format-ethernet": "󰈀 {bandwidthDownBytes}",
             "format-disconnected": "󰤮",
-            "interval": 1,
+            "interval": 2,
             "on-click": "~/.config/rofi/scripts/network_manager.sh",
             "tooltip-format": "󰈀 {ifname} via {gwaddr}\n󰊗 {bandwidthUpBits} 󰊖 {bandwidthDownBits}"
         },

@@ -26,3 +26,5 @@ libnotify
 playerctl
 # Bandwidth limiting for throttled_launcher.sh
 trickle
+# Dynamic color theming from wallpapers (wallpaper_select.sh)
+wallust
