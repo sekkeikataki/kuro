@@ -19,3 +19,10 @@ grim
 slurp
 swappy
 wl-clipboard
+# Script dependencies (media OSD, notifications, media keys)
+pamixer
+brightnessctl
+libnotify
+playerctl
+# Bandwidth limiting for throttled_launcher.sh
+trickle

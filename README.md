@@ -94,8 +94,16 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 | `SUPER + SHIFT + S` | Screenshot (Select Area) |
 | `SUPER + H` | Keybind Hints |
 | `SUPER + SHIFT + K` | Search All Keybinds |
+| `SUPER + T` | Toggle Floating Mode |
+| `SUPER + P` | Toggle Pseudotile |
+| `SUPER + E` | Toggle Split Direction |
 | `SUPER + Arrow Keys` | Move Focus |
+| `SUPER + SHIFT + Arrow Keys` | Swap Window with Neighbor |
+| `SUPER + CTRL + Arrow Keys` | Resize Active Window |
 | `SUPER + [0-9]` | Switch Workspaces |
+| `SUPER + Mouse Wheel` | Cycle Workspaces |
+| `SUPER + `` ` `` | Toggle Scratchpad Workspace |
+| `Print` / `SHIFT + Print` | Screenshot (Fullscreen / Area) |
 
 ---
 
