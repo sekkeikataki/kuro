@@ -1,0 +1,36 @@
+name: Lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+
+      - name: Shellcheck all scripts
+        run: git ls-files '*.sh' | xargs shellcheck -S warning
+
+      - name: Bash syntax check
+        run: git ls-files '*.sh' | xargs -n1 bash -n
+
+      - name: Validate JSON configs
+        run: |
+          python3 - <<'EOF'
+          import json, re
+
+          files = [
+              "dotfiles/.config/waybar/config",
+              "dotfiles/.config/swaync/config.json",
+          ]
+          for f in files:
+              text = open(f).read()
+              text = re.sub(r"//.*", "", text)  # strip JSONC comments
+              json.loads(text)
+              print(f"OK: {f}")
+          EOF

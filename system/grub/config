@@ -1,4 +1,10 @@
 # GRUB boot loader configuration
+#
+# REFERENCE ONLY - do NOT copy this file to /etc/default/grub wholesale!
+# The kernel parameters below (amd_pstate, amdgpu, rootfstype, ...) are
+# specific to the desktop this was taken from and can break other machines.
+# setup.sh installs only the theme and sets GRUB_THEME in your existing
+# /etc/default/grub.
 
 GRUB_DEFAULT=0
 GRUB_TIMEOUT=5

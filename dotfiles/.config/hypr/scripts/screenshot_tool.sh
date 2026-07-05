@@ -27,19 +27,19 @@ case "$ACTION" in
         if [ -z "$GEOM" ]; then
             exit 0
         fi
-        grim -g "$GEOM" - | swappy -f -
+        grim -g "$GEOM" - | swappy -f - -o "$SAVE_PATH"
         ;;
     screen)
         killall swappy 2>/dev/null
-        grim - | swappy -f -
+        grim - | swappy -f - -o "$SAVE_PATH"
         ;;
     window)
         killall swappy 2>/dev/null
         if command -v grimblast &> /dev/null; then
-            grimblast save active - | swappy -f -
+            grimblast save active - | swappy -f - -o "$SAVE_PATH"
         else
              GEOM=$(hyprctl activewindow -j | jq -r '"\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"')
-             grim -g "$GEOM" - | swappy -f -
+             grim -g "$GEOM" - | swappy -f - -o "$SAVE_PATH"
         fi
         ;;
     *)

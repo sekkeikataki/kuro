@@ -5,7 +5,8 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
 ---
 
 ## ✨ Premium Features
-- **Smart Installer**: Detects your AUR helper (`yay`/`paru`) and handles all dependencies automatically.
+- **Interactive Installer**: A checklist menu where you pick exactly the components you want — installs `yay` for you if needed and only sets up what you selected.
+- **One-Command Updates**: `./setup.sh --update` upgrades an existing install in place — per-file config merging with backups, and a live session reload.
 - **Intelligent Backups**: Every installation automatically creates date-stamped backups of your existing `~/.config/` files.
 - **Dynamic Theming**: Pre-configured "Elite Carbon" themes for Rofi, Waybar, and Alacritty.
 - **Bandwidth Control**: Integrated `trickle` support for launching apps with data-saving limits.
@@ -17,8 +18,7 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
 ## 🚀 Quick Installation
 
 ### Prerequisites
-- **Arch Linux** (or any Arch-based distribution).
-- **AUR Helper**: `yay` or `paru` must be installed.
+- **Arch Linux** (or any Arch-based distribution). That's it — the installer offers to install `yay` for you if no AUR helper is present.
 
 ### 🛠️ Installation
 
@@ -28,12 +28,47 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
     cd hyprland-config-release
     ```
 
-2.  **Run the Setup Script**:
+2.  **Run the Interactive Installer**:
     ```bash
     chmod +x setup.sh
     ./setup.sh
     ```
-    *The script will guide you through package installation and configuration deployment.*
+
+3.  **Pick your components** in the checklist menu (`SPACE` to toggle, `ENTER` to confirm). Only what you tick gets installed and set up — unticked features stay completely dormant:
+
+    | Component | What You Get | Default |
+    | :--- | :--- | :---: |
+    | **Core Desktop** | Hyprland, Waybar, Rofi, SwayNC, wlogout, Alacritty, portals, dotfiles | Always |
+    | **Media** | Screenshots (grim/slurp/swappy), volume/brightness OSD, media keys | ✅ |
+    | **Bluetooth** | Blueman applet + manager | ✅ |
+    | **Theming** | Dynamic UI colors from your wallpaper (wallust) | ✅ |
+    | **Laptop** | Tablet mode, auto-rotation, night light, power modes, battery care | ✅ |
+    | **Network** | Multi-PC interconnect: SSH, `.local` discovery, VNC over SSH | ✅ |
+    | **Streaming** | Parsec-style desktop streaming (Sunshine + Moonlight) | ✅ |
+    | **Extras** | Bandwidth-limited app launcher (trickle) | ✅ |
+    | **GRUB Theme** | Elite boot theme (needs sudo) | ⬜ |
+
+    The installer backs up any existing configs with date-stamped copies, preserves your per-machine `local.conf` on redeploys, and only enables the services (SSH, avahi, Sunshine) belonging to components you selected.
+
+### 🔄 Updating an Existing Install
+
+Already running this setup? Upgrade in place — no reinstall, no logout:
+
+```bash
+cd hyprland-config-release
+./setup.sh --update
+```
+
+Update mode:
+- **Pulls the latest repo** and remembers the components you picked at install time (no menu to re-answer).
+- **Installs only packages newly added** to your components (`--needed` skips everything you already have).
+- **Merges configs per-file**: untouched files are skipped, changed files are updated with your previous version kept next to them as `.bak_<date>`, and new files are simply added.
+- **Never touches `hypr/local.conf`** — keep your monitor layout and personal tweaks there and updates will never overwrite them.
+- **Live-reloads** Hyprland, Waybar, and SwayNC so changes apply immediately.
+
+### 🖥️ Per-Machine Configuration
+
+Monitor layout and other machine-specific settings live in `~/.config/hypr/local.conf`, so the same dotfiles run on a desktop and a laptop without edits to the shared config. Adjust it per machine (run `hyprctl monitors` for your monitor names) — `setup.sh` preserves your existing `local.conf` when redeploying.
 
 ---
 
@@ -68,7 +103,7 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 - **`battery_monitor.sh`**: Background daemon that sends urgent notifications when battery levels drop below 15% or reach 100%.
 - **`media_osd.sh`**: A custom On-Screen Display widget for volume and brightness controls, providing visual feedback without a heavy status bar update.
 - **`screenshot_tool.sh`**: Automated screen capture. Fullscreen (`SUPER+S`) or region selection (`SUPER+SHIFT+S`). Images are saved to `~/Pictures/Screenshots/`.
-- **`hints_popup.sh`**: A quick-start guide that displays essential shortcuts in a themed popup.
+- **`hints_popup.sh`**: A quick-start popup of essential shortcuts, generated live from `hyprland.conf` so it never goes stale.
 
 ### Rofi Menus
 - **`wallpaper_select.sh`**: A visual menu to browse and apply wallpapers from your library.
@@ -94,10 +129,72 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 | `SUPER + SHIFT + S` | Screenshot (Select Area) |
 | `SUPER + H` | Keybind Hints |
 | `SUPER + SHIFT + K` | Search All Keybinds |
+| `SUPER + R` | Remote PC Menu (SSH / View Screen) |
+| `SUPER + SHIFT + R` | Share My Screen on LAN (Toggle) |
+| `SUPER + SHIFT + M` | Streaming Host Toggle (Sunshine) |
+| `SUPER + N` | Night Light Toggle |
+| `SUPER + SHIFT + P` | Cycle Power Modes |
+| `SUPER + SHIFT + B` | Battery Conservation Toggle (Lenovo) |
+| `SUPER + SHIFT + O` | On-Screen Keyboard Toggle |
+| `SUPER + T` | Toggle Floating Mode |
+| `SUPER + P` | Toggle Pseudotile |
+| `SUPER + E` | Toggle Split Direction |
 | `SUPER + Arrow Keys` | Move Focus |
+| `SUPER + SHIFT + Arrow Keys` | Swap Window with Neighbor |
+| `SUPER + CTRL + Arrow Keys` | Resize Active Window |
 | `SUPER + [0-9]` | Switch Workspaces |
+| `SUPER + Mouse Wheel` | Cycle Workspaces |
+| `SUPER + `` ` `` | Toggle Scratchpad Workspace |
+| `Print` / `SHIFT + Print` | Screenshot (Fullscreen / Area) |
 
 ---
+
+## 💻 Laptop & 2-in-1 Features (Lenovo Yoga)
+
+The same config runs on both a desktop and a convertible laptop. Every laptop feature below is **hardware-gated**: it detects the required hardware at runtime and stays completely inert on a desktop, so nothing changes on machines without a battery, lid, or tablet-mode switch.
+
+| Windows Feature | Linux Equivalent Here | How It Activates |
+| :--- | :--- | :--- |
+| Tablet Mode | `tablet_mode.sh` | Automatically when the screen is flipped past 360° |
+| Touch Keyboard | `wvkbd` | Auto in tablet mode, or `SUPER + SHIFT + O` |
+| Auto-Rotation | `auto_rotate.sh` (iio-sensor-proxy) | Automatically in tablet mode; rotates touch input too |
+| Night Light | `night_light.sh` (hyprsunset) | `SUPER + N` |
+| Power Mode Slider | `power_profile.sh` (power-profiles-daemon) | `SUPER + SHIFT + P` |
+| Lenovo Vantage Battery Care | `battery_conservation.sh` (caps charge ~80%) | `SUPER + SHIFT + B` |
+| Screen & Sleep Timeouts | `hypridle.conf` (dim → lock → screen off → suspend) | Auto-started; desktops get a gentler profile (lock + screen off only, no suspend) |
+| Docked Lid Behavior | `clamshell.sh` | Lid close with external monitor = keep working; alone = lock |
+| Precision Touchpad Gestures | Hyprland gestures | 3-finger swipe switches workspaces |
+
+> **Note**: If tablet mode doesn't trigger on your convertible, run `hyprctl devices` and adjust the switch name in `hyprland.conf` to match your machine.
+
+---
+
+## 🌐 Multi-PC Interconnect & Screen Sharing
+
+Run these dotfiles on all your machines and they can find and use each other over your home network:
+
+- **Discovery**: machines advertise themselves via mDNS, so they're reachable as `<hostname>.local` — no IP addresses to remember. Enabled by the optional interconnect step in `setup.sh`.
+- **Remote PC menu** (`SUPER + R`): a Rofi menu that lists your other machines and offers:
+  - **Open Terminal (SSH)** — a full shell on the other PC.
+  - **Stream Desktop (Moonlight)** — Parsec-style low-latency streaming via [Sunshine](https://app.lizardbyte.dev/Sunshine/): hardware-encoded H.264/HEVC at 60+ fps with audio and gamepad support. Smooth enough for video and gaming. First time per machine: pair Moonlight with the host (PIN entered at `https://<host>:47990`).
+  - **View Screen (VNC over SSH)** — starts `wayvnc` on the remote machine and views/controls its desktop through an SSH tunnel. Higher latency than Moonlight and no audio, but zero pairing and nothing exposed on the network — the right tool for quick admin work. Requires SSH keys (`ssh-copy-id user@other-pc.local`, one time).
+- **Share my screen** (`SUPER + SHIFT + R`): quick unauthenticated VNC share on port 5900 for another viewer on your LAN. A persistent warning is shown while it's on — use the SSH-tunneled option above when possible, and only use this on networks you trust.
+- **Streaming host toggle** (`SUPER + SHIFT + M`): starts/stops the Sunshine host on this machine so other PCs can stream from it with Moonlight. `setup.sh` can also enable it permanently as a user service.
+- **AI on the other computer**: once SSH keys are exchanged, an AI assistant (e.g. Claude Code) running on one machine can operate the other one — `ssh yoga.local 'command'` works passwordlessly, so you can ask it to build, fix, or fetch things on the second PC.
+- **App screen sharing fixed**: `xdg-desktop-portal-hyprland` is now installed and the portal environment is set at startup, so sharing your screen in Discord, browser calls, and OBS works.
+
+---
+
+## 🖼️ Dynamic Theming (Wallust)
+
+Picking a wallpaper (`SUPER + W`) regenerates the Waybar and Rofi color files from the image via [wallust](https://codeberg.org/explosion-mental/wallust) — the config and templates ship in `dotfiles/.config/wallust/`. The Hyprland border/base theme stays Elite Black/Red by design.
+
+---
+
+## 🥾 Boot & Login Themes
+
+- **GRUB**: `setup.sh` offers to install the Elite GRUB theme (copies it to `/boot/grub/themes/elite` and sets `GRUB_THEME` in your existing `/etc/default/grub`). The file `system/grub/config` is a **reference only** — it contains machine-specific kernel parameters.
+- **SDDM**: copy `system/sddm/theme.conf` into your SDDM theme's folder (e.g. `/usr/share/sddm/themes/<name>/`) and `system/sddm/elite_v2.png` into its `backgrounds/` directory.
 
 ---
 

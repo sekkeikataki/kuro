@@ -12,7 +12,11 @@ DISK_CRITICAL=90 # Percentage
 
 # 1. Temperature Check (specifically targeting AMD k10temp or similar)
 # We extract the Tctl or edge temperature. Fallback to generic hwmon if k10temp isn't found.
-CURRENT_TEMP=$(sensors | grep -E '(Tctl|edge|temp1):' | awk '{print $2}' | sed 's/+//;s/°C//' | head -n 1 | cut -d. -f1)
+# Skipped silently if lm_sensors isn't installed.
+CURRENT_TEMP=""
+if command -v sensors &> /dev/null; then
+    CURRENT_TEMP=$(sensors | grep -E '(Tctl|edge|temp1):' | awk '{print $2}' | sed 's/+//;s/°C//' | head -n 1 | cut -d. -f1)
+fi
 
 if [[ -n "$CURRENT_TEMP" && "$CURRENT_TEMP" -ge "$TEMP_CRITICAL" ]]; then
     notify-send -u critical -a "Temp Monitor" -t 10000 \

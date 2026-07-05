@@ -23,20 +23,25 @@ if [[ -n "$SELECTED" ]]; then
     FULL_PATH="$WALLPAPER_DIR/$SELECTED"
     
     # 1. Set the wallpaper
-    if ! awww query &> /dev/null; then
-        awww-daemon &
+    if ! swww query &> /dev/null; then
+        swww-daemon &
         sleep 1
     fi
-    awww img "$FULL_PATH" --transition-type wipe --transition-duration 1
+    swww img "$FULL_PATH" --transition-type wipe --transition-duration 1
 
     # 2. Extract colors with Wallust (using custom black/red templates)
-    wallust run "$FULL_PATH"
+    #    Skipped gracefully if wallust isn't installed.
+    if command -v wallust &> /dev/null; then
+        wallust run "$FULL_PATH"
 
-    # 3. Reload UI components that depend on wallust (e.g. swaync, waybar)
-    swaync-client -rs
-    killall -SIGUSR2 waybar
-    
-    notify-send "Theme Applied" "Wallpaper and colors updated successfully."
+        # 3. Reload UI components that depend on wallust (e.g. swaync, waybar)
+        swaync-client -rs
+        killall -SIGUSR2 waybar
+
+        notify-send "Theme Applied" "Wallpaper and colors updated successfully."
+    else
+        notify-send "Wallpaper Applied" "Install 'wallust' to also update UI colors dynamically."
+    fi
 fi
 
 exit 0
