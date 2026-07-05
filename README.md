@@ -94,6 +94,10 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 | `SUPER + SHIFT + S` | Screenshot (Select Area) |
 | `SUPER + H` | Keybind Hints |
 | `SUPER + SHIFT + K` | Search All Keybinds |
+| `SUPER + N` | Night Light Toggle |
+| `SUPER + SHIFT + P` | Cycle Power Modes |
+| `SUPER + SHIFT + B` | Battery Conservation Toggle (Lenovo) |
+| `SUPER + SHIFT + O` | On-Screen Keyboard Toggle |
 | `SUPER + T` | Toggle Floating Mode |
 | `SUPER + P` | Toggle Pseudotile |
 | `SUPER + E` | Toggle Split Direction |
@@ -106,6 +110,24 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 | `Print` / `SHIFT + Print` | Screenshot (Fullscreen / Area) |
 
 ---
+
+## 💻 Laptop & 2-in-1 Features (Lenovo Yoga)
+
+The same config runs on both a desktop and a convertible laptop. Every laptop feature below is **hardware-gated**: it detects the required hardware at runtime and stays completely inert on a desktop, so nothing changes on machines without a battery, lid, or tablet-mode switch.
+
+| Windows Feature | Linux Equivalent Here | How It Activates |
+| :--- | :--- | :--- |
+| Tablet Mode | `tablet_mode.sh` | Automatically when the screen is flipped past 360° |
+| Touch Keyboard | `wvkbd` | Auto in tablet mode, or `SUPER + SHIFT + O` |
+| Auto-Rotation | `auto_rotate.sh` (iio-sensor-proxy) | Automatically in tablet mode; rotates touch input too |
+| Night Light | `night_light.sh` (hyprsunset) | `SUPER + N` |
+| Power Mode Slider | `power_profile.sh` (power-profiles-daemon) | `SUPER + SHIFT + P` |
+| Lenovo Vantage Battery Care | `battery_conservation.sh` (caps charge ~80%) | `SUPER + SHIFT + B` |
+| Screen & Sleep Timeouts | `hypridle.conf` (dim → lock → screen off → suspend) | Auto-started on laptops only |
+| Docked Lid Behavior | `clamshell.sh` | Lid close with external monitor = keep working; alone = lock |
+| Precision Touchpad Gestures | Hyprland gestures | 3-finger swipe switches workspaces |
+
+> **Note**: If tablet mode doesn't trigger on your convertible, run `hyprctl devices` and adjust the switch name in `hyprland.conf` to match your machine.
 
 ---
 

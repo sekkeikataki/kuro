@@ -24,7 +24,15 @@ pamixer
 brightnessctl
 libnotify
 playerctl
+jq
 # Bandwidth limiting for throttled_launcher.sh
 trickle
 # Dynamic color theming from wallpapers (wallpaper_select.sh)
 wallust
+# Laptop / 2-in-1 features (harmless on desktops - the services only
+# activate when the matching hardware is detected)
+hypridle
+hyprsunset
+iio-sensor-proxy
+wvkbd
+power-profiles-daemon
