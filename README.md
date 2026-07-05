@@ -5,7 +5,7 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
 ---
 
 ## ✨ Premium Features
-- **Smart Installer**: Detects your AUR helper (`yay`/`paru`) and handles all dependencies automatically.
+- **Interactive Installer**: A checklist menu where you pick exactly the components you want — installs `yay` for you if needed and only sets up what you selected.
 - **Intelligent Backups**: Every installation automatically creates date-stamped backups of your existing `~/.config/` files.
 - **Dynamic Theming**: Pre-configured "Elite Carbon" themes for Rofi, Waybar, and Alacritty.
 - **Bandwidth Control**: Integrated `trickle` support for launching apps with data-saving limits.
@@ -17,8 +17,7 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
 ## 🚀 Quick Installation
 
 ### Prerequisites
-- **Arch Linux** (or any Arch-based distribution).
-- **AUR Helper**: `yay` or `paru` must be installed.
+- **Arch Linux** (or any Arch-based distribution). That's it — the installer offers to install `yay` for you if no AUR helper is present.
 
 ### 🛠️ Installation
 
@@ -28,12 +27,27 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
     cd hyprland-config-release
     ```
 
-2.  **Run the Setup Script**:
+2.  **Run the Interactive Installer**:
     ```bash
     chmod +x setup.sh
     ./setup.sh
     ```
-    *The script will guide you through package installation, configuration deployment, and (optionally) the GRUB boot theme.*
+
+3.  **Pick your components** in the checklist menu (`SPACE` to toggle, `ENTER` to confirm). Only what you tick gets installed and set up — unticked features stay completely dormant:
+
+    | Component | What You Get | Default |
+    | :--- | :--- | :---: |
+    | **Core Desktop** | Hyprland, Waybar, Rofi, SwayNC, wlogout, Alacritty, portals, dotfiles | Always |
+    | **Media** | Screenshots (grim/slurp/swappy), volume/brightness OSD, media keys | ✅ |
+    | **Bluetooth** | Blueman applet + manager | ✅ |
+    | **Theming** | Dynamic UI colors from your wallpaper (wallust) | ✅ |
+    | **Laptop** | Tablet mode, auto-rotation, night light, power modes, battery care | ✅ |
+    | **Network** | Multi-PC interconnect: SSH, `.local` discovery, VNC over SSH | ✅ |
+    | **Streaming** | Parsec-style desktop streaming (Sunshine + Moonlight) | ✅ |
+    | **Extras** | Bandwidth-limited app launcher (trickle) | ✅ |
+    | **GRUB Theme** | Elite boot theme (needs sudo) | ⬜ |
+
+    The installer backs up any existing configs with date-stamped copies, preserves your per-machine `local.conf` on redeploys, and only enables the services (SSH, avahi, Sunshine) belonging to components you selected.
 
 ### 🖥️ Per-Machine Configuration
 

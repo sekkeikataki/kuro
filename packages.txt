@@ -1,4 +1,10 @@
-# Essential Packages
+# ==============================================================================
+# Package groups for the interactive installer (setup.sh).
+# Format: '## <id> - <Description>' starts a group; package names follow.
+# The 'core' group is always installed; everything else is selectable.
+# ==============================================================================
+
+## core - Core desktop (Hyprland, bar, launcher, terminal, portals)
 hyprland
 waybar
 rofi-wayland
@@ -13,40 +19,45 @@ ttf-jetbrains-mono-nerd
 inter-font
 nm-connection-editor
 network-manager-applet
-bluez
-bluez-utils
-blueman
-# Optional but recommended
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+jq
+libnotify
+wl-clipboard
+
+## media - Screenshots, volume/brightness OSD, media keys
 grim
 slurp
 swappy
-wl-clipboard
-# Script dependencies (media OSD, notifications, media keys)
 pamixer
 brightnessctl
-libnotify
 playerctl
-jq
-# Bandwidth limiting for throttled_launcher.sh
-trickle
-# Dynamic color theming from wallpapers (wallpaper_select.sh)
+
+## bluetooth - Bluetooth support (blueman applet + manager)
+bluez
+bluez-utils
+blueman
+
+## theming - Dynamic UI colors from your wallpaper (wallust)
 wallust
-# Screen sharing in apps (Discord, browser calls) - Wayland portals
-xdg-desktop-portal-hyprland
-xdg-desktop-portal-gtk
-# Multi-PC interconnect: SSH + mDNS discovery + VNC screen sharing
-openssh
-avahi
-nss-mdns
-wayvnc
-tigervnc
-# Parsec-style low-latency desktop streaming (hardware encode, audio, gamepads)
-sunshine
-moonlight-qt
-# Laptop / 2-in-1 features (harmless on desktops - the services only
-# activate when the matching hardware is detected)
+
+## laptop - Laptop & 2-in-1 features (tablet mode, auto-rotate, night light, power modes)
 hypridle
 hyprsunset
 iio-sensor-proxy
 wvkbd
 power-profiles-daemon
+
+## network - Multi-PC interconnect (SSH, network discovery, VNC over SSH)
+openssh
+avahi
+nss-mdns
+wayvnc
+tigervnc
+
+## streaming - Parsec-style desktop streaming (Sunshine host + Moonlight client)
+sunshine
+moonlight-qt
+
+## extras - Bandwidth-limited app launcher (trickle)
+trickle
