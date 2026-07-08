@@ -11,15 +11,15 @@
         "height": 40,               // Bar height in pixels
 
         // --- Module Layout ---
-        "modules-left": ["clock", "custom/launcher"],
+        "modules-left": ["custom/launcher", "clock", "mpris"],
         "modules-center": ["hyprland/workspaces"],
-        "modules-right": ["tray", "network", "pulseaudio", "battery", "custom/power"],
+        "modules-right": ["cpu", "memory", "network", "pulseaudio", "custom/recording", "custom/caffeine", "battery", "tray", "custom/power"],
 
         // --- Module Definitions ---
 
         // Network: Shows Wi-Fi/Ethernet status and bandwidth
         "network": {
-            "format-wifi": " {bandwidthDownBytes}",
+            "format-wifi": " {bandwidthDownBytes}",
             "format-ethernet": "󰈀 {bandwidthDownBytes}",
             "format-disconnected": "󰤮",
             "interval": 2,
@@ -34,14 +34,46 @@
             "format-icons": {
                 "1": "❶", "2": "❷", "3": "❸", "4": "❹", "5": "❺",
                 "6": "❻", "7": "❼", "8": "❽", "9": "❾", "10": "❿",
-                "active": "", "default": ""
+                "active": "", "default": ""
             }
         },
 
         // Clock: Shows current time and date
         "clock": {
-            "format": " {:%H:%M}",
+            "format": " {:%H:%M}",
+            "format-alt": " {:%a %d %b}",
             "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+        },
+
+        // CPU: Live processor load (reads /proc, so it works on any machine)
+        "cpu": {
+            "interval": 5,
+            "format": " {usage}%",
+            "states": { "warning": 70, "critical": 90 },
+            "tooltip-format": "CPU load average: {load}"
+        },
+
+        // Memory: RAM usage
+        "memory": {
+            "interval": 5,
+            "format": " {percentage}%",
+            "states": { "warning": 75, "critical": 90 },
+            "tooltip-format": "RAM {used:0.1f}G / {total:0.1f}G   Swap {swapUsed:0.1f}G"
+        },
+
+        // Now Playing: title/artist of the current media (click to play/pause,
+        // scroll to skip). Uses MPRIS, so it follows Spotify, browsers, mpv, etc.
+        "mpris": {
+            "format": "{player_icon} {dynamic}",
+            "format-paused": "{status_icon} <i>{dynamic}</i>",
+            "player-icons": { "default": "", "spotify": "", "firefox": "", "chromium": "", "mpv": "" },
+            "status-icons": { "paused": "" },
+            "dynamic-order": ["title", "artist"],
+            "max-length": 38,
+            "tooltip": true,
+            "on-click": "playerctl play-pause",
+            "on-scroll-up": "playerctl next",
+            "on-scroll-down": "playerctl previous"
         },
 
         // Audio: Controls volume and shows output device
@@ -52,22 +84,44 @@
                 "headphone": "󰋋",
                 "hands-free": "󰋋",
                 "headset": "󰋋",
-                "phone": "",
-                "portable": "",
-                "car": "",
+                "phone": "",
+                "portable": "",
+                "car": "",
                 "default": ["󰕿", "󰖀", "󰕾"]
             },
-            "on-click": "pavucontrol"
+            "on-click": "pavucontrol",
+            "on-click-right": "~/.config/hypr/scripts/media_osd.sh volume_mute"
+        },
+
+        // Recording indicator: only visible while wf-recorder is running.
+        // Click it to stop the recording.
+        "custom/recording": {
+            "exec": "~/.config/hypr/scripts/screen_record.sh status",
+            "return-type": "json",
+            "interval": 2,
+            "signal": 9,
+            "on-click": "~/.config/hypr/scripts/screen_record.sh stop",
+            "tooltip": true
+        },
+
+        // Caffeine: click to keep the screen awake (pauses idle/lock/sleep).
+        "custom/caffeine": {
+            "exec": "~/.config/hypr/scripts/idle_inhibitor.sh status",
+            "return-type": "json",
+            "interval": 5,
+            "signal": 8,
+            "on-click": "~/.config/hypr/scripts/idle_inhibitor.sh toggle",
+            "tooltip": true
         },
 
         // Battery: Shows capacity and charging status
         "battery": {
             "states": { "warning": 30, "critical": 15 },
             "format": "{icon} {capacity}%",
-            "format-charging": " {capacity}%",
-            "format-plugged": " {capacity}%",
+            "format-charging": " {capacity}%",
+            "format-plugged": " {capacity}%",
             "format-alt": "{icon} {time}",
-            "format-icons": ["", "", "", "", ""]
+            "format-icons": ["", "", "", "", ""]
         },
 
         // Custom Launcher: Opens the Rofi app menu
@@ -79,7 +133,7 @@
 
         // Custom Power: Opens the Logout menu
         "custom/power": {
-            "format": "",
+            "format": "",
             "on-click": "wlogout",
             "tooltip": false
         }

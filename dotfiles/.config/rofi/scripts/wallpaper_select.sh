@@ -29,6 +29,9 @@ if [[ -n "$SELECTED" ]]; then
     fi
     swww img "$FULL_PATH" --transition-type wipe --transition-duration 1
 
+    # Remember this choice so it is restored automatically on next login.
+    "$HOME/.config/hypr/scripts/wallpaper.sh" set "$FULL_PATH"
+
     # 2. Extract colors with Wallust (using custom black/red templates)
     #    Skipped gracefully if wallust isn't installed.
     if command -v wallust &> /dev/null; then
