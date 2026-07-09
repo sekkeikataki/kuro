@@ -30,6 +30,9 @@
     "script-fail-notify": true,
     "widgets": [
       "title",
+      "mpris",
+      "volume",
+      "buttons-grid",
       "dnd",
       "notifications"
     ],
@@ -41,6 +44,24 @@
       },
       "dnd": {
         "text": "Do Not Disturb"
+      },
+      "mpris": {
+        "image-size": 92,
+        "image-radius": 12
+      },
+      "volume": {
+        "label": "󰕾",
+        "show-per-app": false
+      },
+      "buttons-grid": {
+        "actions": [
+          { "label": "", "command": "swaync-client -cp -sw && sleep 0.3 && ~/.config/hypr/scripts/screenshot_tool.sh area" },
+          { "label": "", "command": "swaync-client -cp -sw && sleep 0.3 && hyprpicker -a" },
+          { "label": "", "command": "~/.config/hypr/scripts/idle_inhibitor.sh toggle" },
+          { "label": "", "command": "~/.config/hypr/scripts/night_light.sh" },
+          { "label": "", "command": "swaync-client -cp -sw && ~/.config/rofi/scripts/wallpaper_select.sh" },
+          { "label": "", "command": "swaync-client -cp -sw && sleep 0.2 && wlogout -b 6 -l ~/.config/wlogout/layout -C ~/.config/wlogout/style.css" }
+        ]
       }
     }
   }

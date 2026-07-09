@@ -38,32 +38,120 @@ window#waybar.top-bar #custom-launcher {
     transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.68);
 }
 
+#workspaces button:hover {
+    color: @accent;
+    background: rgba(255, 51, 51, 0.05);
+    box-shadow: none;
+    text-shadow: none;
+}
+
 #workspaces button.active {
     color: @accent;
     background: rgba(255, 51, 51, 0.1);
     border-radius: 8px;
 }
 
+/* Shared pill styling for every right/left module */
 #clock,
 #battery,
 #pulseaudio,
 #network,
+#cpu,
+#memory,
+#mpris,
 #custom-launcher,
 #custom-power,
+#custom-caffeine,
+#custom-recording,
+#custom-notification,
 #tray {
-    padding: 0 15px;
+    padding: 0 14px;
     margin: 5px 2px;
     border-radius: 8px;
+    transition: background 0.2s ease-in-out, color 0.2s ease-in-out;
 }
 
-#network {
-    color: @accent;
+/* Subtle hover feedback on interactive modules */
+#clock:hover,
+#pulseaudio:hover,
+#network:hover,
+#cpu:hover,
+#memory:hover,
+#mpris:hover,
+#custom-launcher:hover,
+#custom-power:hover,
+#custom-caffeine:hover,
+#custom-notification:hover {
+    background: rgba(255, 51, 51, 0.1);
 }
 
-#custom-launcher {
-    color: @accent;
-}
-
+#network,
+#custom-launcher,
 #custom-power {
     color: @accent;
+}
+
+/* Notification bell: normal when quiet, accent + faint glow when unread */
+#custom-notification {
+    color: @foreground;
+}
+#custom-notification.notification,
+#custom-notification.dnd-notification {
+    color: @accent;
+}
+
+#cpu {
+    color: #ff8a8a;
+}
+
+#memory {
+    color: #ffb0b0;
+}
+
+#mpris {
+    color: @foreground;
+}
+
+/* Caffeine: dim when idle management is active, bright accent when awake-locked */
+#custom-caffeine {
+    color: #666666;
+}
+#custom-caffeine.active {
+    color: @accent;
+}
+
+/* Warning / critical states for the system stats */
+#cpu.warning,
+#memory.warning,
+#battery.warning {
+    color: #e5c07b;
+}
+#cpu.critical,
+#memory.critical,
+#battery.critical {
+    color: @accent;
+}
+#battery.critical:not(.charging) {
+    animation-name: blink;
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* Recording indicator: only rendered while recording; gently pulses red */
+#custom-recording {
+    color: @accent;
+    background: rgba(255, 51, 51, 0.12);
+    animation-name: blink;
+    animation-duration: 1.2s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink {
+    to {
+        opacity: 0.35;
+    }
 }

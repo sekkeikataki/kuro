@@ -194,3 +194,82 @@
     background: @foreground;
     border-radius: 8px;
 }
+
+/* --- Control-center widgets: now-playing, volume, quick actions --- */
+.widget-mpris {
+    background: rgba(26, 26, 26, 0.5);
+    border: 1px solid @accent;
+    border-radius: 8px;
+    margin: 8px;
+    padding: 4px;
+}
+
+.widget-mpris-player {
+    padding: 8px;
+    color: @foreground;
+}
+
+.widget-mpris-title {
+    font-weight: bold;
+    font-size: 1.15rem;
+}
+
+.widget-mpris-subtitle {
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.widget-volume {
+    background: rgba(26, 26, 26, 0.5);
+    border: 1px solid @accent;
+    border-radius: 8px;
+    margin: 8px;
+    padding: 8px 12px;
+    color: @foreground;
+}
+
+/* Slider parts (volume, and brightness where present) */
+trough {
+    background: @alt-bg;
+    border: none;
+    border-radius: 8px;
+    min-height: 8px;
+}
+
+highlight {
+    background: @accent;
+    border-radius: 8px;
+    min-height: 8px;
+}
+
+slider {
+    background: @foreground;
+    border: none;
+    border-radius: 100%;
+    min-width: 14px;
+    min-height: 14px;
+}
+
+.widget-buttons-grid {
+    background: rgba(26, 26, 26, 0.5);
+    border: 1px solid @accent;
+    border-radius: 8px;
+    margin: 8px;
+    padding: 8px;
+}
+
+.widget-buttons-grid>flowbox>flowboxchild>button {
+    background: transparent;
+    border: 1px solid @accent;
+    border-radius: 8px;
+    margin: 4px;
+    padding: 10px;
+    color: @foreground;
+    font-size: 1.3rem;
+    transition: all 0.15s ease-in-out;
+}
+
+.widget-buttons-grid>flowbox>flowboxchild>button:hover {
+    background: @alt-bg;
+    color: @accent;
+}

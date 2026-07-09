@@ -7,8 +7,13 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
 ## ✨ Premium Features
 - **Interactive Installer**: A checklist menu where you pick exactly the components you want — installs `yay` for you if needed and only sets up what you selected.
 - **One-Command Updates**: `./setup.sh --update` upgrades an existing install in place — per-file config merging with backups, and a live session reload.
+- **Live System Bar**: Now-playing media, CPU, RAM, network throughput, and battery — all glanceable, with click-to-act controls.
+- **Screen Recording & Caffeine**: One-key screen capture to `.mp4` (with audio when available) and a keep-awake toggle for videos and long reads.
+- **Screen Color Picker**: Grab any pixel's hex code straight to your clipboard (`SUPER+SHIFT+C`).
+- **Smooth on High-Refresh**: Adaptive sync (VRR) plus variable-frame-rate rendering keeps motion tear-free and the GPU quiet when idle.
+- **Persistent Wallpaper**: Your last-chosen wallpaper is restored automatically on login — no more blank desktop at startup.
 - **Intelligent Backups**: Every installation automatically creates date-stamped backups of your existing `~/.config/` files.
-- **Dynamic Theming**: Pre-configured "Elite Carbon" themes for Rofi, Waybar, and Alacritty.
+- **Dynamic Theming**: Pre-configured "Elite Carbon" themes for Rofi, Waybar, and Alacritty, with wallpaper-driven accent colors via wallust.
 - **Bandwidth Control**: Integrated `trickle` support for launching apps with data-saving limits.
 - **Optimized Workflow**: Searchable clipboard, searchable keybinds, and quick-access network management.
 - **Security-Focused**: Built-in scripts for secure, sanitized updates.
@@ -79,7 +84,7 @@ Monitor layout and other machine-specific settings live in `~/.config/hypr/local
 | **Window Manager** | **Hyprland** | Dynamic tiling with GPU-accelerated animations and smart gaps. |
 | **Status Bar** | **Waybar** | Features custom modules for Network, CPU, RAM, Battery, and Media. |
 | **App Launcher** | **Rofi** | Custom carbon-themed drun, window, and script menus. |
-| **Notifications** | **SwayNC** | High-contrast red notifications with an integrated action center. |
+| **Notifications** | **SwayNC** | High-contrast red notifications, plus a full control center: now-playing media, a volume slider, and quick-action buttons (screenshot, color picker, caffeine, night light, wallpaper, power). A bell in Waybar shows unread count and toggles Do-Not-Disturb. |
 | **Power Menu** | **wlogout** | Elegant full-screen overlay for session management. |
 | **Terminal** | **Alacritty** | Blazing fast terminal with JetBrains Mono Nerd Font integration. |
 | **Wallpapers** | **swww** | Hardware-accelerated wallpaper daemon with smooth fade transitions. |
@@ -103,6 +108,9 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 - **`battery_monitor.sh`**: Background daemon that sends urgent notifications when battery levels drop below 15% or reach 100%.
 - **`media_osd.sh`**: A custom On-Screen Display widget for volume and brightness controls, providing visual feedback without a heavy status bar update.
 - **`screenshot_tool.sh`**: Automated screen capture. Fullscreen (`SUPER+S`) or region selection (`SUPER+SHIFT+S`). Images are saved to `~/Pictures/Screenshots/`.
+- **`screen_record.sh`**: One-key screen recording with `wf-recorder` — focused monitor (`SUPER+ALT+R`) or a selected region (`SUPER+ALT+SHIFT+R`), with audio when a sink is available. A blinking indicator in Waybar shows while recording; videos land in `~/Videos/Recordings/`.
+- **`idle_inhibitor.sh`**: "Caffeine" toggle (`SUPER+SHIFT+I` or click the Waybar coffee icon) that pauses idle dimming, locking, and sleep — then restores the correct laptop/desktop profile when you turn it off.
+- **`wallpaper.sh`**: Restores your last-used wallpaper on login and remembers new choices, so the desktop is never blank at startup.
 - **`hints_popup.sh`**: A quick-start popup of essential shortcuts, generated live from `hyprland.conf` so it never goes stale.
 
 ### Rofi Menus
@@ -127,6 +135,11 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 | `SUPER + V` | Clipboard History Manager |
 | `SUPER + S` | Screenshot (Fullscreen) |
 | `SUPER + SHIFT + S` | Screenshot (Select Area) |
+| `SUPER + ALT + R` | Screen Record — Fullscreen (Toggle) |
+| `SUPER + ALT + SHIFT + R` | Screen Record — Select Area (Toggle) |
+| `SUPER + SHIFT + C` | Color Picker (hex → clipboard) |
+| `SUPER + SHIFT + I` | Caffeine — Keep Screen Awake (Toggle) |
+| `SUPER + A` | Toggle Notification Center |
 | `SUPER + H` | Keybind Hints |
 | `SUPER + SHIFT + K` | Search All Keybinds |
 | `SUPER + R` | Remote PC Menu (SSH / View Screen) |

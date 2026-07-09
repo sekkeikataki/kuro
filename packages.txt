@@ -25,10 +25,12 @@ jq
 libnotify
 wl-clipboard
 
-## media - Screenshots, volume/brightness OSD, media keys
+## media - Screenshots, screen recording, color picker, volume/brightness OSD, media keys
 grim
 slurp
 swappy
+wf-recorder
+hyprpicker
 pamixer
 brightnessctl
 playerctl
