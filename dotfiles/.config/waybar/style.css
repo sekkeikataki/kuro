@@ -63,6 +63,7 @@ window#waybar.top-bar #custom-launcher {
 #custom-power,
 #custom-caffeine,
 #custom-recording,
+#custom-notification,
 #tray {
     padding: 0 14px;
     margin: 5px 2px;
@@ -79,13 +80,23 @@ window#waybar.top-bar #custom-launcher {
 #mpris:hover,
 #custom-launcher:hover,
 #custom-power:hover,
-#custom-caffeine:hover {
+#custom-caffeine:hover,
+#custom-notification:hover {
     background: rgba(255, 51, 51, 0.1);
 }
 
 #network,
 #custom-launcher,
 #custom-power {
+    color: @accent;
+}
+
+/* Notification bell: normal when quiet, accent + faint glow when unread */
+#custom-notification {
+    color: @foreground;
+}
+#custom-notification.notification,
+#custom-notification.dnd-notification {
     color: @accent;
 }
 

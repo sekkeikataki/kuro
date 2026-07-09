@@ -84,7 +84,7 @@ Monitor layout and other machine-specific settings live in `~/.config/hypr/local
 | **Window Manager** | **Hyprland** | Dynamic tiling with GPU-accelerated animations and smart gaps. |
 | **Status Bar** | **Waybar** | Features custom modules for Network, CPU, RAM, Battery, and Media. |
 | **App Launcher** | **Rofi** | Custom carbon-themed drun, window, and script menus. |
-| **Notifications** | **SwayNC** | High-contrast red notifications with an integrated action center. |
+| **Notifications** | **SwayNC** | High-contrast red notifications, plus a full control center: now-playing media, a volume slider, and quick-action buttons (screenshot, color picker, caffeine, night light, wallpaper, power). A bell in Waybar shows unread count and toggles Do-Not-Disturb. |
 | **Power Menu** | **wlogout** | Elegant full-screen overlay for session management. |
 | **Terminal** | **Alacritty** | Blazing fast terminal with JetBrains Mono Nerd Font integration. |
 | **Wallpapers** | **swww** | Hardware-accelerated wallpaper daemon with smooth fade transitions. |

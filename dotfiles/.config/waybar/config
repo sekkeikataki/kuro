@@ -13,7 +13,7 @@
         // --- Module Layout ---
         "modules-left": ["custom/launcher", "clock", "mpris"],
         "modules-center": ["hyprland/workspaces"],
-        "modules-right": ["cpu", "memory", "network", "pulseaudio", "custom/recording", "custom/caffeine", "battery", "tray", "custom/power"],
+        "modules-right": ["cpu", "memory", "network", "pulseaudio", "custom/recording", "custom/caffeine", "battery", "tray", "custom/notification", "custom/power"],
 
         // --- Module Definitions ---
 
@@ -129,6 +129,29 @@
             "format": "󰣇",
             "on-click": "rofi -show drun",
             "tooltip": false
+        },
+
+        // Notifications: bell with unread count. Left-click opens the control
+        // center; right-click toggles Do-Not-Disturb.
+        "custom/notification": {
+            "tooltip": false,
+            "format": "{icon}",
+            "format-icons": {
+                "notification": "󱅫",
+                "none": "󰂚",
+                "dnd-notification": "󰂛",
+                "dnd-none": "󰂛",
+                "inhibited-notification": "󱅫",
+                "inhibited-none": "󰂚",
+                "dnd-inhibited-notification": "󰂛",
+                "dnd-inhibited-none": "󰂛"
+            },
+            "return-type": "json",
+            "exec-if": "which swaync-client",
+            "exec": "swaync-client -swb",
+            "on-click": "swaync-client -t -sw",
+            "on-click-right": "swaync-client -d -sw",
+            "escape": true
         },
 
         // Custom Power: Opens the Logout menu
