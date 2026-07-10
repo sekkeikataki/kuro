@@ -21,7 +21,6 @@ configuration {
 
 /* --- Global Properties (Tokens) --- */
 * {
-    background-alt:              rgba(26, 26, 26, 0.6); // Slightly lighter background for items
     selected:                    rgba(255, 51, 51, 0.8); // Red color for selected items
     active:                      rgba(255, 51, 51, 0.1); // Subtle red for active items
     urgent:                      #E06C75;                // Red color for alerts

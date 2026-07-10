@@ -5,7 +5,7 @@
 # ==============================================================================
 
 # Parse the config for bindings, clean up the output, and pass to Rofi
-grep -E '^bind(e|m|)?\s*=' ~/.config/hypr/hyprland.conf | \
+grep -E '^bind[elm]* = ' ~/.config/hypr/hyprland.conf | \
     sed 's/bind[a-z]* = //g' | \
     sed 's/, exec, / -> /g' | \
     sed 's/, / + /g' | \

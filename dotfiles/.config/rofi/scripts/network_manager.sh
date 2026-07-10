@@ -21,7 +21,11 @@ chosen=$(echo -e "$options" | grep -v '^[[:space:]]*$' | rofi -dmenu -i -p "󰈀
 # Handle the selection
 if [ -n "$chosen" ]; then
     if [[ "$chosen" == *"Toggle Wi-Fi"* ]]; then
-        nmcli radio wifi | grep -q "enabled" && nmcli radio wifi off || nmcli radio wifi on
+        if nmcli radio wifi | grep -q "enabled"; then
+            nmcli radio wifi off
+        else
+            nmcli radio wifi on
+        fi
     elif [[ "$chosen" == *"Network Settings"* ]]; then
         alacritty -T "Network Manager" -e nmtui &
     elif [[ "$chosen" == *"󰤨"* || "$chosen" == *"󰤪"* ]]; then

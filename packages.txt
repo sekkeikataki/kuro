@@ -6,6 +6,7 @@
 
 ## core - Core desktop (Hyprland, bar, launcher, terminal, portals)
 hyprland
+hyprlock
 waybar
 rofi-wayland
 swaync
@@ -27,6 +28,9 @@ libnotify
 wl-clipboard
 
 ## media - Screenshots, screen recording, color picker, volume/brightness OSD, media keys
+pipewire
+pipewire-pulse
+wireplumber
 grim
 slurp
 swappy
