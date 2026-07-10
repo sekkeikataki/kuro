@@ -112,6 +112,14 @@ window#waybar.top-bar #custom-launcher {
     color: @foreground;
 }
 
+/* Active window title: quiet, secondary information */
+#window {
+    color: rgba(221, 221, 221, 0.6);
+    font-style: italic;
+    padding: 0 14px;
+    margin: 5px 2px;
+}
+
 /* Caffeine: dim when idle management is active, bright accent when awake-locked */
 #custom-caffeine {
     color: #666666;

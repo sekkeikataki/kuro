@@ -11,7 +11,7 @@
         "height": 40,               // Bar height in pixels
 
         // --- Module Layout ---
-        "modules-left": ["custom/launcher", "clock", "mpris"],
+        "modules-left": ["custom/launcher", "clock", "mpris", "hyprland/window"],
         "modules-center": ["hyprland/workspaces"],
         "modules-right": ["cpu", "memory", "network", "pulseaudio", "custom/recording", "custom/caffeine", "battery", "tray", "custom/notification", "custom/power"],
 
@@ -36,6 +36,13 @@
                 "6": "❻", "7": "❼", "8": "❽", "9": "❾", "10": "❿",
                 "active": "", "default": ""
             }
+        },
+
+        // Active window title (per monitor); hidden when the workspace is empty
+        "hyprland/window": {
+            "format": "{title}",
+            "max-length": 40,
+            "separate-outputs": true
         },
 
         // Clock: Shows current time and date
