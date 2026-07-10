@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Script: screenshot_tool.sh
-# Purpose: Robust screenshot utility with Swappy integration and dependency fallbacks.
-# Dependencies: grim, slurp, swappy (optional), grimblast (optional)
+# Purpose: Silent screenshot utility - captures, saves, and copies to clipboard.
+#           No preview/editor popup.
+# Dependencies: grim, slurp (for area), wl-clipboard (wl-copy)
 # Usage: ./screenshot_tool.sh [area|screen|window]
 # ==============================================================================
 
@@ -10,37 +11,32 @@ ACTION=$1
 SAVE_DIR="$HOME/Pictures/Screenshots"
 mkdir -p "$SAVE_DIR"
 
-# Generate a timestamped filename
 FILE_NAME="screenshot_$(date +'%Y-%m-%d_%H-%M-%S').png"
 SAVE_PATH="$SAVE_DIR/$FILE_NAME"
 
-# Check for required base dependencies
-if ! command -v grim &> /dev/null || ! command -v slurp &> /dev/null; then
-    notify-send -u critical "Screenshot Error" "grim and slurp are required. Please install them."
+if ! command -v grim &> /dev/null || ! command -v wl-copy &> /dev/null; then
+    notify-send -u critical "Screenshot Error" "grim and wl-clipboard (wl-copy) are required."
     exit 1
 fi
 
+copy_clipboard() {
+    tee "$SAVE_PATH" | wl-copy -t image/png && \
+        notify-send -t 1500 "Screenshot" "Copied to clipboard"
+}
+
 case "$ACTION" in
     area)
-        killall swappy 2>/dev/null
         GEOM=$(slurp)
-        if [ -z "$GEOM" ]; then
-            exit 0
-        fi
-        grim -g "$GEOM" - | swappy -f - -o "$SAVE_PATH"
+        [ -z "$GEOM" ] && exit 0
+        grim -g "$GEOM" - | copy_clipboard
         ;;
     screen)
-        killall swappy 2>/dev/null
-        grim - | swappy -f - -o "$SAVE_PATH"
+        grim - | copy_clipboard
         ;;
     window)
-        killall swappy 2>/dev/null
-        if command -v grimblast &> /dev/null; then
-            grimblast save active - | swappy -f - -o "$SAVE_PATH"
-        else
-             GEOM=$(hyprctl activewindow -j | jq -r '"\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"')
-             grim -g "$GEOM" - | swappy -f - -o "$SAVE_PATH"
-        fi
+        GEOM=$(hyprctl activewindow -j | jq -r '"\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"')
+        [ -z "$GEOM" ] && exit 0
+        grim -g "$GEOM" - | copy_clipboard
         ;;
     *)
         echo "Usage: $0 {area|screen|window}"
