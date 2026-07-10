@@ -11,6 +11,8 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
 - **Screen Recording & Caffeine**: One-key screen capture to `.mp4` (with audio when available) and a keep-awake toggle for videos and long reads.
 - **Screen Color Picker**: Grab any pixel's hex code straight to your clipboard (`SUPER+SHIFT+C`).
 - **Smooth on High-Refresh**: Adaptive sync (VRR) plus variable-frame-rate rendering keeps motion tear-free and the GPU quiet when idle.
+- **Movie-Proof Idle**: Fullscreen apps (video, games) automatically inhibit dimming, locking, and sleep — no more lock screen mid-film.
+- **Coherent Dark Look**: GTK apps follow the dark theme automatically, the Bibata cursor is installed (not just configured), and XWayland apps stay sharp on scaled displays.
 - **Persistent Wallpaper**: Your last-chosen wallpaper is restored automatically on login — no more blank desktop at startup.
 - **Intelligent Backups**: Every installation automatically creates date-stamped backups of your existing `~/.config/` files.
 - **Dynamic Theming**: Pre-configured "Elite Carbon" themes for Rofi, Waybar, and Alacritty, with wallpaper-driven accent colors via wallust.
@@ -133,6 +135,7 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 | `SUPER + F` | Toggle Fullscreen |
 | `SUPER + W` | Change Wallpaper |
 | `SUPER + V` | Clipboard History Manager |
+| `SUPER + SHIFT + V` | Delete an Entry from Clipboard History |
 | `SUPER + S` | Screenshot (Fullscreen) |
 | `SUPER + SHIFT + S` | Screenshot (Select Area) |
 | `SUPER + ALT + R` | Screen Record — Fullscreen (Toggle) |
@@ -157,6 +160,8 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 | `SUPER + CTRL + Arrow Keys` | Resize Active Window |
 | `SUPER + [0-9]` | Switch Workspaces |
 | `SUPER + Mouse Wheel` | Cycle Workspaces |
+| `SUPER + , / .` | Cycle Workspaces (Keyboard) |
+| `SUPER + X` | Jump Back to Last Workspace |
 | `SUPER + `` ` `` | Toggle Scratchpad Workspace |
 | `Print` / `SHIFT + Print` | Screenshot (Fullscreen / Area) |
 

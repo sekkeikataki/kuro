@@ -17,6 +17,7 @@ pavucontrol
 hyprpolkitagent
 ttf-jetbrains-mono-nerd
 inter-font
+bibata-cursor-theme
 nm-connection-editor
 network-manager-applet
 xdg-desktop-portal-hyprland
