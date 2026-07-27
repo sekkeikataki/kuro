@@ -148,6 +148,25 @@ install_packages() {
 }
 
 # ==============================================================================
+# Phase 3b: swww was renamed to awww upstream - the 'swww' package now ships
+# its binaries as 'awww' / 'awww-daemon'. The config and scripts here still
+# call 'swww' / 'swww-daemon', so create compatibility symlinks in
+# /usr/local/bin when only the renamed binaries are present.
+# Idempotent: a no-op once 'swww' already resolves.
+# ==============================================================================
+link_swww_compat() {
+    command -v swww >/dev/null 2>&1 && return 0
+    if command -v awww >/dev/null 2>&1; then
+        print_info "swww was renamed to awww upstream - creating swww compatibility symlinks..."
+        sudo ln -sf "$(command -v awww)" /usr/local/bin/swww
+        if command -v awww-daemon >/dev/null 2>&1; then
+            sudo ln -sf "$(command -v awww-daemon)" /usr/local/bin/swww-daemon
+        fi
+        print_success "swww compatibility symlinks created (/usr/local/bin/swww, swww-daemon)."
+    fi
+}
+
+# ==============================================================================
 # Phase 4: Deploy the dotfiles (with backups; unpicked features stay dormant
 # because every optional script checks for its tools at runtime)
 # ==============================================================================
@@ -354,6 +373,7 @@ run_update() {
     echo ""
     check_aur_helper
     update_packages
+    link_swww_compat
     deploy_updates
     save_state
     reload_session
@@ -396,6 +416,7 @@ case "${1:-}" in
         check_aur_helper
         select_components
         install_packages
+        link_swww_compat
         deploy_dotfiles
         save_state
         selected network && setup_interconnect
