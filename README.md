@@ -15,7 +15,7 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
 - **Coherent Dark Look**: GTK apps follow the dark theme automatically, the Bibata cursor is installed (not just configured), and XWayland apps stay sharp on scaled displays.
 - **Persistent Wallpaper**: Your last-chosen wallpaper is restored automatically on login — no more blank desktop at startup.
 - **Intelligent Backups**: Every installation automatically creates date-stamped backups of your existing `~/.config/` files.
-- **Dynamic Theming**: Pre-configured "Elite Carbon" themes for Rofi, Waybar, and Alacritty, with wallpaper-driven accent colors via wallust.
+- **Dynamic Theming**: Pre-configured "Elite Carbon" themes for Rofi, quickshell, and Alacritty, with wallpaper-driven accent colors via wallust.
 - **Bandwidth Control**: Integrated `trickle` support for launching apps with data-saving limits.
 - **Optimized Workflow**: Searchable clipboard, searchable keybinds, and quick-access network management.
 - **Security-Focused**: Built-in scripts for secure, sanitized updates.
@@ -45,7 +45,7 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
 
     | Component | What You Get | Default |
     | :--- | :--- | :---: |
-    | **Core Desktop** | Hyprland, Waybar, Rofi, SwayNC, wlogout, Alacritty, portals, dotfiles | Always |
+    | **Core Desktop** | Hyprland, quickshell, Rofi, SwayNC, wlogout, Alacritty, portals, dotfiles | Always |
     | **Media** | Screenshots (grim/slurp/swappy), volume/brightness OSD, media keys | ✅ |
     | **Bluetooth** | Blueman applet + manager | ✅ |
     | **Theming** | Dynamic UI colors from your wallpaper (wallust) | ✅ |
@@ -71,7 +71,7 @@ Update mode:
 - **Installs only packages newly added** to your components (`--needed` skips everything you already have).
 - **Merges configs per-file**: untouched files are skipped, changed files are updated with your previous version kept next to them as `.bak_<date>`, and new files are simply added.
 - **Never touches `hypr/local.conf`** — keep your monitor layout and personal tweaks there and updates will never overwrite them.
-- **Live-reloads** Hyprland, Waybar, and SwayNC so changes apply immediately.
+- **Live-reloads** Hyprland, quickshell, and SwayNC so changes apply immediately.
 
 ### 🖥️ Per-Machine Configuration
 
@@ -84,9 +84,9 @@ Monitor layout and other machine-specific settings live in `~/.config/hypr/local
 | Component | Tool | Rationale & Feature |
 | :--- | :--- | :--- |
 | **Window Manager** | **Hyprland** | Dynamic tiling with GPU-accelerated animations and smart gaps. |
-| **Status Bar** | **Waybar** | Features custom modules for Network, CPU, RAM, Battery, and Media. |
+| **Status Bar** | **quickshell** | Full QML shell: status bar, control center, notification center/OSD, app launcher, session menu, system monitor and an AI sidebar, plus a graphical Settings app. |
 | **App Launcher** | **Rofi** | Custom carbon-themed drun, window, and script menus. |
-| **Notifications** | **SwayNC** | High-contrast red notifications, plus a full control center: now-playing media, a volume slider, and quick-action buttons (screenshot, color picker, caffeine, night light, wallpaper, power). A bell in Waybar shows unread count and toggles Do-Not-Disturb. |
+| **Notifications** | **SwayNC** | High-contrast red notifications, plus a full control center: now-playing media, a volume slider, and quick-action buttons (screenshot, color picker, caffeine, night light, wallpaper, power). A bell in the bar shows unread count and toggles Do-Not-Disturb. |
 | **Power Menu** | **wlogout** | Elegant full-screen overlay for session management. |
 | **Terminal** | **Alacritty** | Blazing fast terminal with JetBrains Mono Nerd Font integration. |
 | **Wallpapers** | **swww** | Hardware-accelerated wallpaper daemon with smooth fade transitions. |
@@ -110,8 +110,8 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 - **`battery_monitor.sh`**: Background daemon that sends urgent notifications when battery levels drop below 15% or reach 100%.
 - **`media_osd.sh`**: A custom On-Screen Display widget for volume and brightness controls, providing visual feedback without a heavy status bar update.
 - **`screenshot_tool.sh`**: Automated screen capture. Fullscreen (`SUPER+S`) or region selection (`SUPER+SHIFT+S`). Images are saved to `~/Pictures/Screenshots/`.
-- **`screen_record.sh`**: One-key screen recording with `wf-recorder` — focused monitor (`SUPER+ALT+R`) or a selected region (`SUPER+ALT+SHIFT+R`), with audio when a sink is available. A blinking indicator in Waybar shows while recording; videos land in `~/Videos/Recordings/`.
-- **`idle_inhibitor.sh`**: "Caffeine" toggle (`SUPER+SHIFT+I` or click the Waybar coffee icon) that pauses idle dimming, locking, and sleep — then restores the correct laptop/desktop profile when you turn it off.
+- **`screen_record.sh`**: One-key screen recording with `wf-recorder` — focused monitor (`SUPER+ALT+R`) or a selected region (`SUPER+ALT+SHIFT+R`), with audio when a sink is available. A blinking indicator in the bar shows while recording; videos land in `~/Videos/Recordings/`.
+- **`idle_inhibitor.sh`**: "Caffeine" toggle (`SUPER+SHIFT+I` or click the bar's coffee icon) that pauses idle dimming, locking, and sleep — then restores the correct laptop/desktop profile when you turn it off.
 - **`wallpaper.sh`**: Restores your last-used wallpaper on login and remembers new choices, so the desktop is never blank at startup.
 - **`hints_popup.sh`**: A quick-start popup of essential shortcuts, generated live from `hyprland.conf` so it never goes stale.
 
@@ -205,7 +205,7 @@ Run these dotfiles on all your machines and they can find and use each other ove
 
 ## 🖼️ Dynamic Theming (Wallust)
 
-Picking a wallpaper (`SUPER + W`) regenerates the Waybar and Rofi color files from the image via [wallust](https://codeberg.org/explosion-mental/wallust) — the config and templates ship in `dotfiles/.config/wallust/`. The Hyprland border/base theme stays Elite Black/Red by design.
+Picking a wallpaper (`SUPER + W`) regenerates the SwayNC and Rofi color files from the image via [wallust](https://codeberg.org/explosion-mental/wallust) — the config and templates ship in `dotfiles/.config/wallust/`. quickshell's Elite palette lives in `Modules/Theme.qml`. The Hyprland border/base theme stays Elite Black/Red by design.
 
 ---
 

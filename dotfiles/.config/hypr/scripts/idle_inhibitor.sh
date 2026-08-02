@@ -8,12 +8,12 @@
 # Dependencies (optional): hypridle
 # Usage: ./idle_inhibitor.sh {toggle|status}
 #   toggle  - flip caffeine on/off (bind this to a key)
-#   status  - print waybar JSON describing the current state
+#   status  - print JSON describing the current state (informational;
+#             quickshell derives caffeine state directly)
 # ==============================================================================
 
 ICON_AWAKE=""    # coffee cup  -> caffeine ON  (idle disabled)
 ICON_NORMAL="󰒲"   # zzz         -> caffeine OFF (normal idle/lock/sleep)
-WAYBAR_SIGNAL=8   # must match "signal" on the custom/caffeine waybar module
 
 start_hypridle() {
     if ls /sys/class/power_supply/BAT* /sys/class/power_supply/CMB* >/dev/null 2>&1; then
@@ -40,7 +40,8 @@ case "${1:-}" in
             notify-send -a "Caffeine" -t 3000 -i battery \
                 "Caffeine Off" "Normal idle, lock and sleep restored."
         fi
-        pkill -RTMIN+"$WAYBAR_SIGNAL" waybar 2>/dev/null
+        # quickshell derives the caffeine state directly, so there is no bar
+        # signal to send anymore.
         ;;
     status)
         # Hidden entirely when idle management isn't part of this install.

@@ -7,7 +7,7 @@
 ## core - Core desktop (Hyprland, bar, launcher, terminal, portals)
 hyprland
 hyprlock
-waybar
+quickshell
 rofi-wayland
 swaync
 wlogout

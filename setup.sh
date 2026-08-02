@@ -175,7 +175,7 @@ deploy_dotfiles() {
     CONFIG_DIR="$HOME/.config"
     DOTFILES_DIR="$REPO_DIR/dotfiles/.config"
 
-    COMPONENTS=("hypr" "rofi" "waybar" "swaync" "wlogout" "alacritty" "wallust" "quickshell")
+    COMPONENTS=("hypr" "rofi" "quickshell" "swaync" "wlogout" "alacritty" "wallust")
 
     for COMP in "${COMPONENTS[@]}"; do
         TARGET="$CONFIG_DIR/$COMP"
@@ -349,9 +349,9 @@ reload_session() {
     command -v hyprctl >/dev/null 2>&1 || return 0
     print_info "Reloading your live Hyprland session..."
     hyprctl reload >/dev/null 2>&1
-    if pgrep -x waybar >/dev/null; then
-        pkill -x waybar
-        (setsid waybar >/dev/null 2>&1 &)
+    if pgrep -x qs >/dev/null; then
+        pkill -x qs
+        (setsid qs >/dev/null 2>&1 &)
     fi
     command -v swaync-client >/dev/null 2>&1 && swaync-client -R -rs >/dev/null 2>&1
     print_success "Session reloaded."

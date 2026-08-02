@@ -37,9 +37,9 @@ if [[ -n "$SELECTED" ]]; then
     if command -v wallust &> /dev/null; then
         wallust run "$FULL_PATH"
 
-        # 3. Reload UI components that depend on wallust (e.g. swaync, waybar)
+        # 3. Reload UI components that depend on wallust (e.g. swaync, quickshell)
         swaync-client -rs >/dev/null 2>&1
-        pkill -x waybar && setsid waybar >/dev/null 2>&1 &
+        pkill -x qs && setsid qs >/dev/null 2>&1 &
 
         notify-send "Theme Applied" "Wallpaper and colors updated successfully."
     else

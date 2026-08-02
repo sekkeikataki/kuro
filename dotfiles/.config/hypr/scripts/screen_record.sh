@@ -9,14 +9,15 @@
 #   screen - toggle recording of the focused monitor
 #   area   - toggle recording of a selected region
 #   stop   - stop any active recording
-#   status - print a waybar indicator while recording (empty otherwise)
+#   status - print a recording indicator (informational; quickshell reads
+#            recording state directly, so the bar needs no signal)
 # ==============================================================================
 
 SAVE_DIR="$HOME/Videos/Recordings"
-WAYBAR_SIGNAL=9   # must match "signal" on the custom/recording waybar module
 
 is_recording() { pgrep -x wf-recorder >/dev/null; }
-refresh_bar()  { pkill -RTMIN+"$WAYBAR_SIGNAL" waybar 2>/dev/null; }
+# quickshell reads recording state directly, so the bar needs no refresh signal.
+refresh_bar()  { :; }
 
 stop_recording() {
     # SIGINT lets wf-recorder finalise (mux) the file cleanly.
