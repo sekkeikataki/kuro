@@ -1,0 +1,7 @@
+module Modules
+singleton Theme Theme.qml
+PrivacyToggle PrivacyToggle.qml
+ColorPicker ColorPicker.qml
+Slider Slider.qml
+Scrollbar Scrollbar.qml
+

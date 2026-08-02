@@ -175,7 +175,7 @@ deploy_dotfiles() {
     CONFIG_DIR="$HOME/.config"
     DOTFILES_DIR="$REPO_DIR/dotfiles/.config"
 
-    COMPONENTS=("hypr" "rofi" "waybar" "swaync" "wlogout" "alacritty" "wallust")
+    COMPONENTS=("hypr" "rofi" "waybar" "swaync" "wlogout" "alacritty" "wallust" "quickshell")
 
     for COMP in "${COMPONENTS[@]}"; do
         TARGET="$CONFIG_DIR/$COMP"
@@ -201,6 +201,7 @@ deploy_dotfiles() {
     print_info "Setting executable permissions for custom scripts..."
     chmod +x "$CONFIG_DIR/hypr/scripts/"*.sh 2>/dev/null
     chmod +x "$CONFIG_DIR/rofi/scripts/"*.sh 2>/dev/null
+    chmod +x "$CONFIG_DIR/quickshell/scripts/"*.sh 2>/dev/null
 
     # Seed the wallpaper library so hyprlock and the wallpaper selector
     # work out of the box (both read ~/Pictures/Wallpapers).
@@ -328,7 +329,7 @@ deploy_updates() {
         fi
     done < <(find "$DOTFILES_DIR" -type f -print0)
 
-    chmod +x "$CONFIG_DIR/hypr/scripts/"*.sh "$CONFIG_DIR/rofi/scripts/"*.sh 2>/dev/null
+    chmod +x "$CONFIG_DIR/hypr/scripts/"*.sh "$CONFIG_DIR/rofi/scripts/"*.sh "$CONFIG_DIR/quickshell/scripts/"*.sh 2>/dev/null
 
     if [ $((updated + added)) -eq 0 ]; then
         print_success "Configs were already up to date - nothing changed."
