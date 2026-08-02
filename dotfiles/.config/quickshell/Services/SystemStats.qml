@@ -11,9 +11,11 @@ QtObject {
     property int gpu: 0
     property int gpuTemp: 0
     property int gpuHotspot: 0
+    property int battery: 0
+    property bool batteryCharging: false
 
     property Process monitorProcess: Process {
-        command: ["/home/sekkei/.config/quickshell/scripts/sys_monitor.sh"]
+        command: ["sh", "-c", "exec \"$HOME/.config/quickshell/scripts/sys_monitor.sh\""]
         running: true
         
         stdout: SplitParser {
@@ -28,6 +30,8 @@ QtObject {
                     root.gpu = obj.gpu
                     root.gpuTemp = obj.gpu_temp
                     root.gpuHotspot = obj.gpu_hotspot ?? 0
+                    root.battery = obj.battery ?? 0
+                    root.batteryCharging = (obj.battery_charging === 1)
                 } catch (e) {}
             }
         }

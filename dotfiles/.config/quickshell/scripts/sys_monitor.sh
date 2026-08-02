@@ -107,8 +107,20 @@ while true; do
         done
     fi
     
+    # Battery (first battery found; stays 0 on desktops without one)
+    battery_pct=0
+    battery_charging=0
+    for bat in /sys/class/power_supply/BAT* /sys/class/power_supply/CMB*; do
+        [ -e "$bat" ] || continue
+        cap=$(cat "$bat/capacity" 2>/dev/null)
+        st=$(cat "$bat/status" 2>/dev/null)
+        [ -n "$cap" ] && battery_pct=$cap
+        [ "$st" = "Charging" ] && battery_charging=1
+        break
+    done
+
     # JSON structure output
-    printf '{"cpu":%d,"ram":%d,"cpu_temp":%d,"gpu":%d,"gpu_temp":%d,"gpu_hotspot":%d}\n' "$cpu_usage" "$mem_usage" "$cpu_temp" "$gpu_usage" "$gpu_temp" "$gpu_hotspot"
+    printf '{"cpu":%d,"ram":%d,"cpu_temp":%d,"gpu":%d,"gpu_temp":%d,"gpu_hotspot":%d,"battery":%d,"battery_charging":%d}\n' "$cpu_usage" "$mem_usage" "$cpu_temp" "$gpu_usage" "$gpu_temp" "$gpu_hotspot" "$battery_pct" "$battery_charging"
     
     sleep 1
 done
