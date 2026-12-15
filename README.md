@@ -4,6 +4,18 @@
 
 *Current Release: **Kuro v1.0 — Crimson Glass***
 
+![Kuro Desktop](assets/desktop.jpg)
+
+### Showcase
+
+| Theme & Shell Studio (`SUPER + I`) | Control Center (`SUPER + C`) |
+| :---: | :---: |
+| ![Settings Control Center](assets/settings.jpg) | ![Control Center](assets/control-center.jpg) |
+
+| Wallpaper Carousel (`SUPER + W`) | Session & Power Menu (`SUPER + X`) |
+| :---: | :---: |
+| ![Wallpaper Carousel](assets/wallpaper-picker.jpg) | ![Session Menu](assets/session-menu.jpg) |
+
 ---
 
 ## Highlights (Version 1.0)
