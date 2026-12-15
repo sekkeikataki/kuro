@@ -1,6 +1,8 @@
-# Hyprland + Quickshell Desktop Environment (Version 1.0)
+# Kuro
 
-A unified, frosted-glass Arch Linux Wayland desktop built on **Hyprland 0.57 (Lua)** and **Quickshell 0.3**, engineered for both high-refresh multi-monitor desktops and 2-in-1 laptops (e.g. Lenovo Yoga 7).
+**A frosted-glass Wayland desktop environment** built on **Hyprland 0.57 (Lua)** and **Quickshell 0.3**, engineered for both high-refresh multi-monitor desktops and 2-in-1 laptops.
+
+*Current Release: **Kuro v1.0 — Crimson Glass***
 
 ---
 
