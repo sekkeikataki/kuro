@@ -29,8 +29,8 @@
 ### Fresh Install (Arch Linux / Arch-based)
 
 ```bash
-git clone https://github.com/sekkeikataki/hyprland-config-release.git
-cd hyprland-config-release
+git clone https://github.com/sekkeikataki/kuro.git
+cd kuro
 chmod +x setup.sh
 ./setup.sh
 ```
@@ -38,7 +38,7 @@ chmod +x setup.sh
 ### Update an Existing Install In-Place
 
 ```bash
-cd hyprland-config-release
+cd kuro
 git pull
 ./setup.sh --update
 ```
