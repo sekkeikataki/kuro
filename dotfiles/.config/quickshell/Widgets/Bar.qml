@@ -403,6 +403,21 @@ PanelWindow {
                             Text { text: "󰏈"; font.pixelSize: 13; color: Theme.red; font.family: Theme.monoFont }
                             Text { text: SystemStats.cpuTemp + "°"; font.pixelSize: 11; font.family: Theme.monoFont; color: Theme.fg }
                         }
+
+                        // Battery (hidden on machines without one)
+                        Row {
+                            spacing: 4
+                            visible: SystemStats.battery > 0
+                            Text {
+                                text: SystemStats.batteryCharging ? "󰂄" : (SystemStats.battery <= 15 ? "󰁺" : (SystemStats.battery <= 40 ? "󰁽" : "󰁿"))
+                                font.pixelSize: 14; color: Theme.red; font.family: "Outfit"
+                            }
+                            Text {
+                                text: SystemStats.battery + "%"
+                                font.pixelSize: 11; font.family: "Outfit"
+                                color: SystemStats.battery <= 15 && !SystemStats.batteryCharging ? Theme.red : Theme.fg
+                            }
+                        }
                     }
 
                     HoverHandler { id: statsHover }

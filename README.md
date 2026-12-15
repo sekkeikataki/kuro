@@ -16,7 +16,7 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
 - **Coherent Dark Look**: GTK apps follow the dark theme automatically, the Bibata cursor is installed (not just configured), and XWayland apps stay sharp on scaled displays.
 - **Persistent Wallpaper**: Your last-chosen wallpaper is restored automatically on login — no more blank desktop at startup.
 - **Intelligent Backups**: Every installation automatically creates date-stamped backups of your existing `~/.config/` files.
-- **Dynamic Theming**: Pre-configured "Elite Carbon" themes for Rofi, Waybar, and Alacritty, with wallpaper-driven accent colors via wallust.
+- **Dynamic Theming**: Pre-configured "Elite Carbon" themes for Rofi, quickshell, and Alacritty, with wallpaper-driven accent colors via wallust.
 - **Bandwidth Control**: Integrated `trickle` support for launching apps with data-saving limits.
 - **Optimized Workflow**: Searchable clipboard, searchable keybinds, and quick-access network management.
 - **Security-Focused**: Built-in scripts for secure, sanitized updates.
@@ -133,8 +133,8 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 - **`battery_monitor.sh`**: Background daemon that sends urgent notifications when battery levels drop below 15% or reach 100%.
 - **`media_osd.sh`**: A custom On-Screen Display widget for volume and brightness controls, providing visual feedback without a heavy status bar update.
 - **`screenshot_tool.sh`**: Automated screen capture. Fullscreen (`SUPER+S`) or region selection (`SUPER+SHIFT+S`). Images are saved to `~/Pictures/Screenshots/`.
-- **`screen_record.sh`**: One-key screen recording with `wf-recorder` — focused monitor (`SUPER+ALT+R`) or a selected region (`SUPER+ALT+SHIFT+R`), with audio when a sink is available. A blinking indicator in Waybar shows while recording; videos land in `~/Videos/Recordings/`.
-- **`idle_inhibitor.sh`**: "Caffeine" toggle (`SUPER+SHIFT+I` or click the Waybar coffee icon) that pauses idle dimming, locking, and sleep — then restores the correct laptop/desktop profile when you turn it off.
+- **`screen_record.sh`**: One-key screen recording with `wf-recorder` — focused monitor (`SUPER+ALT+R`) or a selected region (`SUPER+ALT+SHIFT+R`), with audio when a sink is available. A blinking indicator in the bar shows while recording; videos land in `~/Videos/Recordings/`.
+- **`idle_inhibitor.sh`**: "Caffeine" toggle (`SUPER+SHIFT+I` or click the bar's coffee icon) that pauses idle dimming, locking, and sleep — then restores the correct laptop/desktop profile when you turn it off.
 - **`wallpaper.sh`**: Restores your last-used wallpaper on login and remembers new choices, so the desktop is never blank at startup.
 - **`hints_popup.sh`**: A quick-start popup of essential shortcuts, generated live from `hyprland.conf` so it never goes stale.
 
@@ -233,7 +233,7 @@ Run these dotfiles on all your machines and they can find and use each other ove
 
 ## 🖼️ Dynamic Theming (Wallust)
 
-Picking a wallpaper (`SUPER + W`) regenerates the Waybar and Rofi color files from the image via [wallust](https://codeberg.org/explosion-mental/wallust) — the config and templates ship in `dotfiles/.config/wallust/`. The Hyprland border/base theme stays Elite Black/Red by design.
+Picking a wallpaper (`SUPER + W`) regenerates the SwayNC and Rofi color files from the image via [wallust](https://codeberg.org/explosion-mental/wallust) — the config and templates ship in `dotfiles/.config/wallust/`. quickshell's Elite palette lives in `Modules/Theme.qml`. The Hyprland border/base theme stays Elite Black/Red by design.
 
 ---
 

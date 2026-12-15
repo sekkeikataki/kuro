@@ -231,6 +231,34 @@ PanelWindow {
             // Divider
             Rectangle { Layout.fillWidth: true; height: 1; color: Theme.border; opacity: 0.5 }
 
+            // ── Battery bar ───────────────────────────────────────────────
+            Rectangle {
+                Layout.fillWidth: true
+                height: 34
+                radius: 8
+                color: Theme.bgSecondary
+                border.color: Theme.border; border.width: 1
+                visible: SystemStats.battery > 0
+
+                RowLayout {
+                    anchors.fill: parent; anchors.margins: 10; spacing: 8
+                    Text {
+                        text: SystemStats.batteryCharging ? "󰂄" : (SystemStats.battery <= 15 ? "󰁺" : (SystemStats.battery <= 40 ? "󰁽" : "󰁿"))
+                        font.pixelSize: 13; font.family: "Outfit"; color: Theme.red
+                    }
+                    Text {
+                        text: "BATTERY"
+                        font.pixelSize: 9; font.bold: true; font.letterSpacing: 1; font.family: "Outfit"; color: Theme.fgMuted
+                        Layout.fillWidth: true
+                    }
+                    Text {
+                        text: SystemStats.battery + "%"
+                        font.pixelSize: 10; font.bold: true; font.family: "Outfit"
+                        color: SystemStats.battery <= 15 && !SystemStats.batteryCharging ? Theme.red : Theme.fg
+                    }
+                }
+            }
+
             // ── Uptime bar ────────────────────────────────────────────────
             Rectangle {
                 Layout.fillWidth: true
