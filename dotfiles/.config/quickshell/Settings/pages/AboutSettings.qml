@@ -105,7 +105,7 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 16
 
         // Device header card
@@ -145,14 +145,14 @@ Item {
                         font.pixelSize: 18
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: root.os + " • " + root.kernel
                         font.pixelSize: 11
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                 }
             }
@@ -182,7 +182,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 RowLayout {
@@ -204,14 +204,14 @@ Item {
                             anchors.margins: 10
                             color: Theme.fg
                             font.pixelSize: 12
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             selectByMouse: true
                             
                             Text {
                                 text: "Enter new PC hostname..."
                                 color: Theme.fgDark
                                 font.pixelSize: 12
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 visible: hostnameInput.text === ""
                                 anchors.fill: parent
                                 verticalAlignment: Text.AlignVCenter
@@ -234,7 +234,7 @@ Item {
                             font.pixelSize: 11
                             font.bold: true
                             color: hostnameInput.text !== root.hostname && hostnameInput.text.trim() !== "" ? Theme.fg : Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {
@@ -260,7 +260,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 // Specs list items directly
@@ -271,55 +271,55 @@ Item {
                     // CPU Item
                     RowLayout {
                         spacing: 12
-                        Text { text: "󰘚"; font.pixelSize: 16; color: Theme.red; font.family: "Outfit" }
+                        Text { text: "󰘚"; font.pixelSize: 16; color: Theme.red; font.family: Theme.fontFamily }
                         ColumnLayout {
                             spacing: 2
-                            Text { text: "Processor"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
-                            Text { text: root.cpu ? root.cpu : "Loading processor model..."; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit"; elide: Text.ElideRight; Layout.fillWidth: true }
+                            Text { text: "Processor"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
+                            Text { text: root.cpu ? root.cpu : "Loading processor model..."; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily; elide: Text.ElideRight; Layout.fillWidth: true }
                         }
                     }
 
                     // RAM Item
                     RowLayout {
                         spacing: 12
-                        Text { text: "󰍛"; font.pixelSize: 16; color: Theme.red; font.family: "Outfit" }
+                        Text { text: "󰍛"; font.pixelSize: 16; color: Theme.red; font.family: Theme.fontFamily }
                         ColumnLayout {
                             spacing: 2
-                            Text { text: "Installed RAM"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
-                            Text { text: root.ram ? root.ram : "Loading memory info..."; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                            Text { text: "Installed RAM"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
+                            Text { text: root.ram ? root.ram : "Loading memory info..."; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                         }
                     }
 
                     // GPU Item
                     RowLayout {
                         spacing: 12
-                        Text { text: "󰢮"; font.pixelSize: 16; color: Theme.red; font.family: "Outfit" }
+                        Text { text: "󰢮"; font.pixelSize: 16; color: Theme.red; font.family: Theme.fontFamily }
                         ColumnLayout {
                             spacing: 2
-                            Text { text: "Graphics Card"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
-                            Text { text: root.gpu ? root.gpu : "Loading graphics controller..."; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit"; elide: Text.ElideRight; Layout.fillWidth: true }
+                            Text { text: "Graphics Card"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
+                            Text { text: root.gpu ? root.gpu : "Loading graphics controller..."; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily; elide: Text.ElideRight; Layout.fillWidth: true }
                         }
                     }
 
                     // OS Item
                     RowLayout {
                         spacing: 12
-                        Text { text: "󰣇"; font.pixelSize: 16; color: Theme.red; font.family: "Outfit" }
+                        Text { text: "󰣇"; font.pixelSize: 16; color: Theme.red; font.family: Theme.fontFamily }
                         ColumnLayout {
                             spacing: 2
-                            Text { text: "Operating System"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
-                            Text { text: root.os ? root.os : "Loading operating system..."; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                            Text { text: "Operating System"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
+                            Text { text: root.os ? root.os : "Loading operating system..."; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                         }
                     }
 
                     // Kernel Item
                     RowLayout {
                         spacing: 12
-                        Text { text: "󰒍"; font.pixelSize: 16; color: Theme.red; font.family: "Outfit" }
+                        Text { text: "󰒍"; font.pixelSize: 16; color: Theme.red; font.family: Theme.fontFamily }
                         ColumnLayout {
                             spacing: 2
-                            Text { text: "Kernel Version"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
-                            Text { text: root.kernel ? root.kernel : "Loading kernel version..."; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                            Text { text: "Kernel Version"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
+                            Text { text: root.kernel ? root.kernel : "Loading kernel version..."; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                         }
                     }
                 }
@@ -347,7 +347,7 @@ Item {
                             Text {
                                 text: "󰆏"
                                 font.pixelSize: 14
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 color: root.copied ? Theme.green : Theme.red
                             }
 
@@ -356,7 +356,7 @@ Item {
                                 font.pixelSize: 11
                                 font.bold: root.copied
                                 color: root.copied ? Theme.green : Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                         }
 

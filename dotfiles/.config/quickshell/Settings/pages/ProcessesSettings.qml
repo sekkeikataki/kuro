@@ -200,7 +200,7 @@ for i in range(${zombieModel.count}):
             width: parent.width - 24
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
             // Header Section
@@ -216,14 +216,14 @@ for i in range(${zombieModel.count}):
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: root.procActionStatus !== "" ? root.procActionStatus : "Monitor running system workloads, sort CPU/RAM consumers, and sweep inactive threads."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -244,7 +244,7 @@ for i in range(${zombieModel.count}):
                         text: "Refresh"
                         font.pixelSize: 11
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     HoverHandler {
@@ -298,14 +298,14 @@ for i in range(${zombieModel.count}):
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
                             text: "Zombie parents consume system resources. Orphaned processes run parentless."
                             font.pixelSize: 9
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -324,7 +324,7 @@ for i in range(${zombieModel.count}):
                             font.pixelSize: 10
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {
@@ -367,7 +367,7 @@ for i in range(${zombieModel.count}):
 
                             Layout.fillWidth: true
                             font.pixelSize: 11
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fg
                             clip: true
                             onTextChanged: root.processSearchQuery = text
@@ -375,7 +375,7 @@ for i in range(${zombieModel.count}):
                             Text {
                                 text: "Search workloads by name or PID..."
                                 font.pixelSize: 11
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 color: Theme.fgDark
                                 visible: parent.text === ""
                                 anchors.fill: parent
@@ -387,7 +387,7 @@ for i in range(${zombieModel.count}):
                         Text {
                             text: "✕"
                             font.pixelSize: 9
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fgMuted
                             visible: searchField.text !== ""
 
@@ -416,7 +416,7 @@ for i in range(${zombieModel.count}):
                         font.pixelSize: 10
                         font.bold: true
                         color: root.sortBy === "cpu" ? Theme.fg : Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     TapHandler {
@@ -443,7 +443,7 @@ for i in range(${zombieModel.count}):
                         font.pixelSize: 10
                         font.bold: true
                         color: root.sortBy === "mem" ? Theme.fg : Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     TapHandler {
@@ -474,7 +474,7 @@ for i in range(${zombieModel.count}):
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.preferredWidth: 60
                     }
 
@@ -483,7 +483,7 @@ for i in range(${zombieModel.count}):
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.preferredWidth: 60
                     }
 
@@ -492,7 +492,7 @@ for i in range(${zombieModel.count}):
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.preferredWidth: 70
                     }
 
@@ -501,7 +501,7 @@ for i in range(${zombieModel.count}):
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.fillWidth: true
                     }
 
@@ -538,7 +538,7 @@ for i in range(${zombieModel.count}):
                                 text: model.pid
                                 font.pixelSize: 10
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.preferredWidth: 60
                             }
 
@@ -547,7 +547,7 @@ for i in range(${zombieModel.count}):
                                 font.pixelSize: 10
                                 font.bold: root.sortBy === "cpu"
                                 color: root.sortBy === "cpu" ? Theme.red : Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.preferredWidth: 60
                             }
 
@@ -556,7 +556,7 @@ for i in range(${zombieModel.count}):
                                 font.pixelSize: 10
                                 font.bold: root.sortBy === "mem"
                                 color: root.sortBy === "mem" ? Theme.red : Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.preferredWidth: 70
                             }
 
@@ -565,7 +565,7 @@ for i in range(${zombieModel.count}):
                                 font.pixelSize: 10
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.fillWidth: true
                                 elide: Text.ElideRight
                             }
@@ -588,7 +588,7 @@ for i in range(${zombieModel.count}):
                                         text: "SIGTERM"
                                         font.pixelSize: 8
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     TapHandler {
@@ -612,7 +612,7 @@ for i in range(${zombieModel.count}):
                                         font.pixelSize: 8
                                         font.bold: true
                                         color: Theme.red
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     TapHandler {

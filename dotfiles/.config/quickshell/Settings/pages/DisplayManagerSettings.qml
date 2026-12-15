@@ -28,13 +28,15 @@ Item {
 
     function applyChanges() {
         let overrides = {
-            "sddm_theme": root.activeSddmTheme,
             "autologin": {
                 "enabled": root.autologinEnabled,
                 "user": root.autologinUser,
                 "session": root.autologinSession
             }
         };
+        if (root.activeDm === "sddm")
+            overrides.sddm_theme = root.activeSddmTheme;
+
         root.statusType = "info";
         root.statusMessage = "Saving system authentication configuration...";
         saveDmProcess.command = ["pkexec", "python3", "/home/sekkei/.config/quickshell/Settings/scripts/update_dm.py", "update", "--json", JSON.stringify(overrides)];
@@ -165,7 +167,7 @@ Item {
             width: parent.width - 24
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
             // --- Header Section ---
@@ -181,14 +183,14 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: "Configure login service defaults, automatic login options, SDDM visual parameters, and wallpaper synchronizers."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -212,7 +214,7 @@ Item {
                             text: "Refresh"
                             font.pixelSize: 11
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler {
@@ -239,7 +241,7 @@ Item {
                             font.pixelSize: 11
                             font.bold: true
                             color: saveHover.hovered ? Theme.bg : Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler {
@@ -283,7 +285,7 @@ Item {
                         font.pixelSize: 11
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.fillWidth: true
                     }
 
@@ -291,7 +293,7 @@ Item {
                         text: "✕"
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
 
                         TapHandler {
                             onTapped: root.statusMessage = ""
@@ -320,7 +322,7 @@ Item {
                     font.pixelSize: 11
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Rectangle {
@@ -361,7 +363,7 @@ Item {
                                 Text {
                                     text: "Active Display Manager:"
                                     font.pixelSize: 12
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     color: Theme.fgMuted
                                 }
 
@@ -369,7 +371,7 @@ Item {
                                     text: root.activeDm.toUpperCase()
                                     font.pixelSize: 12
                                     font.bold: true
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     color: Theme.fg
                                 }
 
@@ -379,7 +381,7 @@ Item {
                                 text: "The graphical greeter providing authentication on boot."
                                 font.pixelSize: 9
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -388,7 +390,7 @@ Item {
                         Rectangle {
                             height: 20
                             radius: 4
-                            width: dmBadgeText.implicitWidth + 12
+                            implicitWidth: dmBadgeText.implicitWidth + 12
                             color: root.activeDm !== "unknown" ? "#0f2318" : "#2f2015"
                             border.color: root.activeDm !== "unknown" ? Theme.green : Theme.yellow
                             border.width: 1
@@ -400,7 +402,7 @@ Item {
                                 text: root.activeDm !== "unknown" ? "ONLINE" : "UNKNOWN"
                                 font.pixelSize: 9
                                 font.bold: true
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 color: root.activeDm !== "unknown" ? Theme.green : Theme.yellow
                             }
 
@@ -423,7 +425,7 @@ Item {
                     font.pixelSize: 11
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Rectangle {
@@ -467,14 +469,14 @@ Item {
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
                                     text: "Synchronize user configurations securely across system folders for a seamless login layout."
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -495,14 +497,14 @@ Item {
                                     font.pixelSize: 8
                                     font.bold: true
                                     color: Theme.fgDark
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
                                     text: root.activeWallpaper.split("/").pop() || "None"
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     elide: Text.ElideMiddle
                                     Layout.fillWidth: true
                                 }
@@ -518,14 +520,14 @@ Item {
                                     font.pixelSize: 8
                                     font.bold: true
                                     color: Theme.fgDark
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
                                     text: root.activeCursorTheme || "Default"
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     elide: Text.ElideRight
                                 }
 
@@ -540,14 +542,14 @@ Item {
                                     font.pixelSize: 8
                                     font.bold: true
                                     color: Theme.fgDark
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
                                     text: root.activeCursorSize + " px"
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -575,7 +577,7 @@ Item {
                                         font.pixelSize: 10
                                         font.bold: true
                                         color: syncHover.hovered ? Theme.bg : Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -609,7 +611,7 @@ Item {
                     font.pixelSize: 11
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 GridLayout {
@@ -668,14 +670,14 @@ Item {
                                         font.pixelSize: 11
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
                                         text: model.description || "SDDM Theme"
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -735,7 +737,7 @@ Item {
                     font.pixelSize: 11
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 // Autologin Switch Card
@@ -760,14 +762,14 @@ Item {
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: "Bypass the password input graphical greeter on system startup."
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -824,7 +826,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         RowLayout {
@@ -872,14 +874,14 @@ Item {
                                                 font.pixelSize: 10
                                                 font.bold: true
                                                 color: Theme.fg
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                             Text {
                                                 text: "System User (UID " + model.uid + ")"
                                                 font.pixelSize: 8
                                                 color: Theme.fgDark
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                         }
@@ -923,7 +925,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         GridLayout {
@@ -973,14 +975,14 @@ Item {
                                                 font.pixelSize: 10
                                                 font.bold: true
                                                 color: Theme.fg
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                             Text {
                                                 text: model.type.toUpperCase() + " Desktop Protocol"
                                                 font.pixelSize: 8
                                                 color: Theme.fgDark
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                         }

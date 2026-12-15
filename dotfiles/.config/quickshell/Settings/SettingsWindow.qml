@@ -7,19 +7,64 @@ import QtQuick.Window
 Window {
     id: settingsWindow
 
-    property string activePage: "Network"
+    property string activePage: "Theming"
     property bool isRecordingKeybind: false
+    property bool isPinned: false
 
-    width: 1024
-    height: 576
+    // Page navigation history
+    property var history: ["Theming"]
+    property int historyIndex: 0
+    property bool _navigatingHistory: false
+
+    function navigateTo(pageName) {
+        if (!pageName || pageName === activePage) return
+        if (!_navigatingHistory) {
+            var next = history.slice(0, historyIndex + 1)
+            next.push(pageName)
+            if (next.length > 30) next.shift()
+            history = next
+            historyIndex = history.length - 1
+        }
+        activePage = pageName
+    }
+
+    function goBack() {
+        if (historyIndex > 0) {
+            _navigatingHistory = true
+            historyIndex -= 1
+            activePage = history[historyIndex]
+            _navigatingHistory = false
+        }
+    }
+
+    function goForward() {
+        if (historyIndex < history.length - 1) {
+            _navigatingHistory = true
+            historyIndex += 1
+            activePage = history[historyIndex]
+            _navigatingHistory = false
+        }
+    }
+
+    readonly property var activePageMeta: {
+        var list = sidebarPanel ? sidebarPanel.allPages : []
+        for (var i = 0; i < list.length; i++) {
+            if (list[i].name === activePage) return list[i]
+        }
+        return { name: activePage, icon: "󰒓", category: "System" }
+    }
+
+    width: 1240
+    height: 790
+    minimumWidth: 960
+    minimumHeight: 620
     title: "Quickshell Settings"
-    flags: Qt.FramelessWindowHint | Qt.Window
+    flags: Qt.FramelessWindowHint | Qt.Window | (isPinned ? Qt.WindowStaysOnTopHint : 0)
     visible: ShellState.settingsVisible
     color: "transparent"
-    onVisibleChanged: {
-        if (visible)
-            settingsWindow.requestActivate();
 
+    onVisibleChanged: {
+        if (visible) settingsWindow.requestActivate()
     }
 
     Shortcut {
@@ -36,22 +81,65 @@ Window {
         onActivated: ShellState.settingsVisible = false
     }
 
+    Shortcut {
+        sequence: "Ctrl+K"
+        context: Qt.ApplicationShortcut
+        enabled: !settingsWindow.isRecordingKeybind
+        onActivated: sidebarPanel.focusSearch()
+    }
+
+    Shortcut {
+        sequence: "Alt+Left"
+        context: Qt.ApplicationShortcut
+        enabled: !settingsWindow.isRecordingKeybind
+        onActivated: settingsWindow.goBack()
+    }
+
+    Shortcut {
+        sequence: "Alt+Right"
+        context: Qt.ApplicationShortcut
+        enabled: !settingsWindow.isRecordingKeybind
+        onActivated: settingsWindow.goForward()
+    }
+
+    // Main frosted glass shell
     Rectangle {
         anchors.fill: parent
-        color: Theme.bg
-        radius: 12
-        border.color: Theme.red
-        border.width: 1
+        color: Theme.surfaceBg
+        radius: Theme.radius
+        border.color: Theme.accentGlow
+        border.width: Theme.borderWidth
         clip: true
+
+        // Subtle top accent highlight
+        Rectangle {
+            visible: Theme.accentLine
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: Theme.radius
+            anchors.rightMargin: Theme.radius
+            height: 2
+            color: Theme.red
+            opacity: 0.85
+            z: 10
+        }
 
         ColumnLayout {
             anchors.fill: parent
             spacing: 0
 
-            // WINDOW HEADER (Titlebar / Drag Handle)
+            // Upgraded Top Bar / Drag Handle / History / Quick Controls
             SettingsHeader {
                 Layout.fillWidth: true
                 windowTarget: settingsWindow
+            }
+
+            // Divider under header
+            Rectangle {
+                Layout.fillWidth: true
+                height: 1
+                color: Theme.glassBorder
             }
 
             RowLayout {
@@ -59,55 +147,113 @@ Window {
                 Layout.fillHeight: true
                 spacing: 0
 
-                // SIDEBAR
+                // Upgraded Sidebar
                 SettingsSidebar {
+                    id: sidebarPanel
                     Layout.fillHeight: true
-                    width: 200
+                    width: 242
                 }
 
-                // MAIN CONTENT
+                // Main Content Surface
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    color: Theme.bgSecondary
+                    color: Theme.surfaceSecondary
 
-                    // Header in content area
+                    // Rich Page Hero Header
                     Rectangle {
+                        id: contentHeader
                         anchors.top: parent.top
                         anchors.left: parent.left
                         anchors.right: parent.right
-                        height: 60
+                        height: 68
                         color: "transparent"
 
-                        Text {
-                            anchors.left: parent.left
-                            anchors.leftMargin: 24
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: settingsWindow.activePage.toUpperCase()
-                            font.pixelSize: 18
-                            font.bold: true
-                            font.family: "Outfit"
-                            color: Theme.fg
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 28
+                            anchors.rightMargin: 28
+                            spacing: 14
+
+                            Rectangle {
+                                width: 38
+                                height: 38
+                                radius: Theme.radiusSmall
+                                color: Theme.redBg
+                                border.color: Theme.accentGlow
+                                border.width: 1
+
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: settingsWindow.activePageMeta.icon || "󰒓"
+                                    font.pixelSize: 18
+                                    font.family: Theme.monoFont
+                                    color: Theme.red
+                                }
+                            }
+
+                            ColumnLayout {
+                                spacing: 1
+                                Layout.alignment: Qt.AlignVCenter
+
+                                Text {
+                                    text: settingsWindow.activePage
+                                    font.pixelSize: 19
+                                    font.bold: true
+                                    font.family: Theme.fontFamily
+                                    color: Theme.fg
+                                }
+
+                                Text {
+                                    text: (settingsWindow.activePageMeta.category || "System") + "  ·  Ctrl+K to search"
+                                    font.pixelSize: 11
+                                    font.family: Theme.fontFamily
+                                    color: Theme.fgMuted
+                                }
+                            }
+
+                            Item { Layout.fillWidth: true }
                         }
 
+                        Rectangle {
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.bottom: parent.bottom
+                            anchors.leftMargin: 28
+                            anchors.rightMargin: 28
+                            height: 1
+                            color: Theme.glassBorder
+                        }
                     }
 
-                    // Content Loader
+                    // Smooth Animated Page Loader
                     Loader {
                         id: pageLoader
-
+                        active: ShellState.settingsVisible
                         anchors.fill: parent
-                        anchors.margins: 24
-                        anchors.topMargin: 60
+                        anchors.leftMargin: 28
+                        anchors.rightMargin: 24
+                        anchors.bottomMargin: 20
+                        anchors.topMargin: 76
                         source: "pages/" + settingsWindow.activePage.replace(/\s+/g, "") + "Settings.qml"
+
+                        onSourceChanged: {
+                            opacity = 0.0
+                            fadeInAnim.restart()
+                        }
+
+                        NumberAnimation {
+                            id: fadeInAnim
+                            target: pageLoader
+                            property: "opacity"
+                            from: 0.0
+                            to: 1.0
+                            duration: 160
+                            easing.type: Easing.OutCubic
+                        }
                     }
-
                 }
-
             }
-
         }
-
     }
-
 }

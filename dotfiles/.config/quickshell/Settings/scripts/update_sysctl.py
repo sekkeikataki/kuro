@@ -171,12 +171,21 @@ def main():
     elif args.command == "write":
         try:
             overrides = json.loads(args.json)
+            if not isinstance(overrides, dict):
+                raise ValueError("JSON payload must be an object")
         except Exception as e:
             print(json.dumps({"success": False, "error": f"Invalid JSON format: {str(e)}"}))
             sys.exit(1)
             
         # Keep only sysctl keys we care about to prevent arbitrary writes
         filtered_overrides = {k: v for k, v in overrides.items() if k in SYSCTL_KEYS}
+        invalid_keys = [
+            k for k, v in filtered_overrides.items()
+            if v is not None and v != "" and re.fullmatch(r"[0-9]+", str(v)) is None
+        ]
+        if invalid_keys:
+            print(json.dumps({"success": False, "error": f"Invalid numeric value for: {', '.join(invalid_keys)}"}))
+            sys.exit(1)
         
         result = write_sysctl_overrides(filtered_overrides)
         print(json.dumps(result))

@@ -149,7 +149,7 @@ Item {
             width: parent.width - 24
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
             // Header Section
@@ -165,14 +165,14 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: "Optimize virtual memory, directory caches, system file descriptors, network backlogs, and safety keys."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -198,7 +198,7 @@ Item {
                             text: "Discard"
                             font.pixelSize: 11
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler {
@@ -231,7 +231,7 @@ Item {
                             text: "Refresh"
                             font.pixelSize: 11
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler {
@@ -253,8 +253,8 @@ Item {
                         width: 140
                         height: 28
                         radius: 6
-                        color: hasChanges ? (saveAllHover.hovered ? Theme.red : Theme.redBg) : Theme.bgTertiary
-                        border.color: hasChanges ? Theme.red : Theme.border
+                        color: applyBtn.hasChanges ? (saveAllHover.hovered ? Theme.red : Theme.redBg) : Theme.bgTertiary
+                        border.color: applyBtn.hasChanges ? Theme.red : Theme.border
                         border.width: 1
 
                         Text {
@@ -262,8 +262,8 @@ Item {
                             text: "Apply Tunings"
                             font.pixelSize: 11
                             font.bold: true
-                            color: hasChanges ? (saveAllHover.hovered ? Theme.bg : Theme.fg) : Theme.fgDark
-                            font.family: "Outfit"
+                            color: applyBtn.hasChanges ? (saveAllHover.hovered ? Theme.bg : Theme.fg) : Theme.fgDark
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler {
@@ -310,7 +310,7 @@ Item {
                         font.pixelSize: 11
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.fillWidth: true
                     }
 
@@ -318,7 +318,7 @@ Item {
                         text: "✕"
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
 
                         TapHandler {
                             onTapped: root.statusMessage = ""
@@ -358,7 +358,7 @@ Item {
                         font.pixelSize: 12
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     GridLayout {
@@ -397,7 +397,7 @@ Item {
                                         text: "Kernel Release"
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
@@ -405,7 +405,7 @@ Item {
                                         font.pixelSize: 11
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -444,7 +444,7 @@ Item {
                                         text: "CPU Scaling Governor"
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
@@ -452,7 +452,7 @@ Item {
                                         font.pixelSize: 11
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -491,14 +491,14 @@ Item {
                                         text: "Build & Compile Details"
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
                                         text: root.kernelVersion
                                         font.pixelSize: 10
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -537,14 +537,14 @@ Item {
                                         text: "Active Boot Parameters"
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
                                         text: root.bootArgs
                                         font.pixelSize: 10
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -567,7 +567,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             // ADJUSTER 1: vm.swappiness
@@ -607,7 +607,7 @@ Item {
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -623,7 +623,7 @@ Item {
                             Rectangle {
                                 height: 18
                                 radius: 4
-                                width: activeSwappinessText.implicitWidth + 12
+                                implicitWidth: activeSwappinessText.implicitWidth + 12
                                 color: Theme.bgSecondary
                                 border.color: Theme.border
                                 border.width: 1
@@ -636,7 +636,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -644,7 +644,7 @@ Item {
                             Rectangle {
                                 height: 18
                                 radius: 4
-                                width: modSwappinessText.implicitWidth + 12
+                                implicitWidth: modSwappinessText.implicitWidth + 12
                                 color: Theme.redBg
                                 border.color: Theme.red
                                 border.width: 1
@@ -658,7 +658,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.red
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -671,7 +671,7 @@ Item {
                         text: "Controls how aggressively the kernel swaps memory pages to disk. Lower values reduce swap usage and disk writes, keeping application responses crisp. Default is typically 60."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -708,7 +708,7 @@ Item {
                                 horizontalAlignment: TextInput.AlignHCenter
                                 verticalAlignment: TextInput.AlignVCenter
                                 font.pixelSize: 11
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 font.bold: true
                                 color: Theme.fg
                                 text: root.swappiness
@@ -771,7 +771,7 @@ Item {
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -787,7 +787,7 @@ Item {
                             Rectangle {
                                 height: 18
                                 radius: 4
-                                width: activeVfsText.implicitWidth + 12
+                                implicitWidth: activeVfsText.implicitWidth + 12
                                 color: Theme.bgSecondary
                                 border.color: Theme.border
                                 border.width: 1
@@ -800,7 +800,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -808,7 +808,7 @@ Item {
                             Rectangle {
                                 height: 18
                                 radius: 4
-                                width: modVfsText.implicitWidth + 12
+                                implicitWidth: modVfsText.implicitWidth + 12
                                 color: Theme.redBg
                                 border.color: Theme.red
                                 border.width: 1
@@ -822,7 +822,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.red
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -835,7 +835,7 @@ Item {
                         text: "Controls the tendency of the kernel to reclaim memory used for directory and inode object caching. Values below 100 preserve system file-traversal caches. Default is 100."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -872,7 +872,7 @@ Item {
                                 horizontalAlignment: TextInput.AlignHCenter
                                 verticalAlignment: TextInput.AlignVCenter
                                 font.pixelSize: 11
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 font.bold: true
                                 color: Theme.fg
                                 text: root.vfsCachePressure
@@ -935,7 +935,7 @@ Item {
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -951,7 +951,7 @@ Item {
                             Rectangle {
                                 height: 18
                                 radius: 4
-                                width: activeFileMaxText.implicitWidth + 12
+                                implicitWidth: activeFileMaxText.implicitWidth + 12
                                 color: Theme.bgSecondary
                                 border.color: Theme.border
                                 border.width: 1
@@ -964,7 +964,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -972,7 +972,7 @@ Item {
                             Rectangle {
                                 height: 18
                                 radius: 4
-                                width: modFileMaxText.implicitWidth + 12
+                                implicitWidth: modFileMaxText.implicitWidth + 12
                                 color: Theme.redBg
                                 border.color: Theme.red
                                 border.width: 1
@@ -986,7 +986,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.red
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -999,7 +999,7 @@ Item {
                         text: "Defines the system-wide maximum limit of open file handles allocated by all processes. Increase this limit if application logs trigger 'Too many open files' or socket socket exhaustion errors."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -1036,14 +1036,16 @@ Item {
                                 horizontalAlignment: TextInput.AlignHCenter
                                 verticalAlignment: TextInput.AlignVCenter
                                 font.pixelSize: 11
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 font.bold: true
                                 color: Theme.fg
                                 text: root.fileMax
-                                onTextChanged: {
+                                onEditingFinished: {
                                     let val = parseInt(text);
                                     if (!isNaN(val) && val >= 10000)
                                         root.fileMax = val.toString();
+                                    else
+                                        text = root.fileMax;
 
                                 }
 
@@ -1099,7 +1101,7 @@ Item {
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -1115,7 +1117,7 @@ Item {
                             Rectangle {
                                 height: 18
                                 radius: 4
-                                width: activeSomaxconnText.implicitWidth + 12
+                                implicitWidth: activeSomaxconnText.implicitWidth + 12
                                 color: Theme.bgSecondary
                                 border.color: Theme.border
                                 border.width: 1
@@ -1128,7 +1130,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -1136,7 +1138,7 @@ Item {
                             Rectangle {
                                 height: 18
                                 radius: 4
-                                width: modSomaxconnText.implicitWidth + 12
+                                implicitWidth: modSomaxconnText.implicitWidth + 12
                                 color: Theme.redBg
                                 border.color: Theme.red
                                 border.width: 1
@@ -1150,7 +1152,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.red
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -1163,7 +1165,7 @@ Item {
                         text: "Defines the absolute maximum connection backlog limit of system-wide listening TCP sockets. Essential for high-load networking tasks or web servers to avoid dropping pending connection handshakes."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -1200,7 +1202,7 @@ Item {
                                 horizontalAlignment: TextInput.AlignHCenter
                                 verticalAlignment: TextInput.AlignVCenter
                                 font.pixelSize: 11
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 font.bold: true
                                 color: Theme.fg
                                 text: root.somaxconn
@@ -1263,7 +1265,7 @@ Item {
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -1279,7 +1281,7 @@ Item {
                             Rectangle {
                                 height: 18
                                 radius: 4
-                                width: activeSysrqText.implicitWidth + 12
+                                implicitWidth: activeSysrqText.implicitWidth + 12
                                 color: Theme.bgSecondary
                                 border.color: Theme.border
                                 border.width: 1
@@ -1292,7 +1294,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -1300,7 +1302,7 @@ Item {
                             Rectangle {
                                 height: 18
                                 radius: 4
-                                width: modSysrqText.implicitWidth + 12
+                                implicitWidth: modSysrqText.implicitWidth + 12
                                 color: Theme.redBg
                                 border.color: Theme.red
                                 border.width: 1
@@ -1314,7 +1316,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.red
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -1327,7 +1329,7 @@ Item {
                         text: "Controls what operations can be invoked using the Magic SysRq key combinations. 1 enables all operations, 0 disables all. Specific integer bitmasks limit functions (e.g. 16 syncs disks, 176 allows sync, remount, reboot)."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -1341,11 +1343,11 @@ Item {
                             spacing: 10
 
                             Text {
-                                text: root.sysrq !== "0" ? "Enabled (All)" : "Disabled"
+                                text: root.sysrq === "1" ? "Enabled (All)" : (root.sysrq !== "0" ? "Enabled (Bitmask)" : "Disabled")
                                 font.pixelSize: 10
                                 font.bold: true
                                 color: root.sysrq !== "0" ? Theme.red : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Rectangle {
@@ -1398,7 +1400,7 @@ Item {
                                 text: "Exact Bitmask:"
                                 font.pixelSize: 10
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Rectangle {
@@ -1417,7 +1419,7 @@ Item {
                                     horizontalAlignment: TextInput.AlignHCenter
                                     verticalAlignment: TextInput.AlignVCenter
                                     font.pixelSize: 11
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     font.bold: true
                                     color: Theme.fg
                                     text: root.sysrq

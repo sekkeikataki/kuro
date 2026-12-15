@@ -7,66 +7,53 @@ import "../../Services"
 Item {
     id: root
 
-    // --- State ---
     property string currentWallpaper: ""
     property string wallpaperDir: ""
-    property bool useSwww: false
-    property string selectedMode: "fill"
-    property string customPath: ""
+    property bool useAwww: false
+    property string selectedMode: "crop"
+    property bool syncThemeOnApply: false
     property string statusMessage: ""
     property bool statusIsError: false
-    property string selectedWallpaper: ""
 
     ListModel { id: wallpaperModel }
 
-    // --- Detect swww ---
     Process {
-        id: swwwDetector
-        command: ["bash", "-c", "command -v swww"]
+        id: backendDetector
+        command: ["bash", "-c", "command -v awww"]
         running: true
         stdout: StdioCollector {
             onStreamFinished: {
-                root.useSwww = text.trim().length > 0
+                root.useAwww = text.trim().length > 0
                 activeWpGetter.running = true
             }
         }
     }
 
-    // --- Detect current wallpaper ---
     Process {
         id: activeWpGetter
-        command: ["bash", "-c", "hyprctl hyprpaper listactive -j 2>/dev/null || cat ~/.config/hypr/hyprpaper.conf 2>/dev/null | grep 'wallpaper' | head -1 | sed 's/.*= *//;s/^,//'"]
+        command: ["bash", "-c", "awww query 2>/dev/null | grep -oP 'image: \\K.*' | head -n 1 || cat ~/.cache/hypr/last_wallpaper 2>/dev/null || true"]
         stdout: StdioCollector {
             onStreamFinished: {
-                let raw = text.trim()
-                try {
-                    let parsed = JSON.parse(raw)
-                    let keys = Object.keys(parsed)
-                    if (keys.length > 0) raw = parsed[keys[0]]
-                } catch (e) {}
-                root.currentWallpaper = raw.replace(/^,/, "")
+                root.currentWallpaper = text.trim()
                 dirScanner.running = true
             }
         }
     }
 
-    // --- Scan wallpaper directory ---
     Process {
         id: dirScanner
         command: ["bash", "-c", "if [ -d ~/Pictures/Wallpapers ]; then echo ~/Pictures/Wallpapers; elif [ -d ~/wallpapers ]; then echo ~/wallpapers; else echo ''; fi"]
         stdout: StdioCollector {
             onStreamFinished: {
                 root.wallpaperDir = text.trim()
-                if (root.wallpaperDir.length > 0) {
-                    fileScanner.running = true
-                }
+                if (root.wallpaperDir.length > 0) fileScanner.running = true
             }
         }
     }
 
     Process {
         id: fileScanner
-        command: ["bash", "-c", "cd '" + root.wallpaperDir + "' 2>/dev/null && for f in *.{jpg,jpeg,png,webp,bmp,gif,svg,avif}; do [ -f \"$f\" ] && stat --printf='%n\\t%s\\n' \"$f\"; done 2>/dev/null || true"]
+        command: ["bash", "-c", "cd '" + root.wallpaperDir + "' 2>/dev/null && shopt -s nullglob && for f in *.jpg *.jpeg *.png *.webp *.bmp *.gif *.avif; do stat --printf='%n\\t%s\\n' \"$f\"; done 2>/dev/null || true"]
         stdout: StdioCollector {
             onStreamFinished: {
                 wallpaperModel.clear()
@@ -76,10 +63,9 @@ Item {
                     if (parts.length >= 2 && parts[0].trim().length > 0) {
                         let fname = parts[0].trim()
                         let bytes = parseInt(parts[1].trim())
-                        let sizeStr
-                        if (bytes >= 1048576) sizeStr = (bytes / 1048576).toFixed(1) + " MB"
-                        else if (bytes >= 1024) sizeStr = (bytes / 1024).toFixed(0) + " KB"
-                        else sizeStr = bytes + " B"
+                        let sizeStr = bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + " MB"
+                                    : bytes >= 1024 ? (bytes / 1024).toFixed(0) + " KB"
+                                    : bytes + " B"
                         let fullPath = root.wallpaperDir + "/" + fname
                         wallpaperModel.append({
                             fileName: fname,
@@ -93,67 +79,43 @@ Item {
         }
     }
 
-    // --- Apply wallpaper ---
     Process {
         id: applyProcess
         stdout: StdioCollector {
             onStreamFinished: {
                 let out = text.trim()
-                if (out.indexOf("error") >= 0 || out.indexOf("Error") >= 0) {
-                    root.statusMessage = "Failed to apply wallpaper"
+                if (out.toLowerCase().indexOf("error") >= 0) {
+                    root.statusMessage = "Failed: " + out
                     root.statusIsError = true
                 } else {
-                    root.statusMessage = "Wallpaper applied successfully"
+                    root.statusMessage = root.syncThemeOnApply
+                        ? "Wallpaper applied & desktop palette synced"
+                        : "Wallpaper applied to all displays"
                     root.statusIsError = false
-                    // Refresh active wallpaper
-                    activeWpGetter.running = false
-                    activeWpGetter.running = true
                 }
             }
         }
     }
 
-    // --- Write hyprpaper config ---
-    Process {
-        id: configWriter
-        stdout: StdioCollector { onStreamFinished: {} }
-    }
-
     function applyWallpaper(path) {
-        root.selectedWallpaper = path
-        root.statusMessage = "Applying..."
+        root.statusMessage = "Applying wallpaper..."
         root.statusIsError = false
 
-        if (root.useSwww) {
-            applyProcess.running = false
-            applyProcess.command = ["bash", "-c",
-                "swww img '" + path + "' --resize-algorithm " + root.selectedMode +
-                " --transition-type fade --transition-duration 1"
-            ]
-            applyProcess.running = true
-        } else {
-            applyProcess.running = false
-            applyProcess.command = ["bash", "-c",
-                "hyprctl hyprpaper preload '" + path + "' && hyprctl hyprpaper wallpaper ','" + path + "'"
-            ]
-            applyProcess.running = true
-
-            // Update hyprpaper.conf
-            configWriter.running = false
-            configWriter.command = ["bash", "-c",
-                "mkdir -p ~/.config/hypr && printf 'preload = " + path + "\\nwallpaper = ," + path + "\\n' > ~/.config/hypr/hyprpaper.conf"
-            ]
-            configWriter.running = true
+        let safePath = path.replace(/'/g, "'\\''")
+        let cmd = "~/.config/hypr/scripts/wallpaper.sh apply '" + safePath + "' '" + root.selectedMode + "'"
+        if (root.syncThemeOnApply) {
+            cmd += " && python3 ~/.config/quickshell/scripts/apply_theme.py --from-wallust '" + safePath + "'"
         }
+        applyProcess.running = false
+        applyProcess.command = ["bash", "-c", cmd]
+        applyProcess.running = true
 
-        // Update active indicator in model
         root.currentWallpaper = path
         for (let i = 0; i < wallpaperModel.count; i++) {
             wallpaperModel.setProperty(i, "isActive", wallpaperModel.get(i).fullPath === path)
         }
     }
 
-    // --- UI ---
     Flickable {
         id: pageFlickable
         anchors.fill: parent
@@ -167,42 +129,57 @@ Item {
         ColumnLayout {
             id: pageCol
             width: parent.width
-            anchors.topMargin: 40
             anchors.top: parent.top
-            spacing: 20
+            anchors.topMargin: 20
+            spacing: 16
 
-            // --- Title ---
-            Text {
-                text: "Wallpaper"
-                font.pixelSize: 14
-                font.bold: true
-                color: Theme.fg
-                font.family: "Outfit"
-            }
-
-            // --- Backend badge ---
-            Rectangle {
+            RowLayout {
                 Layout.fillWidth: true
-                height: 32
-                radius: 8
-                color: root.useSwww ? "#1a2332" : Theme.bgSecondary
-                border.color: root.useSwww ? "#2563eb" : Theme.border
-                border.width: 1
+                spacing: 10
 
-                Text {
-                    anchors.centerIn: parent
-                    text: root.useSwww ? "󰏘  Using swww backend" : "󰏘  Using hyprpaper backend"
-                    font.pixelSize: 11
-                    color: root.useSwww ? "#60a5fa" : Theme.fgMuted
-                    font.family: "Outfit"
+                Rectangle {
+                    Layout.fillWidth: true
+                    height: 36
+                    radius: Theme.radiusSmall
+                    color: Theme.bgTertiary
+                    border.color: root.useAwww ? Theme.green : Theme.red
+                    border.width: 1
+
+                    Text {
+                        anchors.centerIn: parent
+                        text: root.useAwww ? "󰸉  Backend: awww-daemon (multi-monitor)" : "󰀦  awww not found"
+                        font.pixelSize: 11
+                        font.family: Theme.fontFamily
+                        color: root.useAwww ? Theme.green : Theme.red
+                    }
+                }
+
+                Rectangle {
+                    height: 36
+                    implicitWidth: syncLabel.implicitWidth + 24
+                    radius: Theme.radiusSmall
+                    color: root.syncThemeOnApply ? Theme.redBg : Theme.bgTertiary
+                    border.color: root.syncThemeOnApply ? Theme.red : Theme.border
+                    border.width: 1
+
+                    Text {
+                        id: syncLabel
+                        anchors.centerIn: parent
+                        text: root.syncThemeOnApply ? "󰏘  Auto-Sync Wallust: ON" : "󰏘  Auto-Sync Wallust: OFF"
+                        font.pixelSize: 11
+                        font.bold: root.syncThemeOnApply
+                        font.family: Theme.fontFamily
+                        color: root.syncThemeOnApply ? Theme.red : Theme.fgMuted
+                    }
+
+                    TapHandler { onTapped: root.syncThemeOnApply = !root.syncThemeOnApply }
                 }
             }
 
-            // --- Status message ---
             Rectangle {
                 Layout.fillWidth: true
                 height: 32
-                radius: 8
+                radius: Theme.radiusSmall
                 color: root.statusIsError ? Theme.redBg : "#0f2318"
                 border.color: root.statusIsError ? Theme.red : Theme.green
                 border.width: 1
@@ -212,70 +189,61 @@ Item {
                     anchors.centerIn: parent
                     text: root.statusMessage
                     font.pixelSize: 11
+                    font.family: Theme.fontFamily
                     color: root.statusIsError ? Theme.red : Theme.green
-                    font.family: "Outfit"
                 }
             }
 
-            // --- Current Wallpaper Card ---
-            Text {
-                text: "CURRENT WALLPAPER"
-                font.pixelSize: 12
-                font.bold: true
-                color: Theme.fgMuted
-                font.family: "Outfit"
-            }
-
+            // Current wallpaper preview banner
             Rectangle {
                 Layout.fillWidth: true
-                height: 64
-                radius: 10
+                height: 84
+                radius: Theme.radius
                 color: Theme.bgTertiary
                 border.color: Theme.red
                 border.width: 1
+                clip: true
 
                 RowLayout {
                     anchors.fill: parent
-                    anchors.margins: 16
-                    spacing: 12
+                    anchors.margins: 12
+                    spacing: 14
 
                     Rectangle {
-                        width: 36
-                        height: 36
-                        radius: 8
-                        color: Theme.redBg
+                        width: 106
+                        height: 60
+                        radius: 6
+                        color: Theme.bgSecondary
+                        border.color: Theme.border
+                        clip: true
 
-                        Text {
-                            anchors.centerIn: parent
-                            text: "󰸉"
-                            font.pixelSize: 20
-                            color: Theme.red
+                        Image {
+                            anchors.fill: parent
+                            source: root.currentWallpaper ? "file://" + root.currentWallpaper : ""
+                            fillMode: Image.PreserveAspectCrop
+                            asynchronous: true
+                            sourceSize.width: 240
                         }
                     }
 
                     ColumnLayout {
                         Layout.fillWidth: true
-                        spacing: 2
+                        spacing: 3
 
                         Text {
-                            text: root.currentWallpaper.length > 0
-                                ? root.currentWallpaper.split("/").pop()
-                                : "No wallpaper detected"
+                            text: root.currentWallpaper ? root.currentWallpaper.split("/").pop() : "No wallpaper detected"
                             font.pixelSize: 13
                             font.bold: true
+                            font.family: Theme.fontFamily
                             color: Theme.fg
-                            font.family: "Outfit"
                             elide: Text.ElideMiddle
                             Layout.fillWidth: true
                         }
-
                         Text {
-                            text: root.currentWallpaper.length > 0
-                                ? root.currentWallpaper
-                                : "Could not detect active wallpaper"
+                            text: root.currentWallpaper || "Select a wallpaper below"
                             font.pixelSize: 10
+                            font.family: Theme.fontFamily
                             color: Theme.fgMuted
-                            font.family: "Outfit"
                             elide: Text.ElideMiddle
                             Layout.fillWidth: true
                         }
@@ -283,19 +251,39 @@ Item {
                 }
             }
 
-            // --- Mode selector ---
-            Text {
-                text: "WALLPAPER MODE"
-                font.pixelSize: 12
-                font.bold: true
-                color: Theme.fgMuted
-                font.family: "Outfit"
+            // Resize mode selector
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+
+                Repeater {
+                    model: ["crop", "fit", "stretch", "no"]
+                    delegate: Rectangle {
+                        Layout.fillWidth: true
+                        height: 36
+                        radius: Theme.radiusSmall
+                        color: root.selectedMode === modelData ? Theme.redBg : Theme.bgTertiary
+                        border.color: root.selectedMode === modelData ? Theme.red : Theme.border
+                        border.width: 1
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: modelData.toUpperCase()
+                            font.pixelSize: 11
+                            font.bold: root.selectedMode === modelData
+                            font.family: Theme.fontFamily
+                            color: root.selectedMode === modelData ? Theme.red : Theme.fgMuted
+                        }
+                        TapHandler { onTapped: root.selectedMode = modelData }
+                    }
+                }
             }
 
+            // Custom path input
             Rectangle {
                 Layout.fillWidth: true
-                height: 48
-                radius: 10
+                height: 44
+                radius: Theme.radius
                 color: Theme.bgTertiary
                 border.color: Theme.border
                 border.width: 1
@@ -303,58 +291,6 @@ Item {
                 RowLayout {
                     anchors.fill: parent
                     anchors.margins: 6
-                    spacing: 6
-
-                    Repeater {
-                        model: ["fill", "stretch", "contain"]
-
-                        Rectangle {
-                            Layout.fillWidth: true
-                            Layout.fillHeight: true
-                            radius: 8
-                            color: root.selectedMode === modelData ? Theme.redBg : "transparent"
-                            border.color: root.selectedMode === modelData ? Theme.red : "transparent"
-                            border.width: 1
-
-                            Text {
-                                anchors.centerIn: parent
-                                text: modelData.charAt(0).toUpperCase() + modelData.slice(1)
-                                font.pixelSize: 12
-                                font.bold: root.selectedMode === modelData
-                                color: root.selectedMode === modelData ? Theme.red : Theme.fgMuted
-                                font.family: "Outfit"
-                            }
-
-                            TapHandler {
-                                onTapped: root.selectedMode = modelData
-                            }
-
-                            Behavior on color { ColorAnimation { duration: 150 } }
-                        }
-                    }
-                }
-            }
-
-            // --- Custom Path Input ---
-            Text {
-                text: "CUSTOM WALLPAPER PATH"
-                font.pixelSize: 12
-                font.bold: true
-                color: Theme.fgMuted
-                font.family: "Outfit"
-            }
-
-            Rectangle {
-                Layout.fillWidth: true
-                height: 48
-                radius: 10
-                color: Theme.bgTertiary
-                border.color: Theme.border
-                border.width: 1
-
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.margins: 8
                     spacing: 8
 
                     Rectangle {
@@ -363,7 +299,6 @@ Item {
                         radius: 6
                         color: Theme.bgSecondary
                         border.color: Theme.border
-                        border.width: 1
 
                         TextInput {
                             id: customInput
@@ -372,44 +307,40 @@ Item {
                             verticalAlignment: TextInput.AlignVCenter
                             color: Theme.fg
                             font.pixelSize: 12
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             clip: true
                             selectByMouse: true
 
                             Text {
                                 anchors.fill: parent
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: "/path/to/wallpaper.png"
+                                text: "/path/to/wallpaper.jpg"
                                 font.pixelSize: 12
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 color: Theme.fgDark
                                 visible: !customInput.text && !customInput.activeFocus
                                 verticalAlignment: Text.AlignVCenter
                             }
 
                             onAccepted: {
-                                if (text.trim().length > 0) {
-                                    root.applyWallpaper(text.trim())
-                                }
+                                if (text.trim().length > 0) root.applyWallpaper(text.trim())
                             }
                         }
                     }
 
                     Rectangle {
-                        width: 70
+                        width: 72
                         Layout.fillHeight: true
                         radius: 6
                         color: customInput.text.trim().length > 0 ? Theme.redBg : Theme.bgSecondary
                         border.color: customInput.text.trim().length > 0 ? Theme.red : Theme.border
-                        border.width: 1
 
                         Text {
                             anchors.centerIn: parent
                             text: "Apply"
                             font.pixelSize: 12
                             font.bold: true
+                            font.family: Theme.fontFamily
                             color: customInput.text.trim().length > 0 ? Theme.red : Theme.fgDark
-                            font.family: "Outfit"
                         }
 
                         TapHandler {
@@ -424,185 +355,84 @@ Item {
                 }
             }
 
-            // --- Wallpaper Gallery ---
-            Text {
-                text: "WALLPAPER GALLERY"
-                font.pixelSize: 12
-                font.bold: true
-                color: Theme.fgMuted
-                font.family: "Outfit"
-            }
-
-            // Directory label
-            Rectangle {
-                Layout.fillWidth: true
-                height: 28
-                radius: 6
-                color: "transparent"
-                visible: root.wallpaperDir.length > 0
-
-                Text {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: "📁 " + root.wallpaperDir
-                    font.pixelSize: 11
-                    color: Theme.fgMuted
-                    font.family: "Outfit"
-                }
-            }
-
-            // --- Empty state ---
-            Rectangle {
-                Layout.fillWidth: true
-                height: 120
-                radius: 12
-                color: Theme.bgTertiary
-                border.color: Theme.border
-                border.width: 1
-                visible: root.wallpaperDir.length === 0
-
-                ColumnLayout {
-                    anchors.centerIn: parent
-                    spacing: 8
-
-                    Text {
-                        text: "󰋩"
-                        font.pixelSize: 32
-                        color: Theme.fgDark
-                        Layout.alignment: Qt.AlignHCenter
-                    }
-
-                    Text {
-                        text: "No wallpaper directory found"
-                        font.pixelSize: 13
-                        font.bold: true
-                        color: Theme.fgMuted
-                        font.family: "Outfit"
-                        Layout.alignment: Qt.AlignHCenter
-                    }
-
-                    Text {
-                        text: "Create ~/Pictures/Wallpapers or ~/wallpapers to browse images"
-                        font.pixelSize: 10
-                        color: Theme.fgDark
-                        font.family: "Outfit"
-                        Layout.alignment: Qt.AlignHCenter
-                    }
-                }
-            }
-
-            // --- Grid of wallpapers ---
+            // Thumbnail Gallery Grid
             GridLayout {
                 Layout.fillWidth: true
                 columns: 3
-                columnSpacing: 10
-                rowSpacing: 10
+                columnSpacing: 12
+                rowSpacing: 12
                 visible: wallpaperModel.count > 0
 
                 Repeater {
                     model: wallpaperModel
-
-                    Rectangle {
+                    delegate: Rectangle {
                         Layout.fillWidth: true
-                        Layout.preferredWidth: (pageCol.width - 20) / 3
-                        height: 100
-                        radius: 10
-                        color: model.isActive ? Theme.redBg : Theme.bgTertiary
-                        border.color: model.isActive ? Theme.red : wpHover.containsMouse ? Theme.fgDark : Theme.border
+                        Layout.preferredWidth: (pageCol.width - 24) / 3
+                        height: 150
+                        radius: Theme.radius
+                        color: Theme.bgTertiary
+                        border.color: model.isActive ? Theme.red : (wpHover.containsMouse ? Theme.fgMuted : Theme.border)
                         border.width: model.isActive ? 2 : 1
+                        clip: true
 
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
-                        Behavior on color { ColorAnimation { duration: 150 } }
-
-                        ColumnLayout {
+                        Image {
                             anchors.fill: parent
-                            anchors.margins: 12
-                            spacing: 6
+                            anchors.margins: 2
+                            source: "file://" + model.fullPath
+                            fillMode: Image.PreserveAspectCrop
+                            asynchronous: true
+                            sourceSize.width: 400
+                        }
 
-                            // Active indicator dot + filename
-                            RowLayout {
-                                spacing: 6
-                                Layout.fillWidth: true
+                        // Dark gradient scrim at bottom
+                        Rectangle {
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.bottom: parent.bottom
+                            height: 44
+                            color: Qt.rgba(0, 0, 0, 0.72)
 
-                                Rectangle {
-                                    width: 8
-                                    height: 8
-                                    radius: 4
-                                    color: Theme.green
-                                    visible: model.isActive
-
-                                    SequentialAnimation on opacity {
-                                        running: model.isActive
-                                        loops: Animation.Infinite
-                                        NumberAnimation { to: 0.3; duration: 1000 }
-                                        NumberAnimation { to: 1.0; duration: 1000 }
-                                    }
-                                }
+                            ColumnLayout {
+                                anchors.fill: parent
+                                anchors.margins: 6
+                                spacing: 1
 
                                 Text {
                                     text: model.fileName
-                                    font.pixelSize: 12
+                                    font.pixelSize: 11
                                     font.bold: true
-                                    color: model.isActive ? Theme.red : Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
+                                    color: model.isActive ? Theme.red : "#ffffff"
                                     elide: Text.ElideMiddle
                                     Layout.fillWidth: true
                                 }
-                            }
-
-                            // Extension badge
-                            Rectangle {
-                                width: extText.implicitWidth + 12
-                                height: 18
-                                radius: 4
-                                color: Theme.bgSecondary
-                                border.color: Theme.border
-                                border.width: 1
-
                                 Text {
-                                    id: extText
-                                    anchors.centerIn: parent
-                                    text: {
-                                        let parts = model.fileName.split(".")
-                                        return parts.length > 1 ? parts[parts.length - 1].toUpperCase() : "IMG"
-                                    }
+                                    text: model.fileSize
                                     font.pixelSize: 9
-                                    font.bold: true
-                                    color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
+                                    color: "#bbbbbb"
                                 }
-                            }
-
-                            Item { Layout.fillHeight: true }
-
-                            // File size
-                            Text {
-                                text: model.fileSize
-                                font.pixelSize: 10
-                                color: Theme.fgMuted
-                                font.family: "Outfit"
                             }
                         }
 
-                        // Active label overlay
                         Rectangle {
                             anchors.top: parent.top
                             anchors.right: parent.right
-                            anchors.topMargin: 6
-                            anchors.rightMargin: 6
-                            width: activeLabel.implicitWidth + 10
-                            height: 16
+                            anchors.margins: 8
+                            implicitWidth: activeLbl.implicitWidth + 12
+                            height: 18
                             radius: 4
                             color: Theme.red
                             visible: model.isActive
 
                             Text {
-                                id: activeLabel
+                                id: activeLbl
                                 anchors.centerIn: parent
                                 text: "ACTIVE"
-                                font.pixelSize: 8
+                                font.pixelSize: 9
                                 font.bold: true
-                                color: "#ffffff"
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
+                                color: Theme.bg
                             }
                         }
 
@@ -617,68 +447,20 @@ Item {
                 }
             }
 
-            // No images found state (dir exists but empty)
             Rectangle {
                 Layout.fillWidth: true
-                height: 80
-                radius: 10
-                color: Theme.bgTertiary
-                border.color: Theme.border
-                border.width: 1
-                visible: root.wallpaperDir.length > 0 && wallpaperModel.count === 0
-
-                ColumnLayout {
-                    anchors.centerIn: parent
-                    spacing: 4
-
-                    Text {
-                        text: "No images found"
-                        font.pixelSize: 12
-                        font.bold: true
-                        color: Theme.fgMuted
-                        font.family: "Outfit"
-                        Layout.alignment: Qt.AlignHCenter
-                    }
-
-                    Text {
-                        text: "Add .jpg, .png, .webp or other images to " + root.wallpaperDir
-                        font.pixelSize: 10
-                        color: Theme.fgDark
-                        font.family: "Outfit"
-                        Layout.alignment: Qt.AlignHCenter
-                    }
-                }
-            }
-
-            // --- Refresh button ---
-            Rectangle {
-                Layout.fillWidth: true
-                height: 40
-                radius: 10
+                height: 38
+                radius: Theme.radiusSmall
                 color: refreshHover.containsMouse ? Theme.bgTertiary : Theme.bgSecondary
                 border.color: Theme.border
-                border.width: 1
 
-                Behavior on color { ColorAnimation { duration: 150 } }
-
-                RowLayout {
+                Text {
                     anchors.centerIn: parent
-                    spacing: 8
-
-                    Text {
-                        text: "󰑐"
-                        font.pixelSize: 16
-                        color: Theme.fgMuted
-                    }
-
-                    Text {
-                        text: "Refresh Gallery"
-                        font.pixelSize: 12
-                        color: Theme.fgMuted
-                        font.family: "Outfit"
-                    }
+                    text: "󰑐  Refresh Gallery"
+                    font.pixelSize: 12
+                    font.family: Theme.fontFamily
+                    color: Theme.fgMuted
                 }
-
                 MouseArea {
                     id: refreshHover
                     anchors.fill: parent
@@ -696,17 +478,8 @@ Item {
         }
     }
 
-    // Smooth Scrollbar with coordinate-mapping drag physics
-
-
     Scrollbar {
-
-
         target: pageFlickable
-
-
-        topMargin: 80
-
-
+        topMargin: 20
     }
 }

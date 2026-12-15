@@ -28,6 +28,8 @@ def get_gpu_names():
                         full_slot = current_slot
                     
                     name_candidate = parts[1].strip()
+                    if not any(controller in name_candidate for controller in ("VGA compatible controller", "Display controller", "3D controller")):
+                        continue
                     if ":" in name_candidate:
                         name_candidate = name_candidate.split(":", 1)[1].strip()
                     # Clean up some common prefixes to keep labels concise
@@ -240,49 +242,10 @@ def parse_memory_devices():
             
         devices = [
             {
-                "locator": "DIMM A1",
-                "bank": "Channel A",
+                "locator": "System Memory",
+                "bank": "Unknown",
                 "size": total_ram,
                 "active": total_ram != "Unknown",
-                "type": "DDR4",
-                "speed": "Unknown",
-                "configured_speed": "Unknown",
-                "manufacturer": "Unknown",
-                "part_number": "Unknown",
-                "serial_number": "Unknown",
-                "voltage": "Unknown"
-            },
-            {
-                "locator": "DIMM A2",
-                "bank": "Channel A",
-                "size": "No Module Installed",
-                "active": False,
-                "type": "Unknown",
-                "speed": "Unknown",
-                "configured_speed": "Unknown",
-                "manufacturer": "Unknown",
-                "part_number": "Unknown",
-                "serial_number": "Unknown",
-                "voltage": "Unknown"
-            },
-            {
-                "locator": "DIMM B1",
-                "bank": "Channel B",
-                "size": "No Module Installed",
-                "active": False,
-                "type": "Unknown",
-                "speed": "Unknown",
-                "configured_speed": "Unknown",
-                "manufacturer": "Unknown",
-                "part_number": "Unknown",
-                "serial_number": "Unknown",
-                "voltage": "Unknown"
-            },
-            {
-                "locator": "DIMM B2",
-                "bank": "Channel B",
-                "size": "No Module Installed",
-                "active": False,
                 "type": "Unknown",
                 "speed": "Unknown",
                 "configured_speed": "Unknown",
@@ -292,8 +255,7 @@ def parse_memory_devices():
                 "voltage": "Unknown"
             }
         ]
-        num_slots = len(devices)
-        max_capacity = "128 GiB"
+        num_slots = 0
         
     return {
         "max_capacity": max_capacity,

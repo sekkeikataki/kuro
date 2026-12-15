@@ -1,15 +1,25 @@
 # Exclude sensitive files
 *secrets*
+*credentials*
+ai-keys.conf
 *.env
 *.key
 *.token
 *.pem
 *.session
 
-# Exclude internal automation
+# Exclude internal automation & backups
 release_sync.sh
 *_sync.sh
+*.bak
+*.bak*
 
-# Exclude large/cache files
+# Exclude runtime state & caches
 .cache/
+__pycache__/
+*.pyc
 *.log
+session-restore.json
+updates_last_check
+dnd_enabled
+workspace-monitors.json

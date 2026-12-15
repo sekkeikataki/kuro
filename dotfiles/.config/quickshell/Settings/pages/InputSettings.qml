@@ -127,7 +127,7 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 20
 
             Text {
@@ -135,7 +135,7 @@ Item {
                 font.pixelSize: 14
                 font.bold: true
                 color: Theme.fg
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             // MOUSE SETTINGS SECTION
@@ -144,7 +144,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
@@ -166,9 +166,9 @@ Item {
                         spacing: 6
                         RowLayout {
                             Layout.fillWidth: true
-                            Text { text: "Pointer Speed (Sensitivity)"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                            Text { text: "Pointer Speed (Sensitivity)"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                             Item { Layout.fillWidth: true }
-                            Text { text: root.sensitivity.toFixed(2); font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: "Outfit" }
+                            Text { text: root.sensitivity.toFixed(2); font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: Theme.fontFamily }
                         }
                         Slider {
                             Layout.fillWidth: true
@@ -177,7 +177,7 @@ Item {
                             value: root.sensitivity
                             onMoved: (val) => {
                                 root.sensitivity = val
-                                root.runAction(["hyprctl", "keyword", "input:sensitivity", val.toFixed(2)])
+                                root.runAction(["hyprctl", "eval", 'hl.config({ input = { sensitivity = ' + val.toFixed(2) + ' } })'])
                             }
                         }
                     }
@@ -186,7 +186,7 @@ Item {
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 6
-                        Text { text: "Acceleration Profile"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                        Text { text: "Acceleration Profile"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                         RowLayout {
                             spacing: 8
                             Repeater {
@@ -205,14 +205,14 @@ Item {
                                         font.pixelSize: 10
                                         font.bold: root.accelProfile === modelData
                                         color: root.accelProfile === modelData ? Theme.fg : Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     TapHandler {
                                         onTapped: {
                                             root.accelProfile = modelData
                                             let profile = modelData === "default" ? "[[EMPTY]]" : modelData
-                                            root.runAction(["hyprctl", "keyword", "input:accel_profile", profile])
+                                            root.runAction(["hyprctl", "eval", 'hl.config({ input = { accel_profile = "' + profile + '" } }})'])
                                         }
                                     }
                                 }
@@ -228,7 +228,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
@@ -250,8 +250,8 @@ Item {
                         Layout.fillWidth: true
                         ColumnLayout {
                             spacing: 2
-                            Text { text: "Touchpad Status"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                            Text { text: "Enable or disable your built-in pointer device"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
+                            Text { text: "Touchpad Status"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                            Text { text: "Enable or disable your built-in pointer device"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
                         }
                         Item { Layout.fillWidth: true }
                         Rectangle {
@@ -269,7 +269,7 @@ Item {
                             TapHandler {
                                 onTapped: {
                                     root.touchpadEnabled = !root.touchpadEnabled
-                                    root.runAction(["hyprctl", "keyword", "device:" + root.touchpadName + ":enabled", root.touchpadEnabled ? "1" : "0"])
+                                    root.runAction(["hyprctl", "eval", 'hl.device({ name = "' + root.touchpadName + '", enabled = ' + (root.touchpadEnabled ? "true" : "false") + ' })'])
                                 }
                             }
                         }
@@ -280,8 +280,8 @@ Item {
                         Layout.fillWidth: true
                         ColumnLayout {
                             spacing: 2
-                            Text { text: "Natural Scrolling"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                            Text { text: "Reverse direction to pull content up or down"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
+                            Text { text: "Natural Scrolling"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                            Text { text: "Reverse direction to pull content up or down"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
                         }
                         Item { Layout.fillWidth: true }
                         Rectangle {
@@ -299,7 +299,7 @@ Item {
                             TapHandler {
                                 onTapped: {
                                     root.naturalScroll = !root.naturalScroll
-                                    root.runAction(["hyprctl", "keyword", "input:touchpad:natural_scroll", root.naturalScroll ? "true" : "false"])
+                                    root.runAction(["hyprctl", "eval", 'hl.config({ input = { touchpad = { natural_scroll = ' + (root.naturalScroll ? "true" : "false") + ' } } })'])
                                 }
                             }
                         }
@@ -310,8 +310,8 @@ Item {
                         Layout.fillWidth: true
                         ColumnLayout {
                             spacing: 2
-                            Text { text: "Tap to Click"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                            Text { text: "Tap on touchpad surface to trigger clicks"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
+                            Text { text: "Tap to Click"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                            Text { text: "Tap on touchpad surface to trigger clicks"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
                         }
                         Item { Layout.fillWidth: true }
                         Rectangle {
@@ -329,7 +329,7 @@ Item {
                             TapHandler {
                                 onTapped: {
                                     root.tapToClick = !root.tapToClick
-                                    root.runAction(["hyprctl", "keyword", "input:touchpad:tap-to-click", root.tapToClick ? "true" : "false"])
+                                    root.runAction(["hyprctl", "eval", 'hl.config({ input = { touchpad = { tap_to_click = ' + (root.tapToClick ? "true" : "false") + ' } } })'])
                                 }
                             }
                         }
@@ -344,8 +344,8 @@ Item {
                     Text { text: "󰍽"; font.pixelSize: 22; color: Theme.fgMuted }
                     ColumnLayout {
                         spacing: 2
-                        Text { text: "No Touchpad Detected"; font.pixelSize: 12; font.bold: true; color: Theme.fgMuted; font.family: "Outfit" }
-                        Text { text: "Touchpad settings are unavailable on this hardware."; font.pixelSize: 10; color: Theme.fgDark; font.family: "Outfit" }
+                        Text { text: "No Touchpad Detected"; font.pixelSize: 12; font.bold: true; color: Theme.fgMuted; font.family: Theme.fontFamily }
+                        Text { text: "Touchpad settings are unavailable on this hardware."; font.pixelSize: 10; color: Theme.fgDark; font.family: Theme.fontFamily }
                     }
                 }
             }
@@ -356,7 +356,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
@@ -378,9 +378,9 @@ Item {
                         spacing: 6
                         RowLayout {
                             Layout.fillWidth: true
-                            Text { text: "Repeat Delay (ms)"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                            Text { text: "Repeat Delay (ms)"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                             Item { Layout.fillWidth: true }
-                            Text { text: root.repeatDelay + " ms"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: "Outfit" }
+                            Text { text: root.repeatDelay + " ms"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: Theme.fontFamily }
                         }
                         Slider {
                             Layout.fillWidth: true
@@ -390,7 +390,7 @@ Item {
                             onMoved: (val) => {
                                 let rounded = Math.round(val)
                                 root.repeatDelay = rounded
-                                root.runAction(["hyprctl", "keyword", "input:repeat_delay", rounded.toString()])
+                                root.runAction(["hyprctl", "eval", 'hl.config({ input = { repeat_delay = ' + rounded + ' } })'])
                             }
                         }
                     }
@@ -401,9 +401,9 @@ Item {
                         spacing: 6
                         RowLayout {
                             Layout.fillWidth: true
-                            Text { text: "Repeat Rate (Hz)"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                            Text { text: "Repeat Rate (Hz)"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                             Item { Layout.fillWidth: true }
-                            Text { text: root.repeatRate + " Hz"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: "Outfit" }
+                            Text { text: root.repeatRate + " Hz"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: Theme.fontFamily }
                         }
                         Slider {
                             Layout.fillWidth: true
@@ -413,7 +413,7 @@ Item {
                             onMoved: (val) => {
                                 let rounded = Math.round(val)
                                 root.repeatRate = rounded
-                                root.runAction(["hyprctl", "keyword", "input:repeat_rate", rounded.toString()])
+                                root.runAction(["hyprctl", "eval", 'hl.config({ input = { repeat_rate = ' + rounded + ' } })'])
                             }
                         }
                     }
@@ -423,8 +423,8 @@ Item {
                         Layout.fillWidth: true
                         ColumnLayout {
                             spacing: 2
-                            Text { text: "Keyboard Layout"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                            Text { text: root.keyboardName ? "Device: " + root.keyboardName : "No keyboard detected"; font.pixelSize: 9; color: Theme.fgMuted; font.family: "Outfit" }
+                            Text { text: "Keyboard Layout"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                            Text { text: root.keyboardName ? "Device: " + root.keyboardName : "No keyboard detected"; font.pixelSize: 9; color: Theme.fgMuted; font.family: Theme.fontFamily }
                         }
                         Item { Layout.fillWidth: true }
                         
@@ -440,7 +440,7 @@ Item {
                                 font.pixelSize: 10
                                 color: Theme.fg
                                 font.bold: true
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                             
                             TapHandler {

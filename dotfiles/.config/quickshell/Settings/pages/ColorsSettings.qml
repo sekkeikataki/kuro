@@ -117,12 +117,9 @@ Item {
 
     function applyAccent(hex) {
         root.activeAccent = hex
-        Theme.red = hex
         let hexStr = hex.toString().toUpperCase()
-        // Single source of truth: Write to theme.json
-        let json = JSON.stringify({ accent: hexStr })
         accentSetter.running = false
-        accentSetter.command = ["sh", "-c", "echo '" + json + "' > ~/.config/quickshell/theme.json"]
+        accentSetter.command = ["python3", "/home/sekkei/.config/quickshell/scripts/apply_theme.py", "--set", "accent=" + hexStr]
         accentSetter.running = true
     }
 
@@ -158,12 +155,12 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             anchors.leftMargin: 20
             anchors.rightMargin: 20
             spacing: 24
 
-        Text { text: "Color Orchestrator"; font.pixelSize: 16; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+        Text { text: "Color Orchestrator"; font.pixelSize: 16; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
 
         // Mode Switcher
         RowLayout {
@@ -172,14 +169,14 @@ Item {
                 width: 100; height: 32; radius: 16
                 color: root.mode === "auto" ? Theme.redBg : Theme.bgTertiary
                 border.color: root.mode === "auto" ? Theme.red : Theme.border
-                Text { anchors.centerIn: parent; text: "AUTO"; color: root.mode === "auto" ? Theme.fg : Theme.fgMuted; font.pixelSize: 11; font.bold: true; font.family: "Outfit" }
+                Text { anchors.centerIn: parent; text: "AUTO"; color: root.mode === "auto" ? Theme.fg : Theme.fgMuted; font.pixelSize: 11; font.bold: true; font.family: Theme.fontFamily }
                 TapHandler { onTapped: root.mode = "auto" }
             }
             Rectangle {
                 width: 100; height: 32; radius: 16
                 color: root.mode === "manual" ? Theme.redBg : Theme.bgTertiary
                 border.color: root.mode === "manual" ? Theme.red : Theme.border
-                Text { anchors.centerIn: parent; text: "MANUAL"; color: root.mode === "manual" ? Theme.fg : Theme.fgMuted; font.pixelSize: 11; font.bold: true; font.family: "Outfit" }
+                Text { anchors.centerIn: parent; text: "MANUAL"; color: root.mode === "manual" ? Theme.fg : Theme.fgMuted; font.pixelSize: 11; font.bold: true; font.family: Theme.fontFamily }
                 TapHandler { onTapped: root.mode = "manual" }
             }
         }
@@ -197,7 +194,7 @@ Item {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 8
-                    Text { text: "Active Wallpaper Path"; font.pixelSize: 12; color: Theme.fgMuted; font.family: "Outfit" }
+                    Text { text: "Active Wallpaper Path"; font.pixelSize: 12; color: Theme.fgMuted; font.family: Theme.fontFamily }
                     RowLayout {
                         spacing: 12
                         Rectangle {
@@ -207,14 +204,14 @@ Item {
                                 id: wallpaperInput
                                 anchors.fill: parent; anchors.margins: 10
                                 text: root.wallpaperPath
-                                color: Theme.fg; font.pixelSize: 13; font.family: "Outfit"
+                                color: Theme.fg; font.pixelSize: 13; font.family: Theme.fontFamily
                                 onTextChanged: root.wallpaperPath = text
                             }
                         }
                         Rectangle {
                             width: 100; height: 40; radius: 8
                             color: Theme.redBg; border.color: Theme.red; border.width: 1
-                            Text { anchors.centerIn: parent; text: "GENERATE"; color: Theme.fg; font.pixelSize: 11; font.bold: true; font.family: "Outfit" }
+                            Text { anchors.centerIn: parent; text: "GENERATE"; color: Theme.fg; font.pixelSize: 11; font.bold: true; font.family: Theme.fontFamily }
                             TapHandler { onTapped: root.runPywal() }
                         }
                     }
@@ -224,7 +221,7 @@ Item {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 8
-                    Text { text: "Desktop backgrounds (Click to Switch with transitions)"; font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit" }
+                    Text { text: "Desktop backgrounds (Click to Switch with transitions)"; font.pixelSize: 11; color: Theme.fgMuted; font.family: Theme.fontFamily }
                     
                     Rectangle {
                         Layout.fillWidth: true
@@ -281,7 +278,7 @@ Item {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 8
-                    Text { text: "Wallpaper Color Palette (Click to set as accent)"; font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit" }
+                    Text { text: "Wallpaper Color Palette (Click to set as accent)"; font.pixelSize: 11; color: Theme.fgMuted; font.family: Theme.fontFamily }
                     Flow {
                         Layout.fillWidth: true
                         spacing: 10
@@ -318,7 +315,7 @@ Item {
                     
                     Column {
                         spacing: 8
-                        Text { text: "Accent Preview"; font.pixelSize: 12; color: Theme.fgMuted; font.family: "Outfit" }
+                        Text { text: "Accent Preview"; font.pixelSize: 12; color: Theme.fgMuted; font.family: Theme.fontFamily }
                         Rectangle {
                             width: 120; height: 120; radius: 60
                             color: root.activeAccent
@@ -336,7 +333,7 @@ Item {
                     Rectangle {
                         width: 120; height: 38; radius: 8
                         color: Theme.redBg; border.color: Theme.red; border.width: 1
-                        Text { anchors.centerIn: parent; text: "APPLY ACCENT"; color: Theme.fg; font.pixelSize: 11; font.bold: true; font.family: "Outfit" }
+                        Text { anchors.centerIn: parent; text: "APPLY ACCENT"; color: Theme.fg; font.pixelSize: 11; font.bold: true; font.family: Theme.fontFamily }
                         TapHandler { onTapped: root.applyAccent(root.activeAccent) }
                     }
                     

@@ -40,10 +40,51 @@ Item {
     // Accordion state for resolution available modes
     property bool modesExpanded: false
 
+    property var profilesList: []
+    property string activePreset: "custom"
+    property string statusMessage: ""
+
+
+    function applyPreset(name, args) {
+        let cmd = ["python3", "/home/sekkei/.config/quickshell/Settings/scripts/display_config_manager.py", "apply_preset", name];
+        if (args && args.length > 0) cmd = cmd.concat(args);
+        root.runAction(cmd);
+        root.statusMessage = "Preset '" + name + "' applied";
+        statusTimer.restart();
+    }
+
+    function swapDisplays() {
+        applyPreset("extend_swapped", []);
+    }
+
+    function saveProfile(name) {
+        if (!name) return;
+        root.runAction(["python3", "/home/sekkei/.config/quickshell/Settings/scripts/display_config_manager.py", "save_profile", name]);
+        root.statusMessage = "Profile '" + name + "' saved";
+        statusTimer.restart();
+    }
+
+    function applyProfile(name) {
+        root.runAction(["python3", "/home/sekkei/.config/quickshell/Settings/scripts/display_config_manager.py", "apply_profile", name]);
+        root.statusMessage = "Profile '" + name + "' applied";
+        statusTimer.restart();
+    }
+
+    function deleteProfile(name) {
+        root.runAction(["python3", "/home/sekkei/.config/quickshell/Settings/scripts/display_config_manager.py", "delete_profile", name]);
+        root.statusMessage = "Profile '" + name + "' deleted";
+        statusTimer.restart();
+    }
+
     function runAction(cmd) {
         displayAction.running = false;
         displayAction.command = cmd;
         displayAction.running = true;
+    }
+
+    // Build a Lua hl.monitor({...}) snippet for hyprctl eval (Hyprland 0.57+)
+    function monitorEvalLua(name, mode, pos, scale, transform) {
+        return 'hl.monitor({ output = "' + name + '", mode = "' + mode + '", position = "' + pos + '", scale = ' + scale + ', transform = ' + transform + ' })';
     }
 
     // Apply scale helper
@@ -55,8 +96,7 @@ Item {
         let posStr = selectedMonitor.x + "x" + selectedMonitor.y;
         let scaleStr = newScale.toFixed(2);
         let transVal = selectedMonitor.transform;
-        let monitorCmd = selectedMonitor.name + "," + modeStr + "," + posStr + "," + scaleStr + ",transform," + transVal;
-        root.runAction(["hyprctl", "keyword", "monitor", monitorCmd]);
+        root.runAction(["hyprctl", "eval", monitorEvalLua(selectedMonitor.name, modeStr, posStr, scaleStr, transVal)]);
     }
 
     // Apply rotation helper
@@ -67,8 +107,7 @@ Item {
         let modeStr = selectedMonitor.width + "x" + selectedMonitor.height + "@" + Math.round(selectedMonitor.refreshRate);
         let posStr = selectedMonitor.x + "x" + selectedMonitor.y;
         let scaleStr = selectedMonitor.scale.toFixed(2);
-        let monitorCmd = selectedMonitor.name + "," + modeStr + "," + posStr + "," + scaleStr + ",transform," + rotVal;
-        root.runAction(["hyprctl", "keyword", "monitor", monitorCmd]);
+        root.runAction(["hyprctl", "eval", monitorEvalLua(selectedMonitor.name, modeStr, posStr, scaleStr, rotVal)]);
     }
 
     // Apply resolution & refresh rate mode helper
@@ -80,8 +119,7 @@ Item {
         let posStr = selectedMonitor.x + "x" + selectedMonitor.y;
         let scaleStr = selectedMonitor.scale.toFixed(2);
         let transVal = selectedMonitor.transform;
-        let monitorCmd = selectedMonitor.name + "," + cleanMode + "," + posStr + "," + scaleStr + ",transform," + transVal;
-        root.runAction(["hyprctl", "keyword", "monitor", monitorCmd]);
+        root.runAction(["hyprctl", "eval", monitorEvalLua(selectedMonitor.name, cleanMode, posStr, scaleStr, transVal)]);
     }
 
     // Toggle power helper (DPMS)
@@ -90,21 +128,24 @@ Item {
             return ;
 
         let action = active ? "on" : "off";
-        root.runAction(["hyprctl", "dispatch", "dpms", action, selectedMonitor.name]);
+        root.runAction(["hyprctl", "dispatch", 'hl.dsp.dpms({ monitor = "' + selectedMonitor.name + '", action = "' + action + '" })']);
     }
 
     // Process to get monitors
     Process {
         id: displayGetter
 
-        command: ["hyprctl", "monitors", "-j"]
+        command: ["python3", "/home/sekkei/.config/quickshell/Settings/scripts/display_config_manager.py", "list"]
         running: true
 
         stdout: StdioCollector {
             onStreamFinished: {
                 try {
-                    let displays = JSON.parse(text);
+                    let data = JSON.parse(text);
+                    let displays = data.monitors || [];
                     root.monitorsList = displays;
+                    root.profilesList = data.profiles || [];
+                    root.activePreset = data.active_preset || "custom";
                     // Calculate layout bounding box
                     let minX = Infinity, maxX = -Infinity;
                     let minY = Infinity, maxY = -Infinity;
@@ -155,6 +196,12 @@ Item {
 
     }
 
+    Timer {
+        id: statusTimer
+        interval: 3000
+        onTriggered: root.statusMessage = ""
+    }
+
     // Process to perform monitor action
     Process {
         id: displayAction
@@ -184,7 +231,7 @@ Item {
 
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 20
 
             // Header Section
@@ -196,16 +243,276 @@ Item {
                     font.pixelSize: 16
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Text {
                     text: "Interactive canvas layout manager, resolution controller, custom HiDPI scaling, and orientation rotation."
                     font.pixelSize: 11
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
+            }
+
+            // Visual Status Notification
+            Rectangle {
+                Layout.fillWidth: true
+                height: root.statusMessage !== "" ? 32 : 0
+                visible: root.statusMessage !== ""
+                radius: 6
+                color: Theme.redBg
+                border.color: Theme.red
+                border.width: 1
+                clip: true
+                Behavior on height { NumberAnimation { duration: 200 } }
+
+                Text {
+                    anchors.centerIn: parent
+                    text: root.statusMessage
+                    font.pixelSize: 12
+                    font.bold: true
+                    color: Theme.red
+                    font.family: Theme.fontFamily
+                }
+            }
+
+            // Presets and Profiles Row
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 16
+
+                // Presets Card
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    Layout.alignment: Qt.AlignTop
+                    implicitHeight: presetsCol.implicitHeight + 32
+                    radius: 12
+                    color: Theme.bgTertiary
+                    border.color: Theme.border
+                    border.width: 1
+
+                    ColumnLayout {
+                        id: presetsCol
+                        anchors.fill: parent
+                        anchors.margins: 16
+                        spacing: 12
+
+                        Text {
+                            text: "Layout Presets"
+                            font.pixelSize: 12
+                            font.bold: true
+                            color: Theme.fg
+                            font.family: Theme.fontFamily
+                        }
+
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 8
+
+                            Repeater {
+                                model: [
+                                    {"label": "Extend (Dual)", "preset": "extend", "args": []},
+                                    {"label": "Swap Left/Right", "action": "swap"},
+                                    {"label": "Mirror", "preset": "mirror", "args": []}
+                                ]
+                                delegate: Rectangle {
+                                    implicitWidth: presetLbl.implicitWidth + 24
+                                    height: 28
+                                    radius: 6
+                                    color: (modelData.preset && root.activePreset === modelData.preset) ? Theme.redBg : Theme.bgSecondary
+                                    border.color: (modelData.preset && root.activePreset === modelData.preset) ? Theme.red : Theme.border
+                                    border.width: 1
+
+                                    Text {
+                                        id: presetLbl
+                                        anchors.centerIn: parent
+                                        text: modelData.label
+                                        font.pixelSize: 10
+                                        font.bold: true
+                                        color: (modelData.preset && root.activePreset === modelData.preset) ? Theme.red : Theme.fg
+                                        font.family: Theme.fontFamily
+                                    }
+
+                                    TapHandler {
+                                        onTapped: {
+                                            if (modelData.action === "swap") {
+                                                root.swapDisplays();
+                                            } else {
+                                                root.applyPreset(modelData.preset, modelData.args);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        // Per-monitor Only
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 8
+                            Repeater {
+                                model: root.monitorsList
+                                delegate: Rectangle {
+                                    implicitWidth: singleLbl.implicitWidth + 24
+                                    height: 28
+                                    radius: 6
+                                    color: root.activePreset === "single_" + modelData.name ? Theme.redBg : Theme.bgSecondary
+                                    border.color: root.activePreset === "single_" + modelData.name ? Theme.red : Theme.border
+                                    border.width: 1
+
+                                    Text {
+                                        id: singleLbl
+                                        anchors.centerIn: parent
+                                        text: modelData.name + " Only"
+                                        font.pixelSize: 10
+                                        font.bold: true
+                                        color: root.activePreset === "single_" + modelData.name ? Theme.red : Theme.fg
+                                        font.family: Theme.fontFamily
+                                    }
+
+                                    TapHandler {
+                                        onTapped: {
+                                            root.applyPreset("single", [modelData.name]);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Profiles Card
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    Layout.alignment: Qt.AlignTop
+                    implicitHeight: profilesCol.implicitHeight + 32
+                    radius: 12
+                    color: Theme.bgTertiary
+                    border.color: Theme.border
+                    border.width: 1
+
+                    ColumnLayout {
+                        id: profilesCol
+                        anchors.fill: parent
+                        anchors.margins: 16
+                        spacing: 12
+
+                        Text {
+                            text: "Saved Profiles"
+                            font.pixelSize: 12
+                            font.bold: true
+                            color: Theme.fg
+                            font.family: Theme.fontFamily
+                        }
+
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 8
+                            Repeater {
+                                model: root.profilesList
+                                delegate: Rectangle {
+                                    implicitWidth: profileRow.implicitWidth + 16
+                                    height: 28
+                                    radius: 6
+                                    color: Theme.bgSecondary
+                                    border.color: Theme.border
+                                    border.width: 1
+
+                                    RowLayout {
+                                        id: profileRow
+                                        anchors.centerIn: parent
+                                        spacing: 8
+
+                                        Text {
+                                            text: modelData
+                                            font.pixelSize: 10
+                                            color: Theme.fg
+                                            font.family: Theme.fontFamily
+                                            TapHandler {
+                                                onTapped: root.applyProfile(modelData)
+                                            }
+                                        }
+
+                                        Text {
+                                            text: "🗑"
+                                            font.pixelSize: 10
+                                            color: Theme.red
+                                            TapHandler {
+                                                onTapped: root.deleteProfile(modelData)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            Text {
+                                visible: root.profilesList.length === 0
+                                text: "No saved profiles"
+                                font.pixelSize: 10
+                                color: Theme.fgMuted
+                                font.family: Theme.fontFamily
+                            }
+                        }
+
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: 8
+                            
+                            Rectangle {
+                                Layout.fillWidth: true
+                                height: 28
+                                radius: 6
+                                color: Theme.bgSecondary
+                                border.color: Theme.border
+                                border.width: 1
+                                TextInput {
+                                    id: profileInput
+                                    anchors.fill: parent
+                                    anchors.margins: 6
+                                    color: Theme.fg
+                                    font.pixelSize: 10
+                                    font.family: Theme.fontFamily
+                                    verticalAlignment: TextInput.AlignVCenter
+                                    Text {
+                                        visible: !parent.text
+                                        text: "Profile Name..."
+                                        color: Theme.fgMuted
+                                        font.pixelSize: 10
+                                        font.family: Theme.fontFamily
+                                        anchors.verticalCenter: parent.verticalCenter
+                                    }
+                                }
+                            }
+                            
+                            Rectangle {
+                                width: 80
+                                height: 28
+                                radius: 6
+                                color: Theme.bgSecondary
+                                border.color: Theme.border
+                                border.width: 1
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: "Save"
+                                    font.pixelSize: 10
+                                    font.bold: true
+                                    color: Theme.fg
+                                    font.family: Theme.fontFamily
+                                }
+                                TapHandler {
+                                    onTapped: {
+                                        if (profileInput.text) {
+                                            root.saveProfile(profileInput.text);
+                                            profileInput.text = "";
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
 
             // Interactive Multi-Monitor Visual Canvas
@@ -277,7 +584,7 @@ Item {
                                     font.pixelSize: Math.max(9, parent.height * 0.12)
                                     font.bold: true
                                     color: root.selectedIndex === index ? Theme.fg : Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     horizontalAlignment: Text.AlignHCenter
                                     Layout.fillWidth: true
                                     elide: Text.ElideRight
@@ -287,7 +594,7 @@ Item {
                                     text: modelData.width + "x" + modelData.height
                                     font.pixelSize: Math.max(8, parent.height * 0.09)
                                     color: Theme.fgDark
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     horizontalAlignment: Text.AlignHCenter
                                     Layout.fillWidth: true
                                     elide: Text.ElideRight
@@ -297,7 +604,7 @@ Item {
                                     text: Math.round(modelData.refreshRate) + "Hz"
                                     font.pixelSize: Math.max(8, parent.height * 0.09)
                                     color: Theme.fgDark
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     horizontalAlignment: Text.AlignHCenter
                                     Layout.fillWidth: true
                                     elide: Text.ElideRight
@@ -306,7 +613,7 @@ Item {
                                 RowLayout {
                                     Layout.alignment: Qt.AlignHCenter
                                     spacing: 4
-                                    visible: modelData.focused || modelData.dpmsStatus
+                                    visible: !!(modelData.focused || modelData.dpmsStatus)
 
                                     Text {
                                         text: modelData.focused ? "" : ""
@@ -447,18 +754,23 @@ Item {
                             spacing: 2
 
                             Text {
-                                text: (root.selectedMonitor.make !== "Unknown" ? root.selectedMonitor.make + " " : "") + root.selectedMonitor.model + " (" + root.selectedMonitor.name + ")"
+                                text: {
+                                    var mk = (root.selectedMonitor.make && root.selectedMonitor.make !== "Unknown") ? root.selectedMonitor.make : "";
+                                    var md = root.selectedMonitor.model || "";
+                                    var label = (mk + " " + md).trim();
+                                    return label ? (label + " (" + root.selectedMonitor.name + ")") : ((root.selectedMonitor.name || "Display") + (root.selectedMonitor.description ? " · " + root.selectedMonitor.description.split(" ").slice(0, 3).join(" ") : ""));
+                                }
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: root.selectedMonitor.description + " • Serial: " + (root.selectedMonitor.serial || "N/A")
                                 font.pixelSize: 10
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
                             }
@@ -480,7 +792,7 @@ Item {
                                 font.pixelSize: 9
                                 font.bold: true
                                 color: Theme.red
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -512,14 +824,14 @@ Item {
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: "Enable or disable physical output/backlight for this monitor."
                                 font.pixelSize: 10
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -589,14 +901,14 @@ Item {
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
                                     text: "Click to select from available hardware display modes."
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -618,7 +930,7 @@ Item {
                                         font.pixelSize: 10
                                         font.bold: true
                                         color: Theme.red
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         Layout.fillWidth: true
                                     }
 
@@ -692,7 +1004,7 @@ Item {
                                                     font.pixelSize: 10
                                                     font.bold: isActiveMode
                                                     color: isActiveMode ? Theme.fg : Theme.fgMuted
-                                                    font.family: "Outfit"
+                                                    font.family: Theme.fontFamily
                                                     Layout.alignment: Qt.AlignHCenter
                                                 }
 
@@ -700,7 +1012,7 @@ Item {
                                                     text: Math.round(parseFloat(modelData.split("@")[1])) + "Hz"
                                                     font.pixelSize: 8
                                                     color: isActiveMode ? Theme.red : Theme.fgDark
-                                                    font.family: "Outfit"
+                                                    font.family: Theme.fontFamily
                                                     Layout.alignment: Qt.AlignHCenter
                                                 }
 
@@ -759,14 +1071,14 @@ Item {
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
                                     text: "Scale text and UI components dynamically."
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -780,7 +1092,7 @@ Item {
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.red
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -823,7 +1135,7 @@ Item {
                                         font.pixelSize: 10
                                         font.bold: true
                                         color: Math.abs(root.selectedMonitor.scale - modelData) < 0.02 ? Theme.fg : Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     TapHandler {
@@ -861,7 +1173,7 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         RowLayout {
@@ -912,7 +1224,7 @@ Item {
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: root.selectedMonitor.transform === modelData.val ? Theme.fg : Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }

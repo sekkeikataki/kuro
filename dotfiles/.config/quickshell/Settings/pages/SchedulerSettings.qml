@@ -350,31 +350,29 @@ print(json.dumps(all_timers))
         property int activeIndex: -1
 
         running: false
-        onRunningChanged: {
-            if (!running) {
-                root.sandboxRunning = false;
-                root.sandboxExitCode = exitCode;
-                if (exitCode === 0) {
-                    root.actionStatusText = "SUCCESS: Execution finished successfully.";
-                    if (activeTaskType === "cron" && activeIndex >= 0 && activeIndex < cronModel.count) {
-                        cronModel.setProperty(activeIndex, "execState", "success");
-                        cronModel.setProperty(activeIndex, "lastExitCode", 0);
-                    } else if (activeTaskType === "systemd" && activeIndex >= 0 && activeIndex < systemdModel.count) {
-                        systemdModel.setProperty(activeIndex, "execState", "success");
-                        systemdModel.setProperty(activeIndex, "lastExitCode", 0);
-                    }
-                } else {
-                    root.actionStatusText = "ERROR: Failed with exit code " + exitCode;
-                    if (activeTaskType === "cron" && activeIndex >= 0 && activeIndex < cronModel.count) {
-                        cronModel.setProperty(activeIndex, "execState", "failed");
-                        cronModel.setProperty(activeIndex, "lastExitCode", exitCode);
-                    } else if (activeTaskType === "systemd" && activeIndex >= 0 && activeIndex < systemdModel.count) {
-                        systemdModel.setProperty(activeIndex, "execState", "failed");
-                        systemdModel.setProperty(activeIndex, "lastExitCode", exitCode);
-                    }
+        onExited: (exitCode) => {
+            root.sandboxRunning = false;
+            root.sandboxExitCode = exitCode;
+            if (exitCode === 0) {
+                root.actionStatusText = "SUCCESS: Execution finished successfully.";
+                if (activeTaskType === "cron" && activeIndex >= 0 && activeIndex < cronModel.count) {
+                    cronModel.setProperty(activeIndex, "execState", "success");
+                    cronModel.setProperty(activeIndex, "lastExitCode", 0);
+                } else if (activeTaskType === "systemd" && activeIndex >= 0 && activeIndex < systemdModel.count) {
+                    systemdModel.setProperty(activeIndex, "execState", "success");
+                    systemdModel.setProperty(activeIndex, "lastExitCode", 0);
                 }
-                statusTimer.start();
+            } else {
+                root.actionStatusText = "ERROR: Failed with exit code " + exitCode;
+                if (activeTaskType === "cron" && activeIndex >= 0 && activeIndex < cronModel.count) {
+                    cronModel.setProperty(activeIndex, "execState", "failed");
+                    cronModel.setProperty(activeIndex, "lastExitCode", exitCode);
+                } else if (activeTaskType === "systemd" && activeIndex >= 0 && activeIndex < systemdModel.count) {
+                    systemdModel.setProperty(activeIndex, "execState", "failed");
+                    systemdModel.setProperty(activeIndex, "lastExitCode", exitCode);
+                }
             }
+            statusTimer.start();
         }
 
         stdout: StdioCollector {
@@ -403,7 +401,7 @@ print(json.dumps(all_timers))
             width: parent.width - 24
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
             // Header Section
@@ -419,14 +417,14 @@ print(json.dumps(all_timers))
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: root.actionStatusText !== "" ? root.actionStatusText : "Configure background timers, schedule automated scripts, and test executions interactively."
                         font.pixelSize: 10
                         color: root.actionStatusText.includes("SUCCESS") ? Theme.green : (root.actionStatusText.includes("ERROR") ? Theme.red : Theme.fgMuted)
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -457,7 +455,7 @@ print(json.dumps(all_timers))
                             font.pixelSize: 10
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -546,14 +544,14 @@ print(json.dumps(all_timers))
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: "User-scope background scheduled scripts"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -599,14 +597,14 @@ print(json.dumps(all_timers))
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: "Systemd unit automation monitors"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -643,7 +641,7 @@ print(json.dumps(all_timers))
 
                         Layout.fillWidth: true
                         font.pixelSize: 11
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         color: Theme.fg
                         clip: true
                         onTextChanged: root.searchQuery = text
@@ -651,7 +649,7 @@ print(json.dumps(all_timers))
                         Text {
                             text: "Filter automated tasks by command, script, or systemd unit..."
                             font.pixelSize: 11
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fgDark
                             visible: parent.text === ""
                             anchors.fill: parent
@@ -663,7 +661,7 @@ print(json.dumps(all_timers))
                     Text {
                         text: "✕"
                         font.pixelSize: 9
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         color: Theme.fgMuted
                         visible: searchField.text !== ""
 
@@ -687,7 +685,7 @@ print(json.dumps(all_timers))
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 ColumnLayout {
@@ -706,7 +704,7 @@ print(json.dumps(all_timers))
                             font.pixelSize: 9
                             font.bold: true
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.preferredWidth: 100
                         }
 
@@ -715,7 +713,7 @@ print(json.dumps(all_timers))
                             font.pixelSize: 9
                             font.bold: true
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.fillWidth: true
                         }
 
@@ -724,7 +722,7 @@ print(json.dumps(all_timers))
                             font.pixelSize: 9
                             font.bold: true
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.preferredWidth: 90
                         }
 
@@ -752,7 +750,7 @@ print(json.dumps(all_timers))
                             anchors.centerIn: parent
                             text: "No active cron automation tasks registered."
                             font.pixelSize: 10
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fgMuted
                         }
 
@@ -780,7 +778,7 @@ print(json.dumps(all_timers))
                                     font.pixelSize: 10
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     Layout.preferredWidth: 100
                                     elide: Text.ElideRight
                                 }
@@ -789,7 +787,7 @@ print(json.dumps(all_timers))
                                     text: model.command
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     Layout.fillWidth: true
                                     elide: Text.ElideRight
                                 }
@@ -799,7 +797,7 @@ print(json.dumps(all_timers))
                                     font.pixelSize: 10
                                     font.bold: model.execState !== "idle"
                                     color: model.execState === "running" ? Theme.yellow : model.execState === "success" ? Theme.green : model.execState === "failed" ? Theme.red : Theme.fgDark
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     Layout.preferredWidth: 90
                                 }
 
@@ -821,7 +819,7 @@ print(json.dumps(all_timers))
                                             text: "Run Now"
                                             font.pixelSize: 8
                                             color: Theme.fg
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                         TapHandler {
@@ -844,7 +842,7 @@ print(json.dumps(all_timers))
                                             text: "✕"
                                             font.pixelSize: 9
                                             color: Theme.red
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                         TapHandler {
@@ -875,7 +873,7 @@ print(json.dumps(all_timers))
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 ColumnLayout {
@@ -894,7 +892,7 @@ print(json.dumps(all_timers))
                             font.pixelSize: 9
                             font.bold: true
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.preferredWidth: 200
                         }
 
@@ -903,7 +901,7 @@ print(json.dumps(all_timers))
                             font.pixelSize: 9
                             font.bold: true
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.fillWidth: true
                         }
 
@@ -912,7 +910,7 @@ print(json.dumps(all_timers))
                             font.pixelSize: 9
                             font.bold: true
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.preferredWidth: 200
                         }
 
@@ -921,7 +919,7 @@ print(json.dumps(all_timers))
                             font.pixelSize: 9
                             font.bold: true
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.preferredWidth: 70
                         }
 
@@ -949,7 +947,7 @@ print(json.dumps(all_timers))
                             anchors.centerIn: parent
                             text: "No background timers found on this system."
                             font.pixelSize: 10
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fgMuted
                         }
 
@@ -982,7 +980,7 @@ print(json.dumps(all_timers))
                                         font.pixelSize: 10
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -991,7 +989,7 @@ print(json.dumps(all_timers))
                                         text: "Activates: " + model.activates
                                         font.pixelSize: 8
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -1007,7 +1005,7 @@ print(json.dumps(all_timers))
                                         text: model.next
                                         font.pixelSize: 10
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -1016,7 +1014,7 @@ print(json.dumps(all_timers))
                                         text: model.left !== "-" ? ("(" + model.left + " left)") : ""
                                         font.pixelSize: 8
                                         color: Theme.red
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                         visible: model.left !== "-"
@@ -1033,7 +1031,7 @@ print(json.dumps(all_timers))
                                         text: model.last
                                         font.pixelSize: 10
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -1042,7 +1040,7 @@ print(json.dumps(all_timers))
                                         text: model.passed !== "-" ? ("(" + model.passed + ")") : ""
                                         font.pixelSize: 8
                                         color: Theme.fgDark
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                         visible: model.passed !== "-"
@@ -1056,7 +1054,7 @@ print(json.dumps(all_timers))
                                     font.pixelSize: 10
                                     font.bold: true
                                     color: model.scope === "User" ? Theme.red : Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     Layout.preferredWidth: 70
                                 }
 
@@ -1075,7 +1073,7 @@ print(json.dumps(all_timers))
                                         text: "Run Now"
                                         font.pixelSize: 8
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     TapHandler {
@@ -1114,7 +1112,7 @@ print(json.dumps(all_timers))
                         font.pixelSize: 12
                         font.bold: true
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Item {
@@ -1126,7 +1124,7 @@ print(json.dumps(all_timers))
                         font.pixelSize: 10
                         font.bold: true
                         color: root.sandboxRunning ? Theme.yellow : (root.sandboxExitCode === 0 ? Theme.green : Theme.red)
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -1196,7 +1194,7 @@ print(json.dumps(all_timers))
                     font.pixelSize: 13
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 // Preset selector segmented buttons
@@ -1208,7 +1206,7 @@ print(json.dumps(all_timers))
                         text: "Task Execution Interval"
                         font.pixelSize: 9
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     RowLayout {
@@ -1244,7 +1242,7 @@ print(json.dumps(all_timers))
                                     font.pixelSize: 10
                                     font.bold: root.activeCronInterval === modelData.value
                                     color: root.activeCronInterval === modelData.value ? Theme.fg : Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 TapHandler {
@@ -1269,7 +1267,7 @@ print(json.dumps(all_timers))
                         text: "Cron Expression Pattern (Min Hour DOM Month DOW)"
                         font.pixelSize: 9
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -1288,14 +1286,14 @@ print(json.dumps(all_timers))
                             text: root.customCronPattern
                             color: Theme.fg
                             font.pixelSize: 11
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             onTextChanged: root.customCronPattern = text
 
                             Text {
                                 text: "e.g. */15 * * * *"
                                 color: Theme.fgDark
                                 font.pixelSize: 11
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 visible: parent.text === ""
                                 anchors.fill: parent
                                 verticalAlignment: TextInput.AlignVCenter
@@ -1316,7 +1314,7 @@ print(json.dumps(all_timers))
                         text: "Automation Command / Shell Script"
                         font.pixelSize: 9
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -1335,14 +1333,14 @@ print(json.dumps(all_timers))
                             text: root.cronCommand
                             color: Theme.fg
                             font.pixelSize: 11
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             onTextChanged: root.cronCommand = text
 
                             Text {
                                 text: "e.g. /bin/bash /home/user/script.sh"
                                 color: Theme.fgDark
                                 font.pixelSize: 11
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 visible: parent.text === ""
                                 anchors.fill: parent
                                 verticalAlignment: TextInput.AlignVCenter
@@ -1373,7 +1371,7 @@ print(json.dumps(all_timers))
                             text: "Cancel"
                             font.pixelSize: 10
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {
@@ -1401,7 +1399,7 @@ print(json.dumps(all_timers))
                             font.pixelSize: 10
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {

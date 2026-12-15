@@ -39,7 +39,7 @@ Item {
 
         height: Math.max(24, scrollBar.height * ratio)
 
-        y: target
+        y: target && target.contentHeight > target.height
             ? (target.contentY / (target.contentHeight - target.height)) * (scrollBar.height - height)
             : 0
 
@@ -61,15 +61,17 @@ Item {
             property real startContentY: 0
 
             onPressed: (mouse) => {
-                startY = mouse.y
+                startY = mapToItem(scrollBar, mouse.x, mouse.y).y
                 startContentY = target.contentY
             }
 
             onPositionChanged: (mouse) => {
                 if (!pressed || !target) return
-                let delta = mouse.y - startY
-                let scrollRange = target.contentHeight - target.height
                 let trackRange = scrollBar.height - thumb.height
+                if (trackRange <= 0) return
+                let currentY = mapToItem(scrollBar, mouse.x, mouse.y).y
+                let delta = currentY - startY
+                let scrollRange = target.contentHeight - target.height
                 let newContentY = startContentY + delta * (scrollRange / trackRange)
                 target.contentY = Math.max(0, Math.min(scrollRange, newContentY))
             }

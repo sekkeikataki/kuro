@@ -221,7 +221,7 @@ Item {
             width: parent.width - 24
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
             // Page Header card
@@ -236,14 +236,14 @@ Item {
                         font.pixelSize: 18
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: "Configure local and network printers, queues, virtual PDFs, and scanners."
                         font.pixelSize: 11
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -287,7 +287,7 @@ Item {
                             font.pixelSize: 11
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -321,7 +321,7 @@ Item {
             // High-fidelity notifications / Alert banner
             Rectangle {
                 Layout.fillWidth: true
-                height: (root.statusMessage || root.errorMessage) ? innerAlertCol.implicitHeight + 24 : 0
+                implicitHeight: (root.statusMessage || root.errorMessage) ? innerAlertCol.implicitHeight + 24 : 0
                 radius: 10
                 color: root.errorMessage ? Theme.redBg : Qt.rgba(0.1, 0.8, 0.1, 0.12)
                 border.color: root.errorMessage ? Theme.red : Theme.green
@@ -350,7 +350,7 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -359,7 +359,7 @@ Item {
                         text: root.errorMessage ? root.errorMessage : root.statusMessage
                         font.pixelSize: 11
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         wrapMode: Text.Wrap
                         Layout.fillWidth: true
                     }
@@ -425,14 +425,14 @@ Item {
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: "systemd daemon: cups.service  •  Boot enabled: " + (root.cupsEnabledState ? "YES" : "NO")
                                 font.pixelSize: 10
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -487,7 +487,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: root.cupsActiveState === "active" ? Theme.green : Theme.red
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -524,7 +524,7 @@ Item {
                                 font.pixelSize: 11
                                 font.bold: parent.enabled
                                 color: parent.enabled ? Theme.fg : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             HoverHandler {
@@ -555,7 +555,7 @@ Item {
                                 font.pixelSize: 11
                                 font.bold: parent.enabled
                                 color: parent.enabled ? Theme.fg : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             HoverHandler {
@@ -586,7 +586,7 @@ Item {
                                 font.pixelSize: 11
                                 font.bold: parent.enabled
                                 color: parent.enabled ? Theme.fg : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             HoverHandler {
@@ -620,7 +620,7 @@ Item {
                         font.pixelSize: 13
                         font.bold: true
                         color: Theme.red
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -658,7 +658,7 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
@@ -666,7 +666,7 @@ Item {
                             text: "Add a virtual PDF printer below to start."
                             font.pixelSize: 10
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -735,7 +735,7 @@ Item {
                                             font.pixelSize: 14
                                             font.bold: true
                                             color: Theme.fg
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                         // Default Badge
@@ -754,7 +754,7 @@ Item {
                                                 font.pixelSize: 8
                                                 font.bold: true
                                                 color: Theme.red
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                         }
@@ -765,7 +765,7 @@ Item {
                                         text: "URI: " + model.uri + "  •  " + model.port_type
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -797,7 +797,7 @@ Item {
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: model.status === "Idle" ? Theme.green : model.status === "Printing" ? Theme.yellow : Theme.red
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -825,7 +825,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Repeater {
@@ -851,21 +851,21 @@ Item {
                                                 font.pixelSize: 10
                                                 font.bold: true
                                                 color: Theme.fg
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                             Text {
                                                 text: "User: " + modelData.user
                                                 font.pixelSize: 10
                                                 color: Theme.fgMuted
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                             Text {
                                                 text: "Size: " + modelData.size
                                                 font.pixelSize: 10
                                                 color: Theme.fgMuted
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                             Item {
@@ -876,7 +876,7 @@ Item {
                                                 text: modelData.date
                                                 font.pixelSize: 9
                                                 color: Theme.fgDark
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                         }
@@ -908,7 +908,7 @@ Item {
                                         font.pixelSize: 10
                                         font.bold: true
                                         color: parent.enabled ? Theme.fg : Theme.fgDark
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     HoverHandler {
@@ -939,7 +939,7 @@ Item {
                                         font.pixelSize: 10
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     HoverHandler {
@@ -968,7 +968,7 @@ Item {
                                         font.pixelSize: 10
                                         font.bold: true
                                         color: hoverDel.hovered ? Theme.fg : Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     HoverHandler {
@@ -1018,7 +1018,7 @@ Item {
                         font.pixelSize: 13
                         font.bold: true
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -1056,7 +1056,7 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
@@ -1064,7 +1064,7 @@ Item {
                             text: "Ensure scanners are connected, powered, or visible on local subnet."
                             font.pixelSize: 10
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -1123,14 +1123,14 @@ Item {
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
                                         text: "Device Path: " + model.device
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -1152,7 +1152,7 @@ Item {
                                         font.pixelSize: 8
                                         font.bold: true
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -1177,7 +1177,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 RowLayout {
@@ -1201,7 +1201,7 @@ Item {
                                                 font.pixelSize: 10
                                                 font.bold: model.selectedResolution === modelData
                                                 color: model.selectedResolution === modelData ? Theme.fg : Theme.fgMuted
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                             HoverHandler {
@@ -1243,7 +1243,7 @@ Item {
                         font.pixelSize: 13
                         font.bold: true
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -1277,7 +1277,7 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         // Printer Name Input
@@ -1289,7 +1289,7 @@ Item {
                                 text: "Printer Name"
                                 font.pixelSize: 10
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Rectangle {
@@ -1307,14 +1307,14 @@ Item {
                                     anchors.margins: 10
                                     color: Theme.fg
                                     font.pixelSize: 12
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     selectByMouse: true
 
                                     Text {
                                         text: "Enter printer name (e.g. PDF_Backup)..."
                                         color: Theme.fgDark
                                         font.pixelSize: 12
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         visible: newPrinterName.text === ""
                                         anchors.fill: parent
                                         verticalAlignment: Text.AlignVCenter
@@ -1335,7 +1335,7 @@ Item {
                                 text: "Connection Port / Device URI"
                                 font.pixelSize: 10
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Rectangle {
@@ -1353,7 +1353,7 @@ Item {
                                     anchors.margins: 10
                                     color: Theme.fg
                                     font.pixelSize: 12
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     selectByMouse: true
                                     text: "cups-pdf:/"
 
@@ -1361,7 +1361,7 @@ Item {
                                         text: "Enter Connection URI (e.g. cups-pdf:/)..."
                                         color: Theme.fgDark
                                         font.pixelSize: 12
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         visible: newPrinterUri.text === ""
                                         anchors.fill: parent
                                         verticalAlignment: Text.AlignVCenter
@@ -1389,7 +1389,7 @@ Item {
                                 font.pixelSize: 11
                                 font.bold: true
                                 color: parent.enabled ? Theme.fg : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             HoverHandler {

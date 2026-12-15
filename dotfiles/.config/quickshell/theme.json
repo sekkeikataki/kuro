@@ -1,0 +1,74 @@
+{
+  "preset": "elite-crimson",
+  "accent": "#ff3333",
+  "bg": "#0a0a0c",
+  "bgSecondary": "#121216",
+  "bgTertiary": "#1a1a20",
+  "border": "#26262e",
+  "fg": "#f4f4f6",
+  "fgMuted": "#8e8e98",
+  "fgDark": "#52525c",
+  "green": "#98c379",
+  "yellow": "#e5c07b",
+  "surfaceOpacity": 0.73,
+  "radius": 14,
+  "radiusSmall": 8,
+  "borderWidth": 1,
+  "accentLine": true,
+  "fontFamily": "Inter",
+  "monoFont": "JetBrainsMono Nerd Font",
+  "bar": {
+    "style": "floating",
+    "position": "top",
+    "height": 42,
+    "margin": 4,
+    "showTitle": true,
+    "showMedia": true,
+    "showVisualizer": true,
+    "showStats": true,
+    "showTray": true,
+    "showClock": true,
+    "showSeconds": false,
+    "monitorScales": {
+      "HDMI-A-1": 0.88
+    }
+  },
+  "dock": {
+    "enabled": true,
+    "autoHide": true
+  },
+  "hyprland": {
+    "gapsIn": 5,
+    "gapsOut": 10,
+    "rounding": 8,
+    "borderSize": 2,
+    "blurEnabled": true,
+    "blurSize": 8,
+    "blurPasses": 3,
+    "dimInactive": true,
+    "dimStrength": 0.15
+  },
+  "scheduler": {
+    "enabled": false,
+    "lightTime": "07:00",
+    "darkTime": "19:00"
+  },
+  "wallustColors": [
+    "#1a1a1f",
+    "#ff3333",
+    "#98c379",
+    "#e5c07b",
+    "#61afef",
+    "#c678dd",
+    "#56b6c2",
+    "#d5d6da",
+    "#55555e",
+    "#ff5555",
+    "#a8d389",
+    "#f0cc8b",
+    "#75beff",
+    "#d88ae8",
+    "#66c6d2",
+    "#ffffff"
+  ]
+}

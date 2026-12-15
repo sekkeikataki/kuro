@@ -308,7 +308,7 @@ print(json.dumps(runtimes))
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
             // Header Section
@@ -320,13 +320,13 @@ print(json.dumps(runtimes))
                     font.pixelSize: 16
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
                 Text {
                     text: "Configure latencies, Feral GameMode schedulers, CPU performance profiles, and interactive game HUD setups."
                     font.pixelSize: 10
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
             }
 
@@ -391,7 +391,7 @@ print(json.dumps(runtimes))
                                 font.pixelSize: 9
                                 font.bold: true
                                 color: root.gameModeActive ? Theme.green : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 horizontalAlignment: Text.AlignHCenter
                             }
                         }
@@ -409,13 +409,13 @@ print(json.dumps(runtimes))
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                             Text {
                                 text: "Optimizes CPU schedulers, I/O priorities, GPU power states, and system niceties in real-time when running games."
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
                             }
@@ -439,7 +439,7 @@ print(json.dumps(runtimes))
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 TapHandler {
@@ -478,7 +478,7 @@ print(json.dumps(runtimes))
                                         font.pixelSize: 9
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
                                 }
 
@@ -516,13 +516,13 @@ print(json.dumps(runtimes))
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                             Text {
                                 text: "Forces CPU cores to run at peak capacity for gaming latency optimization via cpupower."
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                         }
                         Item { Layout.fillWidth: true }
@@ -537,7 +537,7 @@ print(json.dumps(runtimes))
                                 font.pixelSize: 8
                                 font.bold: true
                                 color: root.currentGovernor === "performance" ? Theme.red : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                         }
                     }
@@ -563,7 +563,7 @@ print(json.dumps(runtimes))
                                     font.pixelSize: 9
                                     font.bold: root.currentGovernor === modelData
                                     color: root.currentGovernor === modelData ? Theme.fg : Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 TapHandler {
@@ -599,13 +599,13 @@ print(json.dumps(runtimes))
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                             Text {
                                 text: "Live-tweak system-wide metrics, font sizes, positioning, custom HUD layout, and color palettes."
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                         }
                         Item { Layout.fillWidth: true }
@@ -622,7 +622,7 @@ print(json.dumps(runtimes))
                                 font.pixelSize: 8
                                 font.bold: true
                                 color: root.mangoHudActive ? Theme.fg : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                             TapHandler {
                                 onTapped: {
@@ -665,7 +665,7 @@ print(json.dumps(runtimes))
                         Text {
                             anchors.bottom: parent.bottom; anchors.right: parent.right; anchors.margins: 6
                             text: "SIMULATED GAME PREVIEW"
-                            font.pixelSize: 7; font.bold: true; color: "#33ffffff"; font.family: "Outfit"
+                            font.pixelSize: 7; font.bold: true; color: "#33ffffff"; font.family: Theme.fontFamily
                         }
 
                         // The Real-Time Rendered HUD
@@ -693,28 +693,28 @@ print(json.dumps(runtimes))
                                     font.pixelSize: Math.max(8, root.mangoFontSize / 2)
                                     font.bold: true
                                     color: "#" + root.mangoTextColor
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     visible: root.mangoFps
                                 }
                                 Text {
                                     text: "CPU 54°C"
                                     font.pixelSize: Math.max(8, root.mangoFontSize / 2)
                                     color: "#" + root.mangoTextColor
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     visible: root.mangoCpuTemp
                                 }
                                 Text {
                                     text: "GPU 62°C"
                                     font.pixelSize: Math.max(8, root.mangoFontSize / 2)
                                     color: "#" + root.mangoTextColor
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     visible: root.mangoGpuTemp
                                 }
                                 Text {
                                     text: "RAM 8.4G"
                                     font.pixelSize: Math.max(8, root.mangoFontSize / 2)
                                     color: "#" + root.mangoTextColor
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     visible: root.mangoRam
                                 }
                             }
@@ -733,49 +733,49 @@ print(json.dumps(runtimes))
                                     font.pixelSize: Math.max(8, root.mangoFontSize / 2)
                                     font.bold: true
                                     color: "#" + root.mangoTextColor
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     visible: root.mangoFps
                                 }
                                 Text {
                                     text: root.mangoCompact ? "54°C" : "CPU TEMP: 54°C"
                                     font.pixelSize: Math.max(8, root.mangoFontSize / 2)
                                     color: "#" + root.mangoTextColor
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     visible: root.mangoCpuTemp
                                 }
                                 Text {
                                     text: root.mangoCompact ? "42%" : "CPU LOAD: 42%"
                                     font.pixelSize: Math.max(8, root.mangoFontSize / 2)
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     visible: root.mangoCpuStats
                                 }
                                 Text {
                                     text: root.mangoCompact ? "62°C" : "GPU TEMP: 62°C"
                                     font.pixelSize: Math.max(8, root.mangoFontSize / 2)
                                     color: "#" + root.mangoTextColor
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     visible: root.mangoGpuTemp
                                 }
                                 Text {
                                     text: root.mangoCompact ? "68%" : "GPU LOAD: 68%"
                                     font.pixelSize: Math.max(8, root.mangoFontSize / 2)
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     visible: root.mangoGpuStats
                                 }
                                 Text {
                                     text: root.mangoCompact ? "8.4G" : "RAM: 8.4 GB"
                                     font.pixelSize: Math.max(8, root.mangoFontSize / 2)
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     visible: root.mangoRam
                                 }
                                 Text {
                                     text: root.mangoCompact ? "4.2G" : "VRAM: 4.2 GB"
                                     font.pixelSize: Math.max(8, root.mangoFontSize / 2)
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     visible: root.mangoVram
                                 }
                             }
@@ -791,9 +791,9 @@ print(json.dumps(runtimes))
                             Layout.fillWidth: true
                             spacing: 4
                             RowLayout {
-                                Text { text: "HUD Font Scaling"; font.pixelSize: 10; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                                Text { text: "HUD Font Scaling"; font.pixelSize: 10; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                                 Item { Layout.fillWidth: true }
-                                Text { text: root.mangoFontSize + "px"; font.pixelSize: 10; color: Theme.red; font.family: "Outfit"; font.bold: true }
+                                Text { text: root.mangoFontSize + "px"; font.pixelSize: 10; color: Theme.red; font.family: Theme.fontFamily; font.bold: true }
                             }
                             Slider {
                                 Layout.fillWidth: true
@@ -813,9 +813,9 @@ print(json.dumps(runtimes))
                             Layout.fillWidth: true
                             spacing: 4
                             RowLayout {
-                                Text { text: "FPS Cap Selector"; font.pixelSize: 10; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                                Text { text: "FPS Cap Selector"; font.pixelSize: 10; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                                 Item { Layout.fillWidth: true }
-                                Text { text: root.mangoFpsLimit === 0 ? "Unlimited" : (root.mangoFpsLimit + " FPS"); font.pixelSize: 10; color: Theme.red; font.family: "Outfit"; font.bold: true }
+                                Text { text: root.mangoFpsLimit === 0 ? "Unlimited" : (root.mangoFpsLimit + " FPS"); font.pixelSize: 10; color: Theme.red; font.family: Theme.fontFamily; font.bold: true }
                             }
                             Slider {
                                 Layout.fillWidth: true
@@ -836,7 +836,7 @@ print(json.dumps(runtimes))
                     RowLayout {
                         spacing: 12
                         Layout.fillWidth: true
-                        Text { text: "Accent Palette Color:"; font.pixelSize: 9; color: Theme.fgMuted; font.family: "Outfit" }
+                        Text { text: "Accent Palette Color:"; font.pixelSize: 9; color: Theme.fgMuted; font.family: Theme.fontFamily }
                         
                         Row {
                             spacing: 8
@@ -895,12 +895,12 @@ print(json.dumps(runtimes))
                                 anchors.leftMargin: 6
                                 anchors.rightMargin: 6
                                 spacing: 2
-                                Text { text: "#"; font.pixelSize: 8; color: Theme.fgMuted; font.family: "Outfit" }
+                                Text { text: "#"; font.pixelSize: 8; color: Theme.fgMuted; font.family: Theme.fontFamily }
                                 TextInput {
                                     id: hexInput
                                     Layout.fillWidth: true
                                     font.pixelSize: 8
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     color: Theme.fg
                                     text: root.mangoTextColor
                                     selectByMouse: true
@@ -929,7 +929,7 @@ print(json.dumps(runtimes))
                             color: root.mangoHorizontal ? Theme.redBg : Theme.bgSecondary
                             border.color: root.mangoHorizontal ? Theme.red : Theme.border
                             border.width: 1
-                            Text { anchors.centerIn: parent; text: "Horizontal Layout"; font.pixelSize: 9; font.bold: root.mangoHorizontal; color: root.mangoHorizontal ? Theme.fg : Theme.fgMuted; font.family: "Outfit" }
+                            Text { anchors.centerIn: parent; text: "Horizontal Layout"; font.pixelSize: 9; font.bold: root.mangoHorizontal; color: root.mangoHorizontal ? Theme.fg : Theme.fgMuted; font.family: Theme.fontFamily }
                             TapHandler { onTapped: { if (root.isLoaded) { root.mangoHorizontal = !root.mangoHorizontal; root.saveMangoHudConfig() } } }
                         }
 
@@ -938,7 +938,7 @@ print(json.dumps(runtimes))
                             color: root.mangoCompact ? Theme.redBg : Theme.bgSecondary
                             border.color: root.mangoCompact ? Theme.red : Theme.border
                             border.width: 1
-                            Text { anchors.centerIn: parent; text: "Compact Labels"; font.pixelSize: 9; font.bold: root.mangoCompact; color: root.mangoCompact ? Theme.fg : Theme.fgMuted; font.family: "Outfit" }
+                            Text { anchors.centerIn: parent; text: "Compact Labels"; font.pixelSize: 9; font.bold: root.mangoCompact; color: root.mangoCompact ? Theme.fg : Theme.fgMuted; font.family: Theme.fontFamily }
                             TapHandler { onTapped: { if (root.isLoaded) { root.mangoCompact = !root.mangoCompact; root.saveMangoHudConfig() } } }
                         }
 
@@ -947,7 +947,7 @@ print(json.dumps(runtimes))
                             color: root.mangoFps ? Theme.redBg : Theme.bgSecondary
                             border.color: root.mangoFps ? Theme.red : Theme.border
                             border.width: 1
-                            Text { anchors.centerIn: parent; text: "Show FPS Overlay"; font.pixelSize: 9; font.bold: root.mangoFps; color: root.mangoFps ? Theme.fg : Theme.fgMuted; font.family: "Outfit" }
+                            Text { anchors.centerIn: parent; text: "Show FPS Overlay"; font.pixelSize: 9; font.bold: root.mangoFps; color: root.mangoFps ? Theme.fg : Theme.fgMuted; font.family: Theme.fontFamily }
                             TapHandler { onTapped: { if (root.isLoaded) { root.mangoFps = !root.mangoFps; root.saveMangoHudConfig() } } }
                         }
 
@@ -956,7 +956,7 @@ print(json.dumps(runtimes))
                             color: root.mangoCpuTemp ? Theme.redBg : Theme.bgSecondary
                             border.color: root.mangoCpuTemp ? Theme.red : Theme.border
                             border.width: 1
-                            Text { anchors.centerIn: parent; text: "CPU Temperature"; font.pixelSize: 9; font.bold: root.mangoCpuTemp; color: root.mangoCpuTemp ? Theme.fg : Theme.fgMuted; font.family: "Outfit" }
+                            Text { anchors.centerIn: parent; text: "CPU Temperature"; font.pixelSize: 9; font.bold: root.mangoCpuTemp; color: root.mangoCpuTemp ? Theme.fg : Theme.fgMuted; font.family: Theme.fontFamily }
                             TapHandler { onTapped: { if (root.isLoaded) { root.mangoCpuTemp = !root.mangoCpuTemp; root.saveMangoHudConfig() } } }
                         }
 
@@ -965,7 +965,7 @@ print(json.dumps(runtimes))
                             color: root.mangoCpuStats ? Theme.redBg : Theme.bgSecondary
                             border.color: root.mangoCpuStats ? Theme.red : Theme.border
                             border.width: 1
-                            Text { anchors.centerIn: parent; text: "CPU Usage Stats"; font.pixelSize: 9; font.bold: root.mangoCpuStats; color: root.mangoCpuStats ? Theme.fg : Theme.fgMuted; font.family: "Outfit" }
+                            Text { anchors.centerIn: parent; text: "CPU Usage Stats"; font.pixelSize: 9; font.bold: root.mangoCpuStats; color: root.mangoCpuStats ? Theme.fg : Theme.fgMuted; font.family: Theme.fontFamily }
                             TapHandler { onTapped: { if (root.isLoaded) { root.mangoCpuStats = !root.mangoCpuStats; root.saveMangoHudConfig() } } }
                         }
 
@@ -974,7 +974,7 @@ print(json.dumps(runtimes))
                             color: root.mangoGpuTemp ? Theme.redBg : Theme.bgSecondary
                             border.color: root.mangoGpuTemp ? Theme.red : Theme.border
                             border.width: 1
-                            Text { anchors.centerIn: parent; text: "GPU Temperature"; font.pixelSize: 9; font.bold: root.mangoGpuTemp; color: root.mangoGpuTemp ? Theme.fg : Theme.fgMuted; font.family: "Outfit" }
+                            Text { anchors.centerIn: parent; text: "GPU Temperature"; font.pixelSize: 9; font.bold: root.mangoGpuTemp; color: root.mangoGpuTemp ? Theme.fg : Theme.fgMuted; font.family: Theme.fontFamily }
                             TapHandler { onTapped: { if (root.isLoaded) { root.mangoGpuTemp = !root.mangoGpuTemp; root.saveMangoHudConfig() } } }
                         }
 
@@ -983,7 +983,7 @@ print(json.dumps(runtimes))
                             color: root.mangoGpuStats ? Theme.redBg : Theme.bgSecondary
                             border.color: root.mangoGpuStats ? Theme.red : Theme.border
                             border.width: 1
-                            Text { anchors.centerIn: parent; text: "GPU Usage Stats"; font.pixelSize: 9; font.bold: root.mangoGpuStats; color: root.mangoGpuStats ? Theme.fg : Theme.fgMuted; font.family: "Outfit" }
+                            Text { anchors.centerIn: parent; text: "GPU Usage Stats"; font.pixelSize: 9; font.bold: root.mangoGpuStats; color: root.mangoGpuStats ? Theme.fg : Theme.fgMuted; font.family: Theme.fontFamily }
                             TapHandler { onTapped: { if (root.isLoaded) { root.mangoGpuStats = !root.mangoGpuStats; root.saveMangoHudConfig() } } }
                         }
 
@@ -998,7 +998,7 @@ print(json.dumps(runtimes))
                                 font.pixelSize: 9
                                 font.bold: root.mangoRam || root.mangoVram
                                 color: (root.mangoRam || root.mangoVram) ? Theme.fg : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                             TapHandler { 
                                 onTapped: { 
@@ -1045,13 +1045,13 @@ print(json.dumps(runtimes))
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                             Text {
                                 text: "Scanned compatibility layers from Steam library folders. Steam binds games to these layers automatically."
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                         }
                         Item { Layout.fillWidth: true }
@@ -1067,7 +1067,7 @@ print(json.dumps(runtimes))
                                 font.pixelSize: 9
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                             TapHandler {
                                 onTapped: {
@@ -1120,7 +1120,7 @@ print(json.dumps(runtimes))
                                         font.pixelSize: 10
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -1128,7 +1128,7 @@ print(json.dumps(runtimes))
                                         text: model.path
                                         font.pixelSize: 8
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideMiddle
                                         Layout.fillWidth: true
                                     }
@@ -1146,7 +1146,7 @@ print(json.dumps(runtimes))
                                         font.pixelSize: 7
                                         font.bold: true
                                         color: model.status === "Experimental" ? Theme.red : Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
                                 }
                             }

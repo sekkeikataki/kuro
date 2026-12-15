@@ -23,7 +23,7 @@ Item {
         
         Rectangle {
             height: parent.height
-            width: Math.max(0, Math.min(parent.width, ((sliderRoot.value - sliderRoot.from) / (sliderRoot.to - sliderRoot.from)) * parent.width))
+            width: sliderRoot.to === sliderRoot.from ? 0 : Math.max(0, Math.min(parent.width, ((sliderRoot.value - sliderRoot.from) / (sliderRoot.to - sliderRoot.from)) * parent.width))
             color: Theme.red
             radius: 3
         }
@@ -32,7 +32,7 @@ Item {
     Rectangle {
         id: handle
         anchors.verticalCenter: parent.verticalCenter
-        x: Math.max(0, Math.min(parent.width - width, ((sliderRoot.value - sliderRoot.from) / (sliderRoot.to - sliderRoot.from)) * parent.width - width / 2))
+        x: sliderRoot.to === sliderRoot.from ? 0 : Math.max(0, Math.min(parent.width - width, ((sliderRoot.value - sliderRoot.from) / (sliderRoot.to - sliderRoot.from)) * parent.width - width / 2))
         width: 16
         height: 16
         radius: 8

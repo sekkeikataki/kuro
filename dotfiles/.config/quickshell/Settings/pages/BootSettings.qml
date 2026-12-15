@@ -251,14 +251,13 @@ Item {
         command: ["pkexec", "grub-mkconfig", "-o", "/boot/grub/grub.cfg"]
         running: false
 
-        stdout: StdioCollector {
-            onStreamFinished: {
-                root.isRebuilding = false;
-                root.statusType = "success";
-                root.statusMessage = "GRUB bootloader menu entries rebuilt successfully.";
-                statusTimer.start();
+        onExited: (exitCode) => {
+            root.isRebuilding = false;
+            root.statusType = exitCode === 0 ? "success" : "error";
+            root.statusMessage = exitCode === 0 ? "GRUB bootloader menu entries rebuilt successfully." : "Failed to rebuild GRUB configuration (exit code " + exitCode + ").";
+            statusTimer.start();
+            if (exitCode === 0)
                 root.refreshGrub();
-            }
         }
 
     }
@@ -291,7 +290,7 @@ Item {
             width: parent.width - 24
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
             // Header Section
@@ -307,14 +306,14 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: "Configure the system's GRUB boot manager, kernel optimization arguments, startup timeouts, and build parameters."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -339,7 +338,7 @@ Item {
                             text: "Refresh"
                             font.pixelSize: 11
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler {
@@ -367,7 +366,7 @@ Item {
                             font.pixelSize: 11
                             font.bold: true
                             color: saveAllHover.hovered ? Theme.bg : Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler {
@@ -411,7 +410,7 @@ Item {
                         font.pixelSize: 11
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.fillWidth: true
                     }
 
@@ -419,7 +418,7 @@ Item {
                         text: "✕"
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
 
                         TapHandler {
                             onTapped: root.statusMessage = ""
@@ -448,7 +447,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 ColumnLayout {
@@ -500,14 +499,14 @@ Item {
                                         font.pixelSize: 11
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
                                         text: model.submenu_title !== "" ? ("Inside submenu: " + model.submenu_title) : "Top-level main boot choice"
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -516,7 +515,7 @@ Item {
                                 Rectangle {
                                     height: 18
                                     radius: 4
-                                    width: pathLabel.implicitWidth + 10
+                                    implicitWidth: pathLabel.implicitWidth + 10
                                     color: Theme.bgSecondary
                                     border.color: Theme.border
                                     border.width: 1
@@ -527,7 +526,7 @@ Item {
                                         anchors.centerIn: parent
                                         text: model.index_path
                                         font.pixelSize: 8
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         color: Theme.fgDark
                                     }
 
@@ -603,14 +602,14 @@ Item {
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: "The delay in seconds before auto-launching the default boot option."
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -651,7 +650,7 @@ Item {
                                 horizontalAlignment: TextInput.AlignHCenter
                                 verticalAlignment: TextInput.AlignVCenter
                                 font.pixelSize: 11
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 font.bold: true
                                 color: Theme.fg
                                 text: root.grubTimeout.toString()
@@ -675,7 +674,7 @@ Item {
                             text: "seconds"
                             font.pixelSize: 11
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -694,7 +693,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 // Optimization Badges List
@@ -707,7 +706,7 @@ Item {
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Flow {
@@ -722,7 +721,7 @@ Item {
 
                                 height: 26
                                 radius: 13
-                                width: flagBadgeText.implicitWidth + 24
+                                implicitWidth: flagBadgeText.implicitWidth + 24
                                 color: root.isFlagInCmdline(modelData.flag) ? Theme.redBg : Theme.bgTertiary
                                 border.color: root.isFlagInCmdline(modelData.flag) ? Theme.red : (badgeHover.hovered ? Theme.fgDark : Theme.border)
                                 border.width: 1
@@ -755,7 +754,7 @@ Item {
                                         font.pixelSize: 10
                                         font.bold: root.isFlagInCmdline(modelData.flag)
                                         color: root.isFlagInCmdline(modelData.flag) ? Theme.fg : Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -792,7 +791,7 @@ Item {
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -819,7 +818,7 @@ Item {
 
                                 Layout.fillWidth: true
                                 font.pixelSize: 11
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 color: Theme.fg
                                 clip: true
                                 text: root.grubCmdline
@@ -831,7 +830,7 @@ Item {
                                 Text {
                                     text: "No boot flags defined. Enter custom kernel parameters here..."
                                     font.pixelSize: 11
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     color: Theme.fgDark
                                     visible: cmdlineEditor.text === ""
                                     anchors.fill: parent
@@ -843,7 +842,7 @@ Item {
                             Text {
                                 text: "✕"
                                 font.pixelSize: 10
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 color: Theme.fgMuted
                                 visible: cmdlineEditor.text !== ""
 
@@ -869,7 +868,7 @@ Item {
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -936,14 +935,14 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
                             text: "Rebuild grub.cfg output files to write system changes dynamically to the boot sector partition."
                             font.pixelSize: 9
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -962,7 +961,7 @@ Item {
                             font.pixelSize: 11
                             font.bold: true
                             color: rebuildHover.hovered ? Theme.bg : Theme.red
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler {
@@ -1043,7 +1042,7 @@ Item {
                 font.pixelSize: 13
                 font.bold: true
                 color: Theme.fg
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
                 Layout.alignment: Qt.AlignHCenter
             }
 
@@ -1051,7 +1050,7 @@ Item {
                 text: "Invoking system utility: pkexec grub-mkconfig -o /boot/grub/grub.cfg"
                 font.pixelSize: 10
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
                 Layout.alignment: Qt.AlignHCenter
             }
 

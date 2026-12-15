@@ -18,10 +18,11 @@ Item {
     property string pacmanCacheSize: "..."
     property string logSize: "..."
     property string trashSize: "..."
-    property bool analyzing: false
+    property bool analyzing: true
     property string activeTask: ""
 
     function runCleanup(taskName, cmd) {
+        if (root.activeTask !== "") return
         root.activeTask = taskName
         cleanupAction.command = cmd
         cleanupAction.running = false
@@ -64,10 +65,6 @@ Item {
                 root.analyzing = false
             }
         }
-    }
-
-    Component.onCompleted: {
-        analyzeSpace()
     }
 
     ListModel { id: driveModel }
@@ -122,7 +119,7 @@ Item {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.topMargin: 40
+        anchors.topMargin: 8
         spacing: 24
 
         Text {
@@ -130,7 +127,7 @@ Item {
             font.pixelSize: 14
             font.bold: true
             color: Theme.fg
-            font.family: "Outfit"
+            font.family: Theme.fontFamily
         }
 
         ListView {
@@ -167,8 +164,8 @@ Item {
                         spacing: 4
                         Row {
                             spacing: 8
-                            Text { text: model.name; font.pixelSize: 13; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                            Text { text: model.size; font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit" }
+                            Text { text: model.name; font.pixelSize: 13; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                            Text { text: model.size; font.pixelSize: 11; color: Theme.fgMuted; font.family: Theme.fontFamily }
                         }
                         
                         // Usage Bar
@@ -189,7 +186,7 @@ Item {
                             text: model.isMounted ? "Mounted at: " + model.mount : "Not Mounted"
                             font.pixelSize: 10
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             elide: Text.ElideRight
                             Layout.fillWidth: true
                         }
@@ -209,7 +206,7 @@ Item {
                             text: model.isMounted ? "Unmount" : "Mount"
                             font.pixelSize: 11
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {
@@ -232,7 +229,7 @@ Item {
                             anchors.centerIn: parent
                             spacing: 4
                             Text { text: "󰌾"; font.pixelSize: 12; color: Theme.fgMuted }
-                            Text { text: "System"; font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit" }
+                            Text { text: "System"; font.pixelSize: 11; color: Theme.fgMuted; font.family: Theme.fontFamily }
                         }
                     }
                 }
@@ -243,7 +240,8 @@ Item {
     // Smooth Scrollbar with coordinate-mapping drag physics
     Scrollbar {
         target: storageList
-        topMargin: 80
+        anchorItem: storageList.parent
+        topMargin: storageList.y + 80
     }
 
     // Dynamic Storage Sense / Safe Disk Cleanup Footer Component
@@ -262,12 +260,12 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
             
             Rectangle {
                 Layout.fillWidth: true
-                height: cleanupCol.implicitHeight + 32
+                implicitHeight: cleanupCol.implicitHeight + 32
                 radius: 10
                 color: Theme.bgTertiary
                 border.color: Theme.border
@@ -283,8 +281,8 @@ Item {
                         Layout.fillWidth: true
                         ColumnLayout {
                             spacing: 2
-                            Text { text: "System Disk Space Analyzer"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                            Text { text: root.analyzing ? "Analyzing space..." : "Optimize and reclaim storage space safely."; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
+                            Text { text: "System Disk Space Analyzer"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                            Text { text: root.analyzing ? "Analyzing space..." : "Optimize and reclaim storage space safely."; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
                         }
                         Item { Layout.fillWidth: true }
                         
@@ -300,7 +298,7 @@ Item {
                                 text: root.analyzing ? "Analyzing..." : "Analyze"
                                 font.pixelSize: 10
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                             
                             TapHandler {
@@ -323,11 +321,11 @@ Item {
                             Text { text: "󰃟"; font.pixelSize: 14; color: Theme.red }
                             ColumnLayout {
                                 spacing: 1
-                                Text { text: "User Cache Files"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                                Text { text: "Temporary files created by user applications (~/.cache)"; font.pixelSize: 9; color: Theme.fgDark; font.family: "Outfit" }
+                                Text { text: "User Cache Files"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                                Text { text: "Temporary files created by user applications (~/.cache)"; font.pixelSize: 9; color: Theme.fgDark; font.family: Theme.fontFamily }
                             }
                             Item { Layout.fillWidth: true }
-                            Text { text: root.cacheSize; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                            Text { text: root.cacheSize; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                             
                             Rectangle {
                                 width: 60; height: 24; radius: 5
@@ -342,7 +340,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.red
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
                                 TapHandler {
                                     onTapped: root.runCleanup("User Cache", ["sh", "-c", "rm -rf ~/.cache/* 2>/dev/null"])
@@ -356,11 +354,11 @@ Item {
                             Text { text: "󰏖"; font.pixelSize: 14; color: Theme.yellow }
                             ColumnLayout {
                                 spacing: 1
-                                Text { text: "Package Manager Cache"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                                Text { text: "Arch package cache files stored in /var/cache/pacman/pkg"; font.pixelSize: 9; color: Theme.fgDark; font.family: "Outfit" }
+                                Text { text: "Package Manager Cache"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                                Text { text: "Arch package cache files stored in /var/cache/pacman/pkg"; font.pixelSize: 9; color: Theme.fgDark; font.family: Theme.fontFamily }
                             }
                             Item { Layout.fillWidth: true }
-                            Text { text: root.pacmanCacheSize; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                            Text { text: root.pacmanCacheSize; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                             
                             Rectangle {
                                 width: 60; height: 24; radius: 5
@@ -375,7 +373,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.red
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
                                 TapHandler {
                                     onTapped: root.runCleanup("Package Cache", ["pkexec", "paccache", "-r", "-k", "1"])
@@ -389,11 +387,11 @@ Item {
                             Text { text: "󰥔"; font.pixelSize: 14; color: Theme.green }
                             ColumnLayout {
                                 spacing: 1
-                                Text { text: "System Logs"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                                Text { text: "Systemd journal logging cache under /var/log/journal"; font.pixelSize: 9; color: Theme.fgDark; font.family: "Outfit" }
+                                Text { text: "System Logs"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                                Text { text: "Systemd journal logging cache under /var/log/journal"; font.pixelSize: 9; color: Theme.fgDark; font.family: Theme.fontFamily }
                             }
                             Item { Layout.fillWidth: true }
-                            Text { text: root.logSize; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                            Text { text: root.logSize; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                             
                             Rectangle {
                                 width: 60; height: 24; radius: 5
@@ -408,7 +406,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.red
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
                                 TapHandler {
                                     onTapped: root.runCleanup("System Logs", ["pkexec", "journalctl", "--vacuum-time=7d"])
@@ -422,11 +420,11 @@ Item {
                             Text { text: "󰩹"; font.pixelSize: 14; color: "#a855f7" }
                             ColumnLayout {
                                 spacing: 1
-                                Text { text: "Trash Bin"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                                Text { text: "Deleted files cached in the system trash folder"; font.pixelSize: 9; color: Theme.fgDark; font.family: "Outfit" }
+                                Text { text: "Trash Bin"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                                Text { text: "Deleted files cached in the system trash folder"; font.pixelSize: 9; color: Theme.fgDark; font.family: Theme.fontFamily }
                             }
                             Item { Layout.fillWidth: true }
-                            Text { text: root.trashSize; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                            Text { text: root.trashSize; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                             
                             Rectangle {
                                 width: 60; height: 24; radius: 5
@@ -441,7 +439,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.red
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
                                 TapHandler {
                                     onTapped: root.runCleanup("Trash Bin", ["sh", "-c", "rm -rf ~/.local/share/Trash/*"])
@@ -465,7 +463,7 @@ Item {
                             text: "Executing Cleanup: " + root.activeTask + "... Please confirm password prompts if requested."
                             font.pixelSize: 9
                             color: Theme.red
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
                 }

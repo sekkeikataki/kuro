@@ -9,13 +9,17 @@ import "../Services"
 PanelWindow {
     id: smWindow
 
-    anchors { right: true; top: true }
-    margins  { top: 48; right: 12 }
+    readonly property bool isBottom: Theme.barPosition === "bottom"
+    readonly property int barOffset: Theme.barHeight + (Theme.barStyle === "floating" ? Theme.barMargin * 2 : 0) + 8
+
+    anchors { right: true; top: !isBottom; bottom: isBottom }
+    margins  { top: !isBottom ? barOffset : 0; bottom: isBottom ? barOffset : 0; right: 10 }
     implicitWidth: 340
     implicitHeight: 460
 
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Top
+    WlrLayershell.namespace: "quickshell-sysmon"
     visible: ShellState.systemMonitorVisible
     color: "transparent"
 
@@ -33,6 +37,7 @@ PanelWindow {
 
     Connections {
         target: SystemStats
+        enabled: ShellState.systemMonitorVisible
         function onCpuChanged() { smWindow.cpuHistory = smWindow.pushSample(smWindow.cpuHistory, SystemStats.cpu) }
         function onRamChanged() { smWindow.ramHistory = smWindow.pushSample(smWindow.ramHistory, SystemStats.ram) }
         function onGpuChanged() { smWindow.gpuHistory = smWindow.pushSample(smWindow.gpuHistory, SystemStats.gpu) }
@@ -64,7 +69,7 @@ PanelWindow {
                 anchors.left: parent.left; anchors.leftMargin: 16
                 anchors.verticalCenter: parent.verticalCenter
                 text: "SYSTEM MONITOR"
-                font { pixelSize: 11; bold: true; letterSpacing: 1.5; family: "Outfit" }
+                font { pixelSize: 11; bold: true; letterSpacing: 1.5; family: Theme.fontFamily }
                 color: Theme.red
             }
 
@@ -76,7 +81,7 @@ PanelWindow {
                 color: cHov.hovered ? Theme.redBg : "transparent"
                 border.color: cHov.hovered ? Theme.red : Theme.border; border.width: 1
                 Behavior on color { ColorAnimation { duration: 120 } }
-                Text { anchors.centerIn: parent; text: "󰅖"; font.pixelSize: 13; font.family: "Outfit"; color: Theme.fgMuted }
+                Text { anchors.centerIn: parent; text: "󰅖"; font.pixelSize: 13; font.family: Theme.fontFamily; color: Theme.fgMuted }
                 HoverHandler { id: cHov }
                 TapHandler   { onTapped: ShellState.systemMonitorVisible = false }
             }
@@ -114,19 +119,19 @@ PanelWindow {
                     }
                     Column {
                         anchors.centerIn: cpuArc; spacing: 0
-                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "󰻠"; font.pixelSize: 14; font.family: "Outfit"; color: Theme.red }
-                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: SystemStats.cpu + "%"; font.pixelSize: 9; font.bold: true; font.family: "Outfit"; color: Theme.fg }
+                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "󰻠"; font.pixelSize: 14; font.family: Theme.fontFamily; color: Theme.red }
+                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: SystemStats.cpu + "%"; font.pixelSize: 9; font.bold: true; font.family: Theme.fontFamily; color: Theme.fg }
                     }
                     Column {
                         anchors.top: cpuArc.bottom; anchors.horizontalCenter: cpuArc.horizontalCenter; anchors.topMargin: 2
                         spacing: 1
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
-                            text: "CPU"; font.pixelSize: 8; font.letterSpacing: 1; font.family: "Outfit"; color: Theme.fgMuted
+                            text: "CPU"; font.pixelSize: 8; font.letterSpacing: 1; font.family: Theme.fontFamily; color: Theme.fgMuted
                         }
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
-                            text: SystemStats.cpuTemp + "°C"; font.pixelSize: 8; font.bold: true; font.family: "Outfit"; color: Theme.red
+                            text: SystemStats.cpuTemp + "°C"; font.pixelSize: 8; font.bold: true; font.family: Theme.fontFamily; color: Theme.red
                         }
                     }
                 }
@@ -147,19 +152,19 @@ PanelWindow {
                     }
                     Column {
                         anchors.centerIn: ramArc; spacing: 0
-                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "󰍛"; font.pixelSize: 14; font.family: "Outfit"; color: Theme.red }
-                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: SystemStats.ram + "%"; font.pixelSize: 9; font.bold: true; font.family: "Outfit"; color: Theme.fg }
+                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "󰍛"; font.pixelSize: 14; font.family: Theme.fontFamily; color: Theme.red }
+                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: SystemStats.ram + "%"; font.pixelSize: 9; font.bold: true; font.family: Theme.fontFamily; color: Theme.fg }
                     }
                     Column {
                         anchors.top: ramArc.bottom; anchors.horizontalCenter: ramArc.horizontalCenter; anchors.topMargin: 2
                         spacing: 1
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
-                            text: "RAM"; font.pixelSize: 8; font.letterSpacing: 1; font.family: "Outfit"; color: Theme.fgMuted
+                            text: "RAM"; font.pixelSize: 8; font.letterSpacing: 1; font.family: Theme.fontFamily; color: Theme.fgMuted
                         }
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
-                            text: ""; font.pixelSize: 8; font.family: "Outfit"; color: "transparent"
+                            text: ""; font.pixelSize: 8; font.family: Theme.fontFamily; color: "transparent"
                         }
                     }
                 }
@@ -180,19 +185,19 @@ PanelWindow {
                     }
                     Column {
                         anchors.centerIn: gpuArc; spacing: 0
-                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "󰍹"; font.pixelSize: 14; font.family: "Outfit"; color: Theme.red }
-                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: SystemStats.gpu + "%"; font.pixelSize: 9; font.bold: true; font.family: "Outfit"; color: Theme.fg }
+                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "󰍹"; font.pixelSize: 14; font.family: Theme.fontFamily; color: Theme.red }
+                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: SystemStats.gpu + "%"; font.pixelSize: 9; font.bold: true; font.family: Theme.fontFamily; color: Theme.fg }
                     }
                     Column {
                         anchors.top: gpuArc.bottom; anchors.horizontalCenter: gpuArc.horizontalCenter; anchors.topMargin: 2
                         spacing: 1
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
-                            text: "GPU"; font.pixelSize: 8; font.letterSpacing: 1; font.family: "Outfit"; color: Theme.fgMuted
+                            text: "GPU"; font.pixelSize: 8; font.letterSpacing: 1; font.family: Theme.fontFamily; color: Theme.fgMuted
                         }
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
-                            text: SystemStats.gpuTemp + "°C (HS: " + SystemStats.gpuHotspot + "°C)"; font.pixelSize: 8; font.bold: true; font.family: "Outfit"; color: Theme.red
+                            text: SystemStats.gpuTemp + "°C (HS: " + SystemStats.gpuHotspot + "°C)"; font.pixelSize: 8; font.bold: true; font.family: Theme.fontFamily; color: Theme.red
                         }
                     }
                 }
@@ -236,11 +241,11 @@ PanelWindow {
 
                 RowLayout {
                     anchors.fill: parent; anchors.margins: 10; spacing: 8
-                    Text { text: "󰒋"; font.pixelSize: 13; font.family: "Outfit"; color: Theme.red }
+                    Text { text: "󰒋"; font.pixelSize: 13; font.family: Theme.fontFamily; color: Theme.red }
                     Text {
                         id: uptimeTxt
                         text: "uptime  …"
-                        font.pixelSize: 10; font.family: "Outfit"; color: Theme.fgMuted
+                        font.pixelSize: 10; font.family: Theme.fontFamily; color: Theme.fgMuted
                         Layout.fillWidth: true
                     }
                 }
@@ -255,7 +260,7 @@ PanelWindow {
                 }
 
                 Timer {
-                    interval: 10000; running: true; repeat: true; triggeredOnStart: true
+                    interval: 10000; running: ShellState.systemMonitorVisible; repeat: true; triggeredOnStart: true
                     onTriggered: {
                         parent.uptimeProc.running = false
                         parent.uptimeProc.running = true
@@ -290,7 +295,7 @@ PanelWindow {
         ctx.beginPath()
         ctx.arc(cx, cy, r, startA, startA + (endFull - startA) * pct)
         ctx.lineWidth = 7
-        ctx.strokeStyle = (heat && pct > 0.75) || (!heat && pct > 0.80) ? "#ff6644" : "#ff3333"
+        ctx.strokeStyle = (heat && pct > 0.75) || (!heat && pct > 0.80) ? "#ff6644" : Theme.red.toString()
         ctx.lineCap = "round"
         ctx.stroke()
     }
@@ -319,18 +324,18 @@ PanelWindow {
                 anchors.leftMargin: 9; anchors.rightMargin: 9
                 spacing: 6
 
-                Text { text: parent.parent.parent.icon; font.pixelSize: 12; font.family: "Outfit"; color: Theme.red }
+                Text { text: parent.parent.parent.icon; font.pixelSize: 12; font.family: Theme.fontFamily; color: Theme.red }
                 
                 Column {
                     Layout.preferredWidth: 32
                     spacing: 1
                     Text {
                         text: parent.parent.parent.parent.label
-                        font.pixelSize: 9; font.bold: true; font.family: "Outfit"; color: Theme.fg
+                        font.pixelSize: 9; font.bold: true; font.family: Theme.fontFamily; color: Theme.fg
                     }
                     Text {
                         text: parent.parent.parent.parent.subText
-                        font.pixelSize: 7; font.family: "Outfit"; color: Theme.fgMuted
+                        font.pixelSize: 7; font.family: Theme.fontFamily; color: Theme.fgMuted
                         visible: parent.parent.parent.parent.subText !== ""
                     }
                 }
@@ -354,7 +359,7 @@ PanelWindow {
                             var y = height - (hist[i] / maxV) * height * 0.9
                             i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)
                         }
-                        ctx.strokeStyle = "#ff3333"
+                        ctx.strokeStyle = Theme.red.toString()
                         ctx.lineWidth = 1.5
                         ctx.lineJoin = "round"
                         ctx.stroke()
@@ -370,7 +375,7 @@ PanelWindow {
 
                 Text {
                     text: parent.parent.parent.pct + parent.parent.parent.suffix
-                    font.pixelSize: 9; font.bold: true; font.family: "Outfit"; color: Theme.red
+                    font.pixelSize: 9; font.bold: true; font.family: Theme.fontFamily; color: Theme.red
                     Layout.preferredWidth: 36
                     horizontalAlignment: Text.AlignRight
                 }

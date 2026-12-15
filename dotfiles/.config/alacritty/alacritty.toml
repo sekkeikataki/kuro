@@ -3,6 +3,9 @@
 # Aesthetics: "Elite Carbon" - Deep Black with Vibrant Red accents
 # ==============================================================================
 
+[general]
+import = ["~/.config/alacritty/colors.toml"]
+
 [window]
 padding = { x = 12, y = 12 }
 opacity = 0.9

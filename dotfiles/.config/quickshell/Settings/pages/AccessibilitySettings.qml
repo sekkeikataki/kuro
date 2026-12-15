@@ -107,7 +107,7 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 20
 
             Text {
@@ -115,7 +115,7 @@ Item {
                 font.pixelSize: 14
                 font.bold: true
                 color: Theme.fg
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             // ════════════════════════════════════════════
@@ -126,7 +126,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             // ── Animations Toggle ──
@@ -157,8 +157,8 @@ Item {
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 2
-                        Text { text: "Hyprland Animations"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                        Text { text: root.animationsEnabled ? "Animations are enabled" : "Animations are disabled"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
+                        Text { text: "Hyprland Animations"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                        Text { text: root.animationsEnabled ? "Animations are enabled" : "Animations are disabled"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
                     }
 
                     Item { Layout.fillWidth: true }
@@ -178,7 +178,7 @@ Item {
                         TapHandler {
                             onTapped: {
                                 root.animationsEnabled = !root.animationsEnabled
-                                root.runAction(["hyprctl", "keyword", "animations:enabled", root.animationsEnabled ? "1" : "0"])
+                                root.runAction(["hyprctl", "eval", 'hl.config({ animations = { enabled = ' + (root.animationsEnabled ? "true" : "false") + ' } })'])
                             }
                         }
                     }
@@ -213,8 +213,8 @@ Item {
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 2
-                        Text { text: "Window Blur"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                        Text { text: root.blurEnabled ? "Background blur is active" : "Background blur is off"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
+                        Text { text: "Window Blur"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                        Text { text: root.blurEnabled ? "Background blur is active" : "Background blur is off"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
                     }
 
                     Item { Layout.fillWidth: true }
@@ -234,7 +234,7 @@ Item {
                         TapHandler {
                             onTapped: {
                                 root.blurEnabled = !root.blurEnabled
-                                root.runAction(["hyprctl", "keyword", "decoration:blur:enabled", root.blurEnabled ? "1" : "0"])
+                                root.runAction(["hyprctl", "eval", 'hl.config({ decoration = { blur = { enabled = ' + (root.blurEnabled ? "true" : "false") + ' } } })'])
                             }
                         }
                     }
@@ -269,8 +269,8 @@ Item {
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 2
-                        Text { text: "High Contrast Mode"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                        Text { text: root.highContrast ? "HighContrast GTK theme active" : "Using default GTK theme"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
+                        Text { text: "High Contrast Mode"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                        Text { text: root.highContrast ? "HighContrast GTK theme active" : "Using default GTK theme"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
                     }
 
                     Item { Layout.fillWidth: true }
@@ -300,7 +300,7 @@ Item {
             // ── Reduce Motion Info Card ──
             Rectangle {
                 Layout.fillWidth: true
-                height: infoCol.implicitHeight + 32
+                implicitHeight: infoCol.implicitHeight + 32
                 radius: 10
                 color: Theme.bgTertiary
                 border.color: root.animationsEnabled ? Theme.yellow : Theme.green
@@ -331,13 +331,13 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                         Text {
                             text: "Disabling animations can help users with motion sensitivity, vestibular disorders, or those who prefer a snappier desktop experience. Use the Hyprland Animations toggle above to turn off all window and workspace transitions."
                             font.pixelSize: 10
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
                         }
@@ -346,7 +346,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: root.animationsEnabled ? Theme.yellow : Theme.green
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
                 }
@@ -360,7 +360,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             // ── Cursor Size Slider ──
@@ -379,9 +379,9 @@ Item {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        Text { text: "Cursor Size"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                        Text { text: "Cursor Size"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                         Item { Layout.fillWidth: true }
-                        Text { text: root.cursorSize + " px"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: "Outfit" }
+                        Text { text: root.cursorSize + " px"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: Theme.fontFamily }
                     }
 
                     Slider {
@@ -414,9 +414,9 @@ Item {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        Text { text: "Text Scaling Factor"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                        Text { text: "Text Scaling Factor"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                         Item { Layout.fillWidth: true }
-                        Text { text: root.textScaling.toFixed(2) + "×"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: "Outfit" }
+                        Text { text: root.textScaling.toFixed(2) + "×"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: Theme.fontFamily }
                     }
 
                     Slider {
@@ -441,7 +441,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             // ── Border Size Slider ──
@@ -460,9 +460,9 @@ Item {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        Text { text: "Window Border Size"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                        Text { text: "Window Border Size"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                         Item { Layout.fillWidth: true }
-                        Text { text: root.borderSize + " px"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: "Outfit" }
+                        Text { text: root.borderSize + " px"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: Theme.fontFamily }
                     }
 
                     Slider {
@@ -473,7 +473,7 @@ Item {
                         onMoved: (val) => {
                             let rounded = Math.round(val)
                             root.borderSize = rounded
-                            root.runAction(["hyprctl", "keyword", "general:border_size", rounded.toString()])
+                            root.runAction(["hyprctl", "eval", 'hl.config({ general = { border_size = ' + rounded + ' } })'])
                         }
                     }
                 }

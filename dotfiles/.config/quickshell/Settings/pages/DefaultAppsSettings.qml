@@ -141,19 +141,19 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 20
 
             // Page Title
             Text {
                 text: "Default Applications"
-                font.pixelSize: 14; font.bold: true; color: Theme.fg; font.family: "Outfit"
+                font.pixelSize: 14; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily
             }
 
             // Section header
             Text {
                 text: "MIME Type Associations"
-                font.pixelSize: 12; font.bold: true; color: Theme.fgMuted; font.family: "Outfit"
+                font.pixelSize: 12; font.bold: true; color: Theme.fgMuted; font.family: Theme.fontFamily
             }
 
             // Category cards via Repeater
@@ -205,12 +205,12 @@ Item {
 
                                 Text {
                                     text: catData.label
-                                    font.pixelSize: 13; font.bold: true; color: Theme.fg; font.family: "Outfit"
+                                    font.pixelSize: 13; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily
                                 }
 
                                 Text {
                                     text: root.prettifyDesktop(catData.current)
-                                    font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit"
+                                    font.pixelSize: 11; color: Theme.fgMuted; font.family: Theme.fontFamily
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
@@ -219,7 +219,7 @@ Item {
                             // MIME badge
                             Rectangle {
                                 height: 22; radius: 4
-                                width: mimeLabel.implicitWidth + 14
+                                implicitWidth: mimeLabel.implicitWidth + 14
                                 color: Theme.bgSecondary
                                 border.color: Theme.border; border.width: 1
 
@@ -227,7 +227,7 @@ Item {
                                     id: mimeLabel
                                     anchors.centerIn: parent
                                     text: catData.mime
-                                    font.pixelSize: 9; color: Theme.fgDark; font.family: "Outfit"
+                                    font.pixelSize: 9; color: Theme.fgDark; font.family: Theme.fontFamily
                                 }
                             }
                         }
@@ -253,7 +253,7 @@ Item {
                                     anchors.leftMargin: 10; anchors.rightMargin: 10
                                     verticalAlignment: TextInput.AlignVCenter
                                     color: Theme.fg
-                                    font.pixelSize: 12; font.family: "Outfit"
+                                    font.pixelSize: 12; font.family: Theme.fontFamily
                                     selectByMouse: true
                                     text: catData.input
 
@@ -271,7 +271,7 @@ Item {
                                     Text {
                                         text: catData.current !== "Not set" ? catData.current : "application.desktop"
                                         color: Theme.fgDark
-                                        font.pixelSize: 12; font.family: "Outfit"
+                                        font.pixelSize: 12; font.family: Theme.fontFamily
                                         visible: catInput.text === ""
                                         anchors.fill: parent
                                         verticalAlignment: Text.AlignVCenter
@@ -294,7 +294,7 @@ Item {
                                 Text {
                                     anchors.centerIn: parent
                                     text: catData.applying ? "Applying..." : "Apply"
-                                    font.pixelSize: 11; font.bold: true; font.family: "Outfit"
+                                    font.pixelSize: 11; font.bold: true; font.family: Theme.fontFamily
                                     color: catData.applying ? Theme.fgDark
                                          : applyHover.hovered ? Theme.bg : Theme.red
                                 }
@@ -330,7 +330,7 @@ Item {
                     }
                     Text {
                         text: "Refresh Defaults"
-                        font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit"
+                        font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily
                     }
                 }
 

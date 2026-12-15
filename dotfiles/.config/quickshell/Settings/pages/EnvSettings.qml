@@ -210,7 +210,7 @@ if os.path.exists(path):
             width: parent.width - 24
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
             // Header Section
@@ -226,14 +226,14 @@ if os.path.exists(path):
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: root.envActionStatus !== "" ? root.envActionStatus : "Inspect active environment parameters and persist Wayland/GTK custom configurations."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -264,7 +264,7 @@ if os.path.exists(path):
                             font.pixelSize: 10
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -316,7 +316,7 @@ if os.path.exists(path):
 
                             Layout.fillWidth: true
                             font.pixelSize: 11
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fg
                             clip: true
                             onTextChanged: root.searchQuery = text
@@ -324,7 +324,7 @@ if os.path.exists(path):
                             Text {
                                 text: "Filter environment variables by Key or Value..."
                                 font.pixelSize: 11
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 color: Theme.fgDark
                                 visible: parent.text === ""
                                 anchors.fill: parent
@@ -336,7 +336,7 @@ if os.path.exists(path):
                         Text {
                             text: "✕"
                             font.pixelSize: 9
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fgMuted
                             visible: searchField.text !== ""
 
@@ -391,7 +391,7 @@ if os.path.exists(path):
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.preferredWidth: 200
                     }
 
@@ -400,7 +400,7 @@ if os.path.exists(path):
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.fillWidth: true
                     }
 
@@ -438,7 +438,7 @@ if os.path.exists(path):
                                 font.pixelSize: 10
                                 font.bold: true
                                 color: model.isCustom ? Theme.red : Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.preferredWidth: 200
                                 elide: Text.ElideRight
                             }
@@ -447,7 +447,7 @@ if os.path.exists(path):
                                 text: model.val
                                 font.pixelSize: 10
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.fillWidth: true
                                 elide: Text.ElideRight
                             }
@@ -523,7 +523,7 @@ if os.path.exists(path):
                     font.pixelSize: 13
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 // Key Input
@@ -535,7 +535,7 @@ if os.path.exists(path):
                         text: "Variable Name (Key)"
                         font.pixelSize: 9
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -554,7 +554,7 @@ if os.path.exists(path):
                             text: root.activeKey
                             color: Theme.fg
                             font.pixelSize: 11
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             enabled: !root.isEditMode
                             onTextChanged: root.activeKey = text
 
@@ -562,7 +562,7 @@ if os.path.exists(path):
                                 text: "e.g. EDITOR"
                                 color: Theme.fgDark
                                 font.pixelSize: 11
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 visible: parent.text === ""
                                 anchors.fill: parent
                                 verticalAlignment: TextInput.AlignVCenter
@@ -583,7 +583,7 @@ if os.path.exists(path):
                         text: "Variable Value"
                         font.pixelSize: 9
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -602,14 +602,14 @@ if os.path.exists(path):
                             text: root.activeVal
                             color: Theme.fg
                             font.pixelSize: 11
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             onTextChanged: root.activeVal = text
 
                             Text {
                                 text: "e.g. nvim"
                                 color: Theme.fgDark
                                 font.pixelSize: 11
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 visible: parent.text === ""
                                 anchors.fill: parent
                                 verticalAlignment: TextInput.AlignVCenter
@@ -640,7 +640,7 @@ if os.path.exists(path):
                             text: "Cancel"
                             font.pixelSize: 10
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {
@@ -664,7 +664,7 @@ if os.path.exists(path):
                             text: "Delete"
                             font.pixelSize: 10
                             color: Theme.red
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {
@@ -691,7 +691,7 @@ if os.path.exists(path):
                             font.pixelSize: 10
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {

@@ -143,7 +143,7 @@ Item {
         stdout: StdioCollector {
             onStreamFinished: {
                 let filePath = text.trim();
-                if (filePath !== "" && exitCode === 0)
+                if (filePath !== "")
                     root.importWireguardProfile(filePath);
 
             }
@@ -279,7 +279,7 @@ Item {
             width: parent.width - 24
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 28
 
             // Header Section
@@ -292,14 +292,14 @@ Item {
                     font.pixelSize: 14
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Text {
                     text: root.loadingAction !== "" ? root.loadingAction : "Establish secure VPN connections and route traffic through system-wide environment proxies."
                     font.pixelSize: 10
                     color: root.loadingAction !== "" ? Theme.red : Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                     elide: Text.ElideRight
                     Layout.fillWidth: true
 
@@ -327,7 +327,7 @@ Item {
                         font.pixelSize: 12
                         font.bold: true
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Item {
@@ -358,7 +358,7 @@ Item {
                                 font.pixelSize: 10
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -423,7 +423,7 @@ Item {
                                     text: "󰦝"
                                     font.pixelSize: 22
                                     color: modelData.active ? Theme.red : Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 ColumnLayout {
@@ -435,7 +435,7 @@ Item {
                                         font.pixelSize: 13
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                     }
 
@@ -443,7 +443,7 @@ Item {
                                         text: "Type: " + modelData.subtype + " • UUID: " + modelData.uuid.substring(0, 8) + "..."
                                         font.pixelSize: 10
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -564,7 +564,7 @@ Item {
                             text: "Scanning Connection Profiles..."
                             font.pixelSize: 11
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -601,14 +601,14 @@ Item {
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: "Click 'Add WireGuard' or import a config to secure your network."
                                 font.pixelSize: 10
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -629,7 +629,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Rectangle {
@@ -667,14 +667,14 @@ Item {
                                     font.pixelSize: 13
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
                                     text: root.proxyEnabled ? "Proxy server active globally for HTTP, HTTPS, and SOCKS5." : "Direct connection. All system traffic bypasses proxy gateways."
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -733,7 +733,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     Layout.preferredWidth: 100
                                 }
 
@@ -757,7 +757,7 @@ Item {
                                                 font.pixelSize: 10
                                                 font.bold: root.proxyType === modelData
                                                 color: Theme.fg
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                             HoverHandler {
@@ -809,7 +809,7 @@ Item {
                                         text: "Proxy Hostname or IP Address"
                                         font.pixelSize: 10
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Rectangle {
@@ -827,14 +827,14 @@ Item {
                                             anchors.margins: 6
                                             color: Theme.fg
                                             font.pixelSize: 11
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                             clip: true
 
                                             Text {
                                                 text: "e.g. 127.0.0.1"
                                                 color: Theme.fgDark
                                                 font.pixelSize: 11
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                                 visible: parent.text === ""
                                                 anchors.fill: parent
                                                 verticalAlignment: TextInput.AlignVCenter
@@ -855,7 +855,7 @@ Item {
                                         text: "Port"
                                         font.pixelSize: 10
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Rectangle {
@@ -873,7 +873,7 @@ Item {
                                             anchors.margins: 6
                                             color: Theme.fg
                                             font.pixelSize: 11
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                             clip: true
                                             onTextChanged: {
                                                 let p = parseInt(text);
@@ -886,7 +886,7 @@ Item {
                                                 text: "8080"
                                                 color: Theme.fgDark
                                                 font.pixelSize: 11
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                                 visible: parent.text === ""
                                                 anchors.fill: parent
                                                 verticalAlignment: TextInput.AlignVCenter
@@ -912,7 +912,7 @@ Item {
                                         text: "Quick Port Selector"
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Item {
@@ -924,7 +924,7 @@ Item {
                                         font.pixelSize: 9
                                         font.bold: true
                                         color: Theme.red
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -953,7 +953,7 @@ Item {
                                     text: "Bypass Proxy for These Hosts (comma-separated list)"
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Rectangle {
@@ -971,14 +971,14 @@ Item {
                                         anchors.margins: 6
                                         color: Theme.fg
                                         font.pixelSize: 11
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         clip: true
 
                                         Text {
                                             text: "e.g. localhost, 127.0.0.1, .local, 192.168.1.0/24"
                                             color: Theme.fgDark
                                             font.pixelSize: 11
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                             visible: parent.text === ""
                                             anchors.fill: parent
                                             verticalAlignment: TextInput.AlignVCenter
@@ -1014,7 +1014,7 @@ Item {
                                 font.pixelSize: 11
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             HoverHandler {
@@ -1091,14 +1091,14 @@ Item {
                             font.pixelSize: 13
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
                             text: "Import an existing .conf file or configure profile inputs manually."
                             font.pixelSize: 9
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -1107,7 +1107,7 @@ Item {
                         text: "✕"
                         font.pixelSize: 12
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
 
                         TapHandler {
                             onTapped: root.showAddWgModal = false
@@ -1145,7 +1145,7 @@ Item {
                                 font.pixelSize: 10
                                 font.bold: root.activeModalTab === modelData.id
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             TapHandler {
@@ -1178,7 +1178,7 @@ Item {
                             text: "📁 Click to select WG Configuration File"
                             font.pixelSize: 11
                             color: Theme.red
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {
@@ -1195,7 +1195,7 @@ Item {
                         font.pixelSize: 8
                         font.italic: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -1225,7 +1225,7 @@ Item {
                                 text: "Profile Name *"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Rectangle {
@@ -1243,7 +1243,7 @@ Item {
                                     anchors.margins: 5
                                     color: Theme.fg
                                     font.pixelSize: 10
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     clip: true
                                 }
 
@@ -1260,7 +1260,7 @@ Item {
                                 text: "Client Private Key *"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Rectangle {
@@ -1278,7 +1278,7 @@ Item {
                                     anchors.margins: 5
                                     color: Theme.fg
                                     font.pixelSize: 10
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     clip: true
                                 }
 
@@ -1299,7 +1299,7 @@ Item {
                                     text: "Client IPv4 Address *"
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Rectangle {
@@ -1318,7 +1318,7 @@ Item {
                                         anchors.margins: 5
                                         color: Theme.fg
                                         font.pixelSize: 10
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         clip: true
                                     }
 
@@ -1334,7 +1334,7 @@ Item {
                                     text: "DNS Servers"
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Rectangle {
@@ -1353,7 +1353,7 @@ Item {
                                         anchors.margins: 5
                                         color: Theme.fg
                                         font.pixelSize: 10
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         clip: true
                                     }
 
@@ -1381,7 +1381,7 @@ Item {
                                 text: "Peer Public Key *"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Rectangle {
@@ -1399,7 +1399,7 @@ Item {
                                     anchors.margins: 5
                                     color: Theme.fg
                                     font.pixelSize: 10
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     clip: true
                                 }
 
@@ -1420,7 +1420,7 @@ Item {
                                     text: "Endpoint Server (host:port)"
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Rectangle {
@@ -1439,7 +1439,7 @@ Item {
                                         anchors.margins: 5
                                         color: Theme.fg
                                         font.pixelSize: 10
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         clip: true
                                     }
 
@@ -1455,7 +1455,7 @@ Item {
                                     text: "Allowed IPs"
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Rectangle {
@@ -1474,7 +1474,7 @@ Item {
                                         anchors.margins: 5
                                         color: Theme.fg
                                         font.pixelSize: 10
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         clip: true
                                     }
 
@@ -1507,7 +1507,7 @@ Item {
                             text: "Cancel"
                             font.pixelSize: 10
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {
@@ -1535,7 +1535,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {
@@ -1599,14 +1599,14 @@ Item {
                     font.pixelSize: 11
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Text {
                     text: root.toastMessage
                     font.pixelSize: 9
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                     wrapMode: Text.Wrap
                     Layout.fillWidth: true
                     elide: Text.ElideRight
@@ -1618,7 +1618,7 @@ Item {
                 text: "✕"
                 font.pixelSize: 11
                 color: Theme.fgDark
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
 
                 TapHandler {
                     onTapped: root.toastVisible = false

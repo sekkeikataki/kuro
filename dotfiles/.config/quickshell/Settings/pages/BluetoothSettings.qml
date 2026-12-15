@@ -576,7 +576,7 @@ Item {
 
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             anchors.leftMargin: 20
             anchors.rightMargin: 20
             spacing: 28
@@ -608,7 +608,7 @@ Item {
                         text: root.btAvailable ? "Running in Demo Preview Mode for testing." : "No Bluetooth Adapter Found. Running in interactive Demo Mode."
                         font.pixelSize: 11
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -625,7 +625,7 @@ Item {
                             font.pixelSize: 9
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {
@@ -751,7 +751,7 @@ Item {
                         font.pixelSize: 18
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
@@ -778,7 +778,7 @@ Item {
                         }
                         font.pixelSize: 11
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -821,14 +821,14 @@ Item {
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: !root.btAvailable && !root.demoMode ? "Hardware adapter offline" : (root.bluetoothPowered ? "Active and discoverable" : "Disabled")
                                 font.pixelSize: 10
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -909,14 +909,14 @@ Item {
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: root.scanning ? "Searching for discoverable devices..." : "Search for new accessories"
                                 font.pixelSize: 10
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -993,7 +993,7 @@ Item {
                                     font.pixelSize: 13
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Rectangle {
@@ -1021,7 +1021,7 @@ Item {
                                 text: "Simulate Bluetooth scanner, pairing and connections."
                                 font.pixelSize: 10
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -1078,7 +1078,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 ColumnLayout {
@@ -1152,7 +1152,7 @@ Item {
                                             font.pixelSize: 13
                                             font.bold: true
                                             color: Theme.fg
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                             elide: Text.ElideRight
                                         }
 
@@ -1197,7 +1197,7 @@ Item {
                                                 font.pixelSize: 9
                                                 font.bold: true
                                                 color: Theme.fgMuted
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                         }
@@ -1213,7 +1213,7 @@ Item {
                                         }
                                         font.pixelSize: 10
                                         color: modelData.connected ? Theme.red : Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
 
                                         SequentialAnimation on opacity {
                                             running: root.activeActionMac === modelData.mac
@@ -1254,7 +1254,7 @@ Item {
                                         font.pixelSize: 11
                                         font.bold: true
                                         color: modelData.connected ? Theme.fg : "white"
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     HoverHandler {
@@ -1353,7 +1353,7 @@ Item {
                         font.pixelSize: 12
                         font.bold: true
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Item {
@@ -1469,7 +1469,7 @@ Item {
                                         font.pixelSize: 12
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                     }
 
@@ -1477,7 +1477,7 @@ Item {
                                         text: modelData.mac + " • Signal: " + (modelData.rssi || -80) + " dBm"
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -1497,7 +1497,7 @@ Item {
                                         font.pixelSize: 10
                                         font.bold: true
                                         color: "white"
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     HoverHandler {
@@ -1586,14 +1586,14 @@ Item {
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: "Put your bluetooth device into pairing mode."
                                 font.pixelSize: 10
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -1628,7 +1628,7 @@ Item {
                         font.pixelSize: 13
                         font.bold: true
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
@@ -1636,7 +1636,7 @@ Item {
                         text: root.btAvailable ? "Enable Bluetooth Power to scan and connect to devices." : "Connect a Bluetooth USB adapter or activate demo mode to test controls."
                         font.pixelSize: 11
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }

@@ -19,11 +19,14 @@ ShellRoot {
         id: settingsWindow
     }
     Launcher {}
+    WallpaperPicker {}
+    WindowOverview {}
+    Dock {}
     NotificationOSD {}
+    MediaOSD {}
     NotificationCenter {}
     SessionMenu {}
     SystemMonitor {}
-    AiSidebar {}
 
     IpcHandler {
         target: "shell"
@@ -48,17 +51,25 @@ ShellRoot {
             ShellState.sessionMenuVisible = !ShellState.sessionMenuVisible;
         }
 
-        function toggleAiSidebar(): void {
-            ShellState.aiSidebarVisible = !ShellState.aiSidebarVisible;
-        }
-
         function toggleSettings(): void {
             ShellState.settingsVisible = !ShellState.settingsVisible;
         }
 
+        function toggleWallpaperPicker(): void {
+            ShellState.wallpaperPickerVisible = !ShellState.wallpaperPickerVisible;
+        }
+
+        function toggleWindowOverview(): void {
+            ShellState.windowOverviewVisible = !ShellState.windowOverviewVisible;
+        }
+
         function setSettingsPage(pageName: string): void {
             ShellState.settingsVisible = true;
-            settingsWindow.activePage = pageName;
+            settingsWindow.navigateTo(pageName);
+        }
+
+        function showOsd(icon: string, label: string, value: real, muted: bool): void {
+            ShellState.showOsd(icon, label, value, muted);
         }
 
         function closeAll(): void {
@@ -66,8 +77,10 @@ ShellRoot {
             ShellState.launcherVisible = false;
             ShellState.sessionMenuVisible = false;
             ShellState.notificationCenterVisible = false;
-            ShellState.aiSidebarVisible = false;
             ShellState.settingsVisible = false;
+            ShellState.systemMonitorVisible = false;
+            ShellState.wallpaperPickerVisible = false;
+            ShellState.windowOverviewVisible = false;
         }
     }
 }

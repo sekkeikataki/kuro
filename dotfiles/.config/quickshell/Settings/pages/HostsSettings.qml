@@ -160,7 +160,7 @@ Item {
             width: parent.width - 24
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
             // Header Section
@@ -176,14 +176,14 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: "Map custom domains to local or custom IP addresses, clear resolve caches, and manage hostnames."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -204,7 +204,7 @@ Item {
                         text: "Refresh"
                         font.pixelSize: 11
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     HoverHandler {
@@ -257,14 +257,14 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
                             text: "Flush active system caches to force hostname mapping updates immediately."
                             font.pixelSize: 9
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -281,7 +281,7 @@ Item {
                             border.color: root.flushStatus === "success" ? Theme.green : (root.flushStatus === "error" ? Theme.red : "transparent")
                             border.width: root.flushStatus === "" ? 0 : 1
                             visible: root.flushStatus !== ""
-                            width: flushStatusText.implicitWidth + 16
+                            implicitWidth: flushStatusText.implicitWidth + 16
 
                             Text {
                                 id: flushStatusText
@@ -291,7 +291,7 @@ Item {
                                 font.pixelSize: 8
                                 font.bold: true
                                 color: root.flushStatus === "success" ? Theme.green : Theme.red
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -310,7 +310,7 @@ Item {
                                 font.pixelSize: 10
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             HoverHandler {
@@ -360,7 +360,7 @@ Item {
 
                             Layout.fillWidth: true
                             font.pixelSize: 11
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fg
                             clip: true
                             onTextChanged: root.searchQuery = text
@@ -368,7 +368,7 @@ Item {
                             Text {
                                 text: "Search mappings by IP, hostnames, or comments..."
                                 font.pixelSize: 11
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 color: Theme.fgDark
                                 visible: parent.text === ""
                                 anchors.fill: parent
@@ -380,7 +380,7 @@ Item {
                         Text {
                             text: "✕"
                             font.pixelSize: 9
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fgMuted
                             visible: searchField.text !== ""
 
@@ -409,7 +409,7 @@ Item {
                         font.pixelSize: 10
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     HoverHandler {
@@ -444,7 +444,7 @@ Item {
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.preferredWidth: 130
                     }
 
@@ -453,7 +453,7 @@ Item {
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.fillWidth: true
                     }
 
@@ -462,7 +462,7 @@ Item {
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.preferredWidth: 200
                     }
 
@@ -499,7 +499,7 @@ Item {
                                 text: model.ip
                                 font.pixelSize: 10
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.preferredWidth: 130
                                 elide: Text.ElideRight
                             }
@@ -509,7 +509,7 @@ Item {
                                 font.pixelSize: 10
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.fillWidth: true
                                 elide: Text.ElideRight
                             }
@@ -518,7 +518,7 @@ Item {
                                 text: model.comment !== "" ? model.comment : "—"
                                 font.pixelSize: 10
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.preferredWidth: 200
                                 elide: Text.ElideRight
                             }
@@ -542,7 +542,7 @@ Item {
                                         text: "Edit"
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     HoverHandler {
@@ -578,7 +578,7 @@ Item {
                                         font.pixelSize: 9
                                         font.bold: true
                                         color: deleteBtnHover.hovered ? Theme.fg : Theme.red
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     HoverHandler {
@@ -657,14 +657,14 @@ Item {
                         font.pixelSize: 13
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: "🔒 Administrator authentication is required to write changes to system hosts file."
                         font.pixelSize: 8
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -678,7 +678,7 @@ Item {
                         text: "IP Address"
                         font.pixelSize: 9
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -695,7 +695,7 @@ Item {
                             anchors.fill: parent
                             anchors.margins: 8
                             font.pixelSize: 10
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fg
                             clip: true
                             text: root.formIp
@@ -715,7 +715,7 @@ Item {
                         text: "Domain Names / Hostnames (space-separated)"
                         font.pixelSize: 9
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -732,7 +732,7 @@ Item {
                             anchors.fill: parent
                             anchors.margins: 8
                             font.pixelSize: 10
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fg
                             clip: true
                             text: root.formDomains
@@ -752,7 +752,7 @@ Item {
                         text: "Comment / Note (Optional)"
                         font.pixelSize: 9
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -769,7 +769,7 @@ Item {
                             anchors.fill: parent
                             anchors.margins: 8
                             font.pixelSize: 10
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fg
                             clip: true
                             text: root.formComment
@@ -798,7 +798,7 @@ Item {
                             text: "Cancel"
                             font.pixelSize: 10
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler {
@@ -830,7 +830,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: (root.formIp !== "" && root.formDomains !== "" && saveHover.hovered) ? Theme.fg : Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler {

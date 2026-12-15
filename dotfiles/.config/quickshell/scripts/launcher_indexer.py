@@ -11,13 +11,22 @@ def parse_desktop_file(filepath):
         return None
 
     # We only care about [Desktop Entry] section
-    if "[Desktop Entry]" not in content:
+    entry_lines = []
+    in_entry = False
+    for line in content.splitlines():
+        stripped = line.strip()
+        if stripped == "[Desktop Entry]":
+            in_entry = True
+            continue
+        if in_entry and stripped.startswith("[") and stripped.endswith("]"):
+            break
+        if in_entry:
+            entry_lines.append(line)
+    if not in_entry:
         return None
 
-    entry_section = content.split("[Desktop Entry]")[1].split("\n\n")[0]
-    
     data = {}
-    for line in entry_section.split("\n"):
+    for line in entry_lines:
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue

@@ -40,14 +40,15 @@ Item {
         onTriggered: queryState()
     }
 
-    // Refresh time & state periodically
+    Component.onCompleted: queryState()
+
     Timer {
         id: clockTicker
         interval: 1000
         running: true
         repeat: true
         triggeredOnStart: true
-        onTriggered: queryState()
+        onTriggered: root.localTimeStr = Qt.formatDateTime(new Date(), "yyyy-MM-dd hh:mm:ss")
     }
 
     function queryState() {
@@ -65,16 +66,14 @@ Item {
                     let lines = text.trim().split("\n")
                     lines.forEach(line => {
                         let l = line.trim()
-                        if (l.startsWith("Local time:")) {
-                            root.localTimeStr = l.replace("Local time:", "").trim()
-                        } else if (l.startsWith("RTC time:")) {
+                        if (l.startsWith("RTC time:")) {
                             root.rtcTimeStr = l.replace("RTC time:", "").trim()
                         } else if (l.startsWith("Time zone:")) {
                             let tzPart = l.replace("Time zone:", "").trim()
                             root.activeTimezone = tzPart.split(" ")[0]
                         } else if (l.startsWith("NTP service:")) {
-                            root.ntpActive = l.includes("active")
-                        } else if (l.contains("synchronized:")) {
+                            root.ntpActive = l.replace("NTP service:", "").trim() === "active"
+                        } else if (l.includes("synchronized:")) {
                             root.clockSynchronized = l.includes("yes")
                         }
                     })
@@ -120,7 +119,7 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 20
 
             Text {
@@ -128,7 +127,7 @@ Item {
                 font.pixelSize: 14
                 font.bold: true
                 color: Theme.fg
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             // CLOCK WIDGET DISPLAY CARD
@@ -164,25 +163,25 @@ Item {
                         spacing: 4
 
                         Text {
-                            text: root.localTimeStr.split(" ").slice(1).join(" ") || "Live Clock"
+                            text: root.localTimeStr
                             font.pixelSize: 15
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
                             text: "RTC Hardware Sync: " + root.rtcTimeStr
                             font.pixelSize: 11
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                         
                         Text {
                             text: "Active Timezone: " + root.activeTimezone
                             font.pixelSize: 9
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
 
@@ -198,7 +197,7 @@ Item {
                             anchors.centerIn: parent
                             spacing: 4
                             Text { text: root.clockSynchronized ? "󰄲" : "󰂭"; font.pixelSize: 10; color: root.clockSynchronized ? "#22ff22" : "#ff3333" }
-                            Text { text: root.clockSynchronized ? "Synced" : "Out of sync"; font.pixelSize: 9; color: Theme.fg; font.family: "Outfit" }
+                            Text { text: root.clockSynchronized ? "Synced" : "Out of sync"; font.pixelSize: 9; color: Theme.fg; font.family: Theme.fontFamily }
                         }
                     }
                 }
@@ -210,7 +209,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
@@ -228,8 +227,8 @@ Item {
 
                     ColumnLayout {
                         spacing: 2
-                        Text { text: "Set Time Automatically (NTP)"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                        Text { text: "Sync clock with internet network time servers"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
+                        Text { text: "Set Time Automatically (NTP)"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                        Text { text: "Sync clock with internet network time servers"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
                     }
                     Item { Layout.fillWidth: true }
                     
@@ -262,7 +261,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
@@ -278,7 +277,7 @@ Item {
                     anchors.margins: 16
                     spacing: 10
 
-                    Text { text: "Choose System Timezone"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                    Text { text: "Choose System Timezone"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
 
                     ListView {
                         id: tzList
@@ -311,14 +310,14 @@ Item {
                                     font.pixelSize: 10
                                     font.bold: root.activeTimezone === modelData
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
                                 Item { Layout.fillWidth: true }
                                 Text { 
                                     text: root.activeTimezone === modelData ? "Active" : "Apply"
                                     font.pixelSize: 9
                                     color: root.activeTimezone === modelData ? Theme.red : Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
                             }
 
@@ -338,7 +337,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
@@ -356,14 +355,14 @@ Item {
                     rowSpacing: 10
                     columnSpacing: 20
 
-                    Text { text: "System Language"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                    Text { text: root.systemLang; font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit" }
+                    Text { text: "System Language"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                    Text { text: root.systemLang; font.pixelSize: 11; color: Theme.fgMuted; font.family: Theme.fontFamily }
 
-                    Text { text: "Virtual Console Keymap"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                    Text { text: root.vcKeymap; font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit" }
+                    Text { text: "Virtual Console Keymap"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                    Text { text: root.vcKeymap; font.pixelSize: 11; color: Theme.fgMuted; font.family: Theme.fontFamily }
 
-                    Text { text: "X11 Graphical Layout"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                    Text { text: root.x11Layout.toUpperCase(); font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit" }
+                    Text { text: "X11 Graphical Layout"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                    Text { text: root.x11Layout.toUpperCase(); font.pixelSize: 11; color: Theme.fgMuted; font.family: Theme.fontFamily }
                 }
             }
 

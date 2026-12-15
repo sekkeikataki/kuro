@@ -4,7 +4,7 @@
 # Purpose: Windows-style lid behavior. Closing the lid with an external
 #          monitor connected keeps the session running on that monitor
 #          (clamshell/docked mode). With no external monitor, it locks.
-#          Triggered by the 'Lid Switch' binds in hyprland.conf; desktops
+#          Triggered by the 'Lid Switch' binds in hyprland.lua; desktops
 #          have no lid switch, so this never runs there.
 # Dependencies: jq
 # Usage: ./clamshell.sh [close|open]
@@ -22,7 +22,7 @@ case "$1" in
             '[.[] | select(.name != $i)] | length')
         if [[ "$EXTERNALS" -gt 0 ]]; then
             # Docked: hand the workspaces over to the external monitor
-            hyprctl keyword monitor "$INTERNAL, disable" >/dev/null
+            hyprctl eval "hl.monitor({ output = \"$INTERNAL\", disabled = true })" >/dev/null
         else
             # On the go: just lock. Suspend-on-lid stays managed by
             # systemd-logind, exactly as before.
@@ -30,7 +30,7 @@ case "$1" in
         fi
         ;;
     open)
-        hyprctl keyword monitor "$INTERNAL, preferred, auto, 1" >/dev/null
+        hyprctl eval "hl.monitor({ output = \"$INTERNAL\", mode = \"preferred\", position = \"auto\", scale = 1 })" >/dev/null
         ;;
     *)
         echo "Usage: $0 {close|open}"

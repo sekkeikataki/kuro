@@ -35,7 +35,9 @@ def parse_grub_default():
         val = val.strip()
         if key in ["GRUB_DEFAULT", "GRUB_TIMEOUT", "GRUB_CMDLINE_LINUX_DEFAULT"]:
             # strip quotes
-            if (val.startswith('"') and val.endswith('"')) or (val.startswith("'") and val.endswith("'")):
+            if val.startswith('"') and val.endswith('"'):
+                val = re.sub(r'\\([\\"$`])', r'\1', val[1:-1])
+            elif val.startswith("'") and val.endswith("'"):
                 val = val[1:-1]
             values[key] = val
     return values
@@ -133,6 +135,12 @@ def parse_grub_cfg():
             
     return entries
 
+def format_grub_value(key, value):
+    if key == "GRUB_TIMEOUT":
+        return f"{key}={value}\n"
+    escaped = value.replace("\\", "\\\\").replace('"', '\\"').replace("$", "\\$").replace("`", "\\`")
+    return f'{key}="{escaped}"\n'
+
 def update_grub_default(overrides):
     if not os.path.exists(GRUB_DEFAULT_FILE):
         print(json.dumps({"error": f"{GRUB_DEFAULT_FILE} does not exist."}))
@@ -155,12 +163,7 @@ def update_grub_default(overrides):
             parts = stripped.split("=", 1)
             key = parts[0].strip()
             if key in overrides:
-                val = overrides[key]
-                if key == "GRUB_TIMEOUT":
-                    new_line = f"{key}={val}\n"
-                else:
-                    new_line = f'{key}="{val}"\n'
-                new_lines.append(new_line)
+                new_lines.append(format_grub_value(key, overrides[key]))
                 keys_updated.add(key)
                 is_match = True
                 
@@ -169,11 +172,7 @@ def update_grub_default(overrides):
             
     for key, val in overrides.items():
         if key not in keys_updated:
-            if key == "GRUB_TIMEOUT":
-                new_line = f"{key}={val}\n"
-            else:
-                new_line = f'{key}="{val}"\n'
-            new_lines.append(new_line)
+            new_lines.append(format_grub_value(key, val))
             
     try:
         with open(GRUB_DEFAULT_FILE, "w") as f:

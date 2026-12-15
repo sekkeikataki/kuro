@@ -12,6 +12,11 @@ Rectangle {
 
     id: sidebar
 
+    function focusSearch() {
+        searchField.forceActiveFocus()
+        searchField.selectAll()
+    }
+
     // Full static index of settings pages with extensive keyword tagging for Windows-inspired fuzzy search
     readonly property var allPages: [{
         "name": "Network",
@@ -48,6 +53,11 @@ Rectangle {
         "icon": "󰍹",
         "category": "System",
         "keywords": "monitor screen resolution dual hz display frequency scale rotation"
+    }, {
+        "name": "Workspaces",
+        "icon": "󰍹",
+        "category": "System",
+        "keywords": "workspace workspaces monitor lock pin assign drag display screens"
     }, {
         "name": "Audio",
         "icon": "󰕾",
@@ -261,7 +271,7 @@ Rectangle {
     }]
     property var filteredPages: allPages
 
-    color: Theme.bg
+    color: "transparent"
 
     ColumnLayout {
         anchors.fill: parent
@@ -272,60 +282,93 @@ Rectangle {
             Layout.fillWidth: true
             Layout.margins: 14
             Layout.bottomMargin: 8
-            spacing: 8
+            spacing: 10
 
-            Text {
-                text: "SETTINGS"
-                font.pixelSize: 11
-                font.bold: true
-                font.family: "Outfit"
-                font.letterSpacing: 1.5
-                color: Theme.red
+            // Quick Access Pinned Strip
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 6
+
+                Repeater {
+                    model: [
+                        { name: "Theming", icon: "󰏘" },
+                        { name: "Wallpaper", icon: "󰸉" },
+                        { name: "Displays", icon: "󰍹" },
+                        { name: "Audio", icon: "󰕾" },
+                        { name: "Network", icon: "󰖩" }
+                    ]
+                    delegate: Rectangle {
+                        readonly property bool isAct: settingsWindow.activePage === modelData.name
+                        Layout.fillWidth: true
+                        height: 30
+                        radius: Theme.radiusSmall
+                        color: isAct ? Theme.redBg : (qaHover.hovered ? Theme.surfaceTertiary : Theme.alpha(Theme.fg, 0.04))
+                        border.color: isAct ? Theme.red : Theme.glassBorder
+                        border.width: 1
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: modelData.icon
+                            font.pixelSize: 13
+                            font.family: Theme.monoFont
+                            color: isAct ? Theme.red : Theme.fgMuted
+                        }
+
+                        HoverHandler { id: qaHover }
+                        TapHandler { onTapped: settingsWindow.navigateTo(modelData.name) }
+                    }
+                }
             }
 
-            // Premium styled search input box
+            // Glass search input box (Ctrl+K)
             Rectangle {
                 Layout.fillWidth: true
-                height: 28
-                radius: 6
-                color: searchField.activeFocus ? Theme.bgSecondary : Theme.bgTertiary
-                border.color: searchField.activeFocus ? Theme.red : Theme.border
+                height: 32
+                radius: Theme.radiusSmall
+                color: searchField.activeFocus ? Theme.surfaceTertiary : Theme.alpha(Theme.fg, 0.04)
+                border.color: searchField.activeFocus ? Theme.red : Theme.glassBorder
                 border.width: 1
 
                 RowLayout {
                     anchors.fill: parent
-                    anchors.leftMargin: 8
+                    anchors.leftMargin: 10
                     anchors.rightMargin: 8
                     spacing: 6
 
                     Text {
-                        text: "🔍"
-                        font.pixelSize: 10
-                        color: Theme.fgMuted
+                        text: "󰍉"
+                        font.pixelSize: 13
+                        font.family: Theme.monoFont
+                        color: searchField.activeFocus ? Theme.red : Theme.fgMuted
                     }
 
                     TextInput {
                         id: searchField
 
                         Layout.fillWidth: true
-                        font.pixelSize: 11
-                        font.family: "Outfit"
+                        font.pixelSize: 12
+                        font.family: Theme.fontFamily
                         color: Theme.fg
                         clip: true
+                        onAccepted: {
+                            if (sidebar.filteredPages.length > 0) {
+                                settingsWindow.navigateTo(sidebar.filteredPages[0].name)
+                            }
+                        }
                         onTextChanged: {
                             var query = text.toLowerCase().trim();
                             if (query === "")
                                 sidebar.filteredPages = sidebar.allPages;
                             else
                                 sidebar.filteredPages = sidebar.allPages.filter(function(p) {
-                                return p.name.toLowerCase().indexOf(query) !== -1 || p.keywords.indexOf(query) !== -1;
+                                return p.name.toLowerCase().indexOf(query) !== -1 || p.keywords.indexOf(query) !== -1 || (p.category || "").toLowerCase().indexOf(query) !== -1;
                             });
                         }
 
                         Text {
-                            text: "Search settings..."
+                            text: "Search (Ctrl+K)..."
                             font.pixelSize: 11
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fgDark
                             visible: parent.text === ""
                             anchors.fill: parent
@@ -338,7 +381,7 @@ Rectangle {
                     Text {
                         text: "✕"
                         font.pixelSize: 9
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         color: Theme.fgMuted
                         visible: searchField.text !== ""
 
@@ -369,123 +412,132 @@ Rectangle {
         }
 
         // Scrollable Pages List
-        Flickable {
-            id: flickArea
-
+        Item {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            clip: true
-            contentHeight: pagesColumn.height
-            flickableDirection: Flickable.VerticalFlick
-            boundsBehavior: Flickable.StopAtBounds
 
-            Column {
-                id: pagesColumn
+            Flickable {
+                id: flickArea
 
-                width: flickArea.width
-                spacing: 2
+                anchors.fill: parent
+                clip: true
+                contentHeight: pagesColumn.height
+                flickableDirection: Flickable.VerticalFlick
+                boundsBehavior: Flickable.StopAtBounds
 
-                Repeater {
-                    model: sidebar.filteredPages
+                Column {
+                    id: pagesColumn
 
-                    delegate: Column {
-                        id: delegateCol
+                    width: flickArea.width
+                    spacing: 2
 
-                        readonly property bool showCategoryHeader: {
-                            if (index === 0)
-                                return true;
+                    Repeater {
+                        model: sidebar.filteredPages
 
-                            var prev = sidebar.filteredPages[index - 1];
-                            return prev && prev.category !== modelData.category;
-                        }
+                        delegate: Column {
+                            id: delegateCol
 
-                        width: pagesColumn.width
-                        spacing: 2
+                            readonly property bool showCategoryHeader: {
+                                if (index === 0)
+                                    return true;
 
-                        // Category Header
-                        Rectangle {
-                            width: delegateCol.width
-                            height: 30
-                            color: "transparent"
-                            visible: delegateCol.showCategoryHeader
-
-                            Text {
-                                anchors.left: parent.left
-                                anchors.leftMargin: 16
-                                anchors.bottom: parent.bottom
-                                anchors.bottomMargin: 6
-                                text: (modelData.category || "General").toUpperCase()
-                                font.pixelSize: 9
-                                font.bold: true
-                                font.family: "Outfit"
-                                color: Theme.red
-                                opacity: 0.65
-                                font.letterSpacing: 1.2
+                                var prev = sidebar.filteredPages[index - 1];
+                                return prev && prev.category !== modelData.category;
                             }
 
-                        }
+                            width: pagesColumn.width
+                            spacing: 2
 
-                        // Button Item
-                        Rectangle {
-                            width: delegateCol.width
-                            height: 36
-                            radius: 6
-                            color: settingsWindow.activePage === modelData.name ? Theme.redBg : (btnHover.hovered ? Theme.bgSecondary : "transparent")
-                            border.color: settingsWindow.activePage === modelData.name ? Theme.red : (btnHover.hovered ? Theme.border : "transparent")
-                            border.width: 1
-
-                            // Active side indicator
+                            // Category Header
                             Rectangle {
-                                anchors.left: parent.left
-                                anchors.top: parent.top
-                                anchors.bottom: parent.bottom
-                                width: 3
-                                color: Theme.red
-                                visible: settingsWindow.activePage === modelData.name
-                            }
-
-                            RowLayout {
-                                anchors.fill: parent
-                                anchors.leftMargin: 16
-                                anchors.rightMargin: 12
-                                spacing: 10
+                                width: delegateCol.width
+                                height: 30
+                                color: "transparent"
+                                visible: delegateCol.showCategoryHeader
 
                                 Text {
-                                    text: modelData.icon
-                                    font.pixelSize: 13
-                                    color: settingsWindow.activePage === modelData.name ? Theme.red : Theme.fgMuted
-                                    font.family: "Outfit"
-                                }
-
-                                Text {
-                                    text: modelData.name
-                                    font.pixelSize: 11
-                                    color: settingsWindow.activePage === modelData.name ? Theme.fg : Theme.fgDark
-                                    font.family: "Outfit"
-                                    Layout.fillWidth: true
-                                    elide: Text.ElideRight
-                                }
-
-                            }
-
-                            HoverHandler {
-                                id: btnHover
-                            }
-
-                            TapHandler {
-                                onTapped: settingsWindow.activePage = modelData.name
-                            }
-
-                            Behavior on color {
-                                ColorAnimation {
-                                    duration: 120
+                                    anchors.left: parent.left
+                                    anchors.leftMargin: 16
+                                    anchors.bottom: parent.bottom
+                                    anchors.bottomMargin: 6
+                                    text: (modelData.category || "General").toUpperCase()
+                                    font.pixelSize: 9
+                                    font.bold: true
+                                    font.family: Theme.fontFamily
+                                    color: Theme.red
+                                    opacity: 0.65
+                                    font.letterSpacing: 1.2
                                 }
 
                             }
 
-                            Behavior on border.color {
-                                ColorAnimation {
-                                    duration: 120
+                            // Button Item
+                            Rectangle {
+                                x: 8
+                                width: delegateCol.width - 16
+                                height: 34
+                                radius: Theme.radiusSmall
+                                color: settingsWindow.activePage === modelData.name ? Theme.redBg : (btnHover.hovered ? Theme.alpha(Theme.fg, 0.05) : "transparent")
+                                border.color: settingsWindow.activePage === modelData.name ? Theme.accentGlow : (btnHover.hovered ? Theme.glassBorder : "transparent")
+                                border.width: 1
+
+                                // Active side pill
+                                Rectangle {
+                                    anchors.left: parent.left
+                                    anchors.leftMargin: 3
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    width: 3
+                                    height: 16
+                                    radius: 2
+                                    color: Theme.red
+                                    visible: settingsWindow.activePage === modelData.name
+                                }
+
+                                RowLayout {
+                                    anchors.fill: parent
+                                    anchors.leftMargin: 14
+                                    anchors.rightMargin: 10
+                                    spacing: 10
+
+                                    Text {
+                                        text: modelData.icon
+                                        font.pixelSize: 14
+                                        color: settingsWindow.activePage === modelData.name ? Theme.red : Theme.fgMuted
+                                        font.family: Theme.monoFont
+                                    }
+
+                                    Text {
+                                        text: modelData.name
+                                        font.pixelSize: 12
+                                        font.weight: settingsWindow.activePage === modelData.name ? Font.DemiBold : Font.Normal
+                                        color: settingsWindow.activePage === modelData.name ? Theme.fg : Theme.fgMuted
+                                        font.family: Theme.fontFamily
+                                        Layout.fillWidth: true
+                                        elide: Text.ElideRight
+                                    }
+
+                                }
+
+                                HoverHandler {
+                                    id: btnHover
+                                }
+
+                                TapHandler {
+                                    onTapped: settingsWindow.navigateTo(modelData.name)
+                                }
+
+                                Behavior on color {
+                                    ColorAnimation {
+                                        duration: 120
+                                    }
+
+                                }
+
+                                Behavior on border.color {
+                                    ColorAnimation {
+                                        duration: 120
+                                    }
+
                                 }
 
                             }
@@ -494,33 +546,33 @@ Rectangle {
 
                     }
 
-                }
+                    // Fallback for empty search query results
+                    Text {
+                        visible: sidebar.filteredPages.length === 0
+                        width: pagesColumn.width - 24
+                        leftPadding: 16
+                        topPadding: 12
+                        text: "No settings found"
+                        font.pixelSize: 11
+                        font.family: Theme.fontFamily
+                        font.italic: true
+                        color: Theme.fgDark
+                        wrapMode: Text.Wrap
+                    }
 
-                // Fallback for empty search query results
-                Text {
-                    visible: sidebar.filteredPages.length === 0
-                    width: pagesColumn.width - 24
-                    leftPadding: 16
-                    topPadding: 12
-                    text: "No settings found"
-                    font.pixelSize: 11
-                    font.family: "Outfit"
-                    font.italic: true
-                    color: Theme.fgDark
-                    wrapMode: Text.Wrap
                 }
 
             }
 
+            Scrollbar {
+                target: flickArea
+                rightMargin: 2
+                topMargin: 4
+                bottomMargin: 4
+            }
+
         }
 
-    }
-
-    Scrollbar {
-        target: flickArea
-        rightMargin: 2
-        topMargin: 4
-        bottomMargin: 4
     }
 
     Rectangle {
@@ -528,7 +580,7 @@ Rectangle {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         width: 1
-        color: Theme.border
+        color: Theme.glassBorder
     }
 
 }

@@ -51,10 +51,12 @@ Item {
                             root.activeRamLocator = parsed.memory.devices[0].locator;
 
                     }
-                    root.isLoading = false;
+                    root.currentRpm = parsed.sensors.fans.length > 0 ? parsed.sensors.fans[0].value : 0;
                 } catch (e) {
+                    root.currentRpm = 0;
                     console.log("Error parsing hardware JSON: " + e);
                 }
+                root.isLoading = false;
             }
         }
 
@@ -65,7 +67,7 @@ Item {
         id: sensorTimer
 
         interval: 2000
-        running: !root.isLoading
+        running: !root.isLoading && root.visible
         repeat: true
         onTriggered: {
             hardwareScanner.running = false;
@@ -76,7 +78,7 @@ Item {
     // Spin fan icon rotation timer
     Timer {
         interval: 16 // ~60 FPS smooth animation
-        running: root.currentRpm > 0
+        running: root.currentRpm > 0 && root.visible
         repeat: true
         onTriggered: {
             // Degrees per second = (RPM / 60) * 360 = RPM * 6
@@ -119,7 +121,7 @@ Item {
                 text: "Probing hardware diagnostics..."
                 font.pixelSize: 11
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
                 Layout.alignment: Qt.AlignHCenter
             }
 
@@ -161,7 +163,7 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     RowLayout {
@@ -178,7 +180,7 @@ Item {
                             text: "Live monitoring enabled (sensors update every 2s)"
                             font.pixelSize: 10
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -209,7 +211,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -253,7 +255,7 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.red
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         GridLayout {
@@ -266,7 +268,7 @@ Item {
                                 text: "Manufacturer:"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
@@ -274,7 +276,7 @@ Item {
                                 font.pixelSize: 9
                                 color: Theme.fg
                                 font.bold: true
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
                             }
@@ -283,7 +285,7 @@ Item {
                                 text: "Model / Board:"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
@@ -291,7 +293,7 @@ Item {
                                 font.pixelSize: 9
                                 color: Theme.fg
                                 font.bold: true
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
                             }
@@ -300,14 +302,14 @@ Item {
                                 text: "BIOS Version:"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: root.hardwareData ? root.hardwareData.motherboard.bios_version + " (" + root.hardwareData.motherboard.bios_date + ")" : "..."
                                 font.pixelSize: 9
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
                             }
@@ -337,7 +339,7 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.red
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         GridLayout {
@@ -350,7 +352,7 @@ Item {
                                 text: "Model:"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
@@ -358,7 +360,7 @@ Item {
                                 font.pixelSize: 9
                                 color: Theme.fg
                                 font.bold: true
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
                             }
@@ -367,21 +369,21 @@ Item {
                                 text: "Cores / Threads:"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: root.hardwareData ? root.hardwareData.cpu.cores + " Cores / " + root.hardwareData.cpu.threads + " Threads (" + root.hardwareData.cpu.total_cpus + " vCPUs)" : "..."
                                 font.pixelSize: 9
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: "Frequency Range:"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
@@ -398,7 +400,7 @@ Item {
                                 }
                                 font.pixelSize: 9
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -434,14 +436,14 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
                             text: "Max Capacity: " + (root.hardwareData ? root.hardwareData.memory.max_capacity : "...") + " • Installed Slots: " + (root.hardwareData ? root.hardwareData.memory.num_slots : "...")
                             font.pixelSize: 9
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Item {
@@ -462,9 +464,9 @@ Item {
                                     width: 44
                                     height: 100
                                     radius: 6
-                                    color: model.active ? (root.activeRamLocator === model.locator ? Theme.redBg : Theme.bgSecondary) : Theme.bgSecondary
-                                    border.color: model.active ? (root.activeRamLocator === model.locator ? Theme.red : Theme.fgDark) : Theme.border
-                                    border.width: root.activeRamLocator === model.locator ? 2 : 1
+                                    color: modelData.active ? (root.activeRamLocator === modelData.locator ? Theme.redBg : Theme.bgSecondary) : Theme.bgSecondary
+                                    border.color: modelData.active ? (root.activeRamLocator === modelData.locator ? Theme.red : Theme.fgDark) : Theme.border
+                                    border.width: root.activeRamLocator === modelData.locator ? 2 : 1
 
                                     // Vertical accent representation of a RAM stick
                                     Rectangle {
@@ -474,8 +476,8 @@ Item {
                                         width: 5
                                         height: 84
                                         radius: 2.5
-                                        color: model.active ? Theme.red : Theme.bgTertiary
-                                        opacity: model.active ? 1 : 0.2
+                                        color: modelData.active ? Theme.red : Theme.bgTertiary
+                                        opacity: modelData.active ? 1 : 0.2
 
                                         // RGB / Accent tag on active RAM sticks
                                         Rectangle {
@@ -485,7 +487,7 @@ Item {
                                             height: 20
                                             radius: 2.5
                                             color: Theme.yellow
-                                            visible: model.active
+                                            visible: modelData.active
                                         }
 
                                     }
@@ -502,27 +504,27 @@ Item {
                                         }
 
                                         Text {
-                                            text: model.locator
+                                            text: modelData.locator
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                             Layout.alignment: Qt.AlignHCenter
                                         }
 
                                         Text {
-                                            text: model.active ? model.size : "Empty"
+                                            text: modelData.active ? modelData.size : "Empty"
                                             font.pixelSize: 7
-                                            color: model.active ? Theme.fg : Theme.fgDark
-                                            font.bold: model.active
-                                            font.family: "Outfit"
+                                            color: modelData.active ? Theme.fg : Theme.fgDark
+                                            font.bold: modelData.active
+                                            font.family: Theme.fontFamily
                                             Layout.alignment: Qt.AlignHCenter
                                         }
 
                                     }
 
                                     TapHandler {
-                                        onTapped: root.activeRamLocator = model.locator
+                                        onTapped: root.activeRamLocator = modelData.locator
                                     }
 
                                 }
@@ -565,7 +567,7 @@ Item {
                                 font.pixelSize: 10
                                 font.bold: true
                                 color: Theme.red
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             // Detailed text info
@@ -579,7 +581,7 @@ Item {
                                         text: "Status:"
                                         font.pixelSize: 8
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
@@ -587,7 +589,7 @@ Item {
                                         font.pixelSize: 8
                                         font.bold: true
                                         color: Theme.green
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -597,7 +599,7 @@ Item {
                                         text: "Capacity:"
                                         font.pixelSize: 8
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
@@ -605,7 +607,7 @@ Item {
                                         font.pixelSize: 8
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -615,14 +617,14 @@ Item {
                                         text: "Type:"
                                         font.pixelSize: 8
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
                                         text: parent.activeDevice ? parent.activeDevice.type : ""
                                         font.pixelSize: 8
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -632,14 +634,14 @@ Item {
                                         text: "Speed:"
                                         font.pixelSize: 8
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
                                         text: parent.activeDevice ? parent.activeDevice.configured_speed : ""
                                         font.pixelSize: 8
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -649,14 +651,14 @@ Item {
                                         text: "Manufacturer:"
                                         font.pixelSize: 8
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
                                         text: parent.activeDevice ? parent.activeDevice.manufacturer : ""
                                         font.pixelSize: 8
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -668,7 +670,7 @@ Item {
                                         text: "Part Number:"
                                         font.pixelSize: 8
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.preferredWidth: 60
                                     }
@@ -677,7 +679,7 @@ Item {
                                         text: parent.activeDevice ? parent.activeDevice.part_number : ""
                                         font.pixelSize: 8
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -689,14 +691,14 @@ Item {
                                         text: "Voltage:"
                                         font.pixelSize: 8
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
                                         text: parent.activeDevice ? parent.activeDevice.voltage : ""
                                         font.pixelSize: 8
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -714,7 +716,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     Layout.alignment: Qt.AlignHCenter
                                 }
 
@@ -722,7 +724,7 @@ Item {
                                     text: "No module detected in this bank."
                                     font.pixelSize: 8
                                     color: Theme.fgDark
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     Layout.alignment: Qt.AlignHCenter
                                 }
 
@@ -733,7 +735,7 @@ Item {
                                 text: "Click on any memory slot representation to see details."
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 wrapMode: Text.Wrap
                                 Layout.fillWidth: true
                             }
@@ -756,7 +758,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 RowLayout {
@@ -793,20 +795,20 @@ Item {
                                         Layout.fillWidth: true
 
                                         Text {
-                                            text: model.model
+                                            text: modelData.model
                                             font.pixelSize: 10
                                             font.bold: true
                                             color: Theme.fg
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                             elide: Text.ElideRight
                                             Layout.fillWidth: true
                                         }
 
                                         Text {
-                                            text: "Driver: " + model.driver + " • PCI Slot: " + model.slot
+                                            text: "Driver: " + modelData.driver + " • PCI Slot: " + modelData.slot
                                             font.pixelSize: 8
                                             color: Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -817,7 +819,7 @@ Item {
                                 ColumnLayout {
                                     Layout.fillWidth: true
                                     spacing: 2
-                                    visible: model.vram_total > 0
+                                    visible: modelData.vram_total > 0
 
                                     RowLayout {
                                         Layout.fillWidth: true
@@ -826,7 +828,7 @@ Item {
                                             text: "Dedicated VRAM"
                                             font.pixelSize: 8
                                             color: Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                         Item {
@@ -834,11 +836,11 @@ Item {
                                         }
 
                                         Text {
-                                            text: (model.vram_used / 1024 / 1024 / 1024).toFixed(2) + " / " + (model.vram_total / 1024 / 1024 / 1024).toFixed(0) + " GB"
+                                            text: (modelData.vram_used / 1024 / 1024 / 1024).toFixed(2) + " / " + (modelData.vram_total / 1024 / 1024 / 1024).toFixed(0) + " GB"
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: Theme.fg
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -850,7 +852,7 @@ Item {
                                         color: Theme.bgSecondary
 
                                         Rectangle {
-                                            width: parent.width * Math.min(1, Math.max(0, model.vram_used / model.vram_total))
+                                            width: parent.width * Math.min(1, Math.max(0, modelData.vram_used / modelData.vram_total))
                                             height: parent.height
                                             radius: 2.5
                                             color: Theme.red
@@ -864,7 +866,7 @@ Item {
                                 ColumnLayout {
                                     Layout.fillWidth: true
                                     spacing: 2
-                                    visible: model.busy_pct >= 0
+                                    visible: modelData.busy_pct >= 0
 
                                     RowLayout {
                                         Layout.fillWidth: true
@@ -873,7 +875,7 @@ Item {
                                             text: "GPU Busy Activity"
                                             font.pixelSize: 8
                                             color: Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                         Item {
@@ -881,11 +883,11 @@ Item {
                                         }
 
                                         Text {
-                                            text: model.busy_pct + "%"
+                                            text: modelData.busy_pct + "%"
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: Theme.red
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -897,7 +899,7 @@ Item {
                                         color: Theme.bgSecondary
 
                                         Rectangle {
-                                            width: parent.width * (model.busy_pct / 100)
+                                            width: parent.width * (modelData.busy_pct / 100)
                                             height: parent.height
                                             radius: 2.5
                                             color: Theme.red
@@ -908,11 +910,11 @@ Item {
                                 }
 
                                 Text {
-                                    visible: model.vram_total <= 0 && model.busy_pct < 0
+                                    visible: modelData.vram_total <= 0 && modelData.busy_pct < 0
                                     text: "VRAM & utilization features not dynamically supported by controller."
                                     font.pixelSize: 8
                                     color: Theme.fgDark
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     wrapMode: Text.Wrap
                                     Layout.fillWidth: true
                                 }
@@ -937,7 +939,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 // Temperatures Flow Grid
@@ -946,7 +948,7 @@ Item {
                     font.pixelSize: 10
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Flow {
@@ -972,7 +974,7 @@ Item {
                                 Text {
                                     text: "󰏈"
                                     font.pixelSize: 14
-                                    color: model.value > 75 ? Theme.red : (model.value > 55 ? Theme.yellow : Theme.fgMuted)
+                                    color: modelData.value > 75 ? Theme.red : (modelData.value > 55 ? Theme.yellow : Theme.fgMuted)
                                 }
 
                                 ColumnLayout {
@@ -980,20 +982,20 @@ Item {
                                     Layout.fillWidth: true
 
                                     Text {
-                                        text: model.label
+                                        text: modelData.label
                                         font.pixelSize: 7
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
 
                                     Text {
-                                        text: model.value.toFixed(1) + model.unit
+                                        text: modelData.value.toFixed(1) + modelData.unit
                                         font.pixelSize: 11
                                         font.bold: true
-                                        color: model.value > 75 ? Theme.red : (model.value > 55 ? Theme.yellow : Theme.fg)
-                                        font.family: "Outfit"
+                                        color: modelData.value > 75 ? Theme.red : (modelData.value > 55 ? Theme.yellow : Theme.fg)
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -1012,7 +1014,7 @@ Item {
                     font.pixelSize: 10
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                     Layout.topMargin: 6
                     visible: root.hardwareData && root.hardwareData.sensors.fans.length > 0
                 }
@@ -1050,10 +1052,7 @@ Item {
                                         font.pixelSize: 16
                                         color: Theme.red
                                         transformOrigin: Item.Center
-                                        rotation: {
-                                            root.currentRpm = model.value;
-                                            return root.fanAngle;
-                                        }
+                                        rotation: root.fanAngle
                                     }
 
                                 }
@@ -1063,20 +1062,20 @@ Item {
                                     Layout.fillWidth: true
 
                                     Text {
-                                        text: model.label
+                                        text: modelData.label
                                         font.pixelSize: 7
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
 
                                     Text {
-                                        text: model.value + " " + model.unit
+                                        text: modelData.value + " " + modelData.unit
                                         font.pixelSize: 11
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -1095,7 +1094,7 @@ Item {
                     font.pixelSize: 10
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                     Layout.topMargin: 6
                 }
 
@@ -1144,7 +1143,7 @@ Item {
                                 spacing: 8
 
                                 Text {
-                                    text: model.isPower ? "󰓅" : "󱐋"
+                                    text: modelData.isPower ? "󰓅" : "󱐋"
                                     font.pixelSize: 14
                                     color: Theme.yellow
                                 }
@@ -1154,20 +1153,20 @@ Item {
                                     Layout.fillWidth: true
 
                                     Text {
-                                        text: model.label
+                                        text: modelData.label
                                         font.pixelSize: 7
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
 
                                     Text {
-                                        text: model.value.toFixed(2) + " " + model.unit
+                                        text: modelData.value.toFixed(2) + " " + modelData.unit
                                         font.pixelSize: 11
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }

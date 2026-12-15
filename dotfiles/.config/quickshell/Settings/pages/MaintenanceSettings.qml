@@ -71,7 +71,7 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 20
 
         Text {
@@ -79,7 +79,7 @@ Item {
             font.pixelSize: 14
             font.bold: true
             color: Theme.fg
-            font.family: "Outfit"
+            font.family: Theme.fontFamily
         }
 
         // Status Card
@@ -120,13 +120,13 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                     Text { 
                         text: root.runningTask !== "" ? "Please complete auth prompts if requested." : "Arch Linux repositories are synchronized."
                         font.pixelSize: 11
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                 }
             }
@@ -137,7 +137,7 @@ Item {
             font.pixelSize: 12
             font.bold: true
             color: Theme.fgMuted
-            font.family: "Outfit"
+            font.family: Theme.fontFamily
         }
 
         // Action Grid (6 Columns/Rows)
@@ -161,8 +161,8 @@ Item {
                     anchors.fill: parent
                     anchors.margins: 12
                     spacing: 4
-                    Text { text: "Clean Pacman Cache"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                    Text { text: "Run paccache -r to free space"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit"; elide: Text.ElideRight; Layout.fillWidth: true }
+                    Text { text: "Clean Pacman Cache"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                    Text { text: "Run paccache -r to free space"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily; elide: Text.ElideRight; Layout.fillWidth: true }
                     Item { Layout.fillHeight: true }
                 }
 
@@ -187,8 +187,8 @@ Item {
                     anchors.fill: parent
                     anchors.margins: 12
                     spacing: 4
-                    Text { text: "Remove Orphans (" + root.orphanCount + ")"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                    Text { text: "Clear unused dependencies"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit"; elide: Text.ElideRight; Layout.fillWidth: true }
+                    Text { text: "Remove Orphans (" + root.orphanCount + ")"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                    Text { text: "Clear unused dependencies"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily; elide: Text.ElideRight; Layout.fillWidth: true }
                     Item { Layout.fillHeight: true }
                 }
 
@@ -213,8 +213,8 @@ Item {
                     anchors.fill: parent
                     anchors.margins: 12
                     spacing: 4
-                    Text { text: "Vacuum Systemd Logs"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                    Text { text: "Cap system logs size to 100M"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit"; elide: Text.ElideRight; Layout.fillWidth: true }
+                    Text { text: "Vacuum Systemd Logs"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                    Text { text: "Cap system logs size to 100M"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily; elide: Text.ElideRight; Layout.fillWidth: true }
                     Item { Layout.fillHeight: true }
                 }
 
@@ -239,8 +239,8 @@ Item {
                     anchors.fill: parent
                     anchors.margins: 12
                     spacing: 4
-                    Text { text: "SSD Trim Optimization"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                    Text { text: "Run fstrim across mounts"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit"; elide: Text.ElideRight; Layout.fillWidth: true }
+                    Text { text: "SSD Trim Optimization"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                    Text { text: "Run fstrim across mounts"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily; elide: Text.ElideRight; Layout.fillWidth: true }
                     Item { Layout.fillHeight: true }
                 }
 
@@ -265,8 +265,8 @@ Item {
                     anchors.fill: parent
                     anchors.margins: 12
                     spacing: 4
-                    Text { text: "Flatpak Pruning"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                    Text { text: "Update & clean unused Flatpaks"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit"; elide: Text.ElideRight; Layout.fillWidth: true }
+                    Text { text: "Flatpak Pruning"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                    Text { text: "Update & clean unused Flatpaks"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily; elide: Text.ElideRight; Layout.fillWidth: true }
                     Item { Layout.fillHeight: true }
                 }
 
@@ -291,8 +291,8 @@ Item {
                     anchors.fill: parent
                     anchors.margins: 12
                     spacing: 4
-                    Text { text: "Sync Repositories"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                    Text { text: "Download latest package databases"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit"; elide: Text.ElideRight; Layout.fillWidth: true }
+                    Text { text: "Sync Repositories"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                    Text { text: "Download latest package databases"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily; elide: Text.ElideRight; Layout.fillWidth: true }
                     Item { Layout.fillHeight: true }
                 }
 

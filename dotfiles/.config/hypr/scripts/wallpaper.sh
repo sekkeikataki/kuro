@@ -1,44 +1,82 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Script: wallpaper.sh
-# Purpose: Make the desktop show a wallpaper immediately on login, and remember
-#          the last one you picked across reboots. Without this, swww starts
-#          with a blank background until you manually choose an image.
-# Dependencies: swww
-# Usage: ./wallpaper.sh {init|set <path>}
-#   init         - restore the remembered wallpaper (or the default) at startup
-#   set <path>   - record <path> as the remembered wallpaper
+# Purpose: Restore or set wallpapers across all monitors via awww, maintain a
+#          symlink for hyprlock, and optionally trigger dynamic theme sync.
+# Usage: ./wallpaper.sh {init|set <path>|apply <path> [resize_mode]}
 # ==============================================================================
 
-CACHE_FILE="$HOME/.cache/hypr/last_wallpaper"
-DEFAULT="$HOME/Pictures/Wallpapers/elite_v2.png"
+set -euo pipefail
+
+CACHE_DIR="$HOME/.cache/hypr"
+CACHE_FILE="$CACHE_DIR/last_wallpaper"
+CURRENT_LINK="$CACHE_DIR/current_wallpaper"
+WALLPAPER_DIR="$HOME/Pictures/Wallpapers"
+
+pick_fallback() {
+    if [[ -d "$WALLPAPER_DIR" ]]; then
+        find "$WALLPAPER_DIR" -maxdepth 2 -type f \
+            \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.avif' \) \
+            | sort | head -n 1
+    fi
+}
+
+remember_wallpaper() {
+    local path="$1"
+    mkdir -p "$CACHE_DIR"
+    printf '%s\n' "$path" > "$CACHE_FILE"
+    ln -sfn "$path" "$CURRENT_LINK"
+}
+
+ensure_daemon() {
+    command -v awww >/dev/null 2>&1 || return 1
+    if ! awww query >/dev/null 2>&1; then
+        pgrep -x awww-daemon >/dev/null 2>&1 || (awww-daemon >/dev/null 2>&1 &)
+        for _ in $(seq 1 25); do
+            awww query >/dev/null 2>&1 && return 0
+            sleep 0.2
+        done
+        return 1
+    fi
+    return 0
+}
+
+apply_image() {
+    local path="$1"
+    local mode="${2:-crop}"
+    ensure_daemon || return 1
+    remember_wallpaper "$path"
+    awww img "$path" \
+        --resize "$mode" \
+        --transition-type grow \
+        --transition-pos 0.85,0.15 \
+        --transition-fps 144 \
+        --transition-duration 0.9 >/dev/null 2>&1
+}
 
 case "${1:-init}" in
     init)
-        command -v swww >/dev/null 2>&1 || exit 0
-        # Wait (up to ~4s) for the swww daemon started in exec-once to be ready.
-        for _ in $(seq 1 20); do
-            swww query >/dev/null 2>&1 && break
-            sleep 0.2
-        done
-        swww query >/dev/null 2>&1 || exit 0
-
-        wallpaper="$DEFAULT"
+        wallpaper=""
         if [[ -f "$CACHE_FILE" ]]; then
             saved="$(<"$CACHE_FILE")"
             [[ -n "$saved" && -f "$saved" ]] && wallpaper="$saved"
         fi
-        [[ -f "$wallpaper" ]] || exit 0
-        swww img "$wallpaper" --transition-type grow --transition-pos 0.9,0.1 \
-            --transition-duration 1 >/dev/null 2>&1
+        if [[ -z "$wallpaper" ]]; then
+            wallpaper="$(pick_fallback || true)"
+        fi
+        [[ -n "$wallpaper" && -f "$wallpaper" ]] || exit 0
+        apply_image "$wallpaper" "crop" || true
         ;;
     set)
         [[ -n "${2:-}" && -f "$2" ]] || { echo "Usage: $0 set <path>"; exit 1; }
-        mkdir -p "$(dirname "$CACHE_FILE")"
-        printf '%s\n' "$2" > "$CACHE_FILE"
+        remember_wallpaper "$2"
+        ;;
+    apply)
+        [[ -n "${2:-}" && -f "$2" ]] || { echo "Usage: $0 apply <path> [crop|fit|no|stretch]"; exit 1; }
+        apply_image "$2" "${3:-crop}"
         ;;
     *)
-        echo "Usage: $0 {init|set <path>}"
+        echo "Usage: $0 {init|set <path>|apply <path> [mode]}"
         exit 1
         ;;
 esac

@@ -19,7 +19,7 @@ Item {
         ColumnLayout {
             id: pageCol
             width: parent.width
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             anchors.top: parent.top
             spacing: 24
 
@@ -28,7 +28,7 @@ Item {
             font.pixelSize: 14
             font.bold: true
             color: Theme.fg
-            font.family: "Outfit"
+            font.family: Theme.fontFamily
         }
 
         // Toggle Bar
@@ -46,8 +46,8 @@ Item {
                 
                 Column {
                     Layout.fillWidth: true
-                    Text { text: "Main Desktop Bar"; font.pixelSize: 13; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                    Text { text: "Toggle the visibility of the top status bar"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
+                    Text { text: "Main Desktop Bar"; font.pixelSize: 13; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                    Text { text: "Toggle the visibility of the top status bar"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
                 }
 
                 Rectangle {
@@ -88,8 +88,8 @@ Item {
                 
                 Column {
                     Layout.fillWidth: true
-                    Text { text: "AI YOLO Mode"; font.pixelSize: 13; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                    Text { text: "Enable autonomous AI decision making"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
+                    Text { text: "AI YOLO Mode"; font.pixelSize: 13; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                    Text { text: "Enable autonomous AI decision making"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
                 }
 
                 Rectangle {

@@ -26,9 +26,9 @@ INTERNAL=$(hyprctl monitors all -j | jq -r '.[].name' | grep -m1 '^eDP')
 # Rotate the screen AND the touchscreen/stylus input together,
 # otherwise touches would land in the wrong place after rotating.
 apply_transform() {
-    hyprctl keyword monitor "$INTERNAL, preferred, auto, 1, transform, $1" >/dev/null
-    hyprctl keyword input:touchdevice:transform "$1" >/dev/null
-    hyprctl keyword input:tablet:transform "$1" >/dev/null
+    hyprctl eval "hl.monitor({ output = \"$INTERNAL\", mode = \"preferred\", position = \"auto\", scale = 1, transform = $1 })" >/dev/null
+    hyprctl eval "hl.config({ input = { touchdevice = { transform = $1 } } })" >/dev/null
+    hyprctl eval "hl.config({ input = { tablet = { transform = $1 } } })" >/dev/null
 }
 
 # Listen to orientation events from the accelerometer daemon

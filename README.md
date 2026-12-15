@@ -7,6 +7,7 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
 ## ✨ Premium Features
 - **Interactive Installer**: A checklist menu where you pick exactly the components you want — installs `yay` for you if needed and only sets up what you selected.
 - **One-Command Updates**: `./setup.sh --update` upgrades an existing install in place — per-file config merging with backups, and a live session reload.
+- **Quickshell Desktop Shell**: A custom QML shell powers the status bar, app launcher, notification center + OSD, control center, session menu, and an AI sidebar — one cohesive Elite-themed package replacing Waybar/SwayNC (see [Quickshell](#-quickshell-desktop-shell)).
 - **Live System Bar**: Now-playing media, CPU, RAM, network throughput, and battery — all glanceable, with click-to-act controls.
 - **Screen Recording & Caffeine**: One-key screen capture to `.mp4` (with audio when available) and a keep-awake toggle for videos and long reads.
 - **Screen Color Picker**: Grab any pixel's hex code straight to your clipboard (`SUPER+SHIFT+C`).
@@ -45,7 +46,7 @@ A premium, sleek Hyprland configuration with a "Deep Black and Red" aesthetic, i
 
     | Component | What You Get | Default |
     | :--- | :--- | :---: |
-    | **Core Desktop** | Hyprland, Waybar, Rofi, SwayNC, wlogout, Alacritty, portals, dotfiles | Always |
+    | **Core Desktop** | Hyprland, Quickshell, Rofi, wlogout, Alacritty, portals, dotfiles | Always |
     | **Media** | Screenshots (grim/slurp/swappy), volume/brightness OSD, media keys | ✅ |
     | **Bluetooth** | Blueman applet + manager | ✅ |
     | **Theming** | Dynamic UI colors from your wallpaper (wallust) | ✅ |
@@ -71,7 +72,7 @@ Update mode:
 - **Installs only packages newly added** to your components (`--needed` skips everything you already have).
 - **Merges configs per-file**: untouched files are skipped, changed files are updated with your previous version kept next to them as `.bak_<date>`, and new files are simply added.
 - **Never touches `hypr/local.conf`** — keep your monitor layout and personal tweaks there and updates will never overwrite them.
-- **Live-reloads** Hyprland, Waybar, and SwayNC so changes apply immediately.
+- **Live-reloads** Hyprland, Quickshell, and Rofi so changes apply immediately.
 
 ### 🖥️ Per-Machine Configuration
 
@@ -84,9 +85,9 @@ Monitor layout and other machine-specific settings live in `~/.config/hypr/local
 | Component | Tool | Rationale & Feature |
 | :--- | :--- | :--- |
 | **Window Manager** | **Hyprland** | Dynamic tiling with GPU-accelerated animations and smart gaps. |
-| **Status Bar** | **Waybar** | Features custom modules for Network, CPU, RAM, Battery, and Media. |
-| **App Launcher** | **Rofi** | Custom carbon-themed drun, window, and script menus. |
-| **Notifications** | **SwayNC** | High-contrast red notifications, plus a full control center: now-playing media, a volume slider, and quick-action buttons (screenshot, color picker, caffeine, night light, wallpaper, power). A bell in Waybar shows unread count and toggles Do-Not-Disturb. |
+| **Desktop Shell** | **Quickshell** | Custom QML shell: status bar (Network, CPU, RAM, Battery, Media), app launcher, notification center + OSD, control center, session menu, and AI sidebar. |
+| **App Launcher** | **Quickshell** + **Rofi** | Quickshell launcher on `SUPER+D`; Rofi carbon-themed drun/window/script menus on `SUPER+Space` / `SUPER+Tab`. |
+| **Notifications** | **Quickshell** | High-contrast red notifications + OSD, a full control center (now-playing media, volume slider, quick actions), and a tray bell with unread count and Do-Not-Disturb. |
 | **Power Menu** | **wlogout** | Elegant full-screen overlay for session management. |
 | **Terminal** | **Alacritty** | Blazing fast terminal with JetBrains Mono Nerd Font integration. |
 | **Wallpapers** | **swww** | Hardware-accelerated wallpaper daemon with smooth fade transitions. |
@@ -94,7 +95,29 @@ Monitor layout and other machine-specific settings live in `~/.config/hypr/local
 
 ---
 
-## 🎨 Design Philosophy
+## 🐚 Quickshell Desktop Shell
+
+The bar, launcher, notifications, control center, session menu, and AI sidebar are all one custom QML shell built with [Quickshell](https://quickshell.outfoxxed.me/). It lives in `dotfiles/.config/quickshell/` and is started automatically by Hyprland (`exec-once = quickshell`).
+
+**Keybindings** (all call `quickshell ipc call shell ...`):
+
+| Shortcut | Opens |
+| :--- | :--- |
+| `SUPER + D` | App Launcher |
+| `SUPER + N` | Notification Center |
+| `SUPER + C` | Control Center (media, volume, quick toggles) |
+| `SUPER + X` | Session / Logout Menu |
+| `SUPER + A` | AI Sidebar (local + cloud chat) |
+| `SUPER + Escape` | Close all open overlays |
+
+**Notes**
+- Runtime state (`theme.json`, `dnd_enabled`, `*_config.json`) is git-ignored and recreated with built-in defaults on first run — no setup needed.
+- The AI sidebar's Python helpers need `python-requests` (installed automatically with the core group).
+- Waybar and SwayNC configs still ship in the repo but stay dormant; Quickshell is the active shell.
+
+---
+
+
 - **Colors**: Deep Black (`#000000`) background with Vibrant Red (`#FF0000`) accents.
 - **Typography**: `JetBrains Mono Nerd Font` for consistent, readable iconography and text.
 - **Opacity**: Active windows are 100% opaque, while inactive windows and UI elements use a subtle 80-90% transparency with background blur.
@@ -130,8 +153,11 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 | `SUPER + Return` | Open Terminal (Alacritty) |
 | `SUPER + Q` | Close Active Window |
 | `SUPER + SHIFT + Q` | Power/Session Menu (wlogout) |
-| `SUPER + Space` | Application Launcher (Rofi) |
+| `SUPER + D` | Application Launcher (Quickshell) |
+| `SUPER + Space` | Application Launcher (Rofi, alternative) |
 | `SUPER + Tab` | Active Window Switcher |
+| `SUPER + C` | Control Center (Quickshell) |
+| `SUPER + Escape` | Close All Quickshell Overlays |
 | `SUPER + F` | Toggle Fullscreen |
 | `SUPER + W` | Change Wallpaper |
 | `SUPER + V` | Clipboard History Manager |
@@ -142,13 +168,14 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 | `SUPER + ALT + SHIFT + R` | Screen Record — Select Area (Toggle) |
 | `SUPER + SHIFT + C` | Color Picker (hex → clipboard) |
 | `SUPER + SHIFT + I` | Caffeine — Keep Screen Awake (Toggle) |
-| `SUPER + A` | Toggle Notification Center |
+| `SUPER + A` | AI Sidebar (Quickshell) |
 | `SUPER + H` | Keybind Hints |
 | `SUPER + SHIFT + K` | Search All Keybinds |
 | `SUPER + R` | Remote PC Menu (SSH / View Screen) |
 | `SUPER + SHIFT + R` | Share My Screen on LAN (Toggle) |
 | `SUPER + SHIFT + M` | Streaming Host Toggle (Sunshine) |
-| `SUPER + N` | Night Light Toggle |
+| `SUPER + N` | Notification Center (Quickshell) |
+| `SUPER + SHIFT + N` | Night Light Toggle |
 | `SUPER + SHIFT + P` | Cycle Power Modes |
 | `SUPER + SHIFT + B` | Battery Conservation Toggle (Lenovo) |
 | `SUPER + SHIFT + O` | On-Screen Keyboard Toggle |
@@ -161,7 +188,8 @@ This configuration includes a suite of custom scripts located in `~/.config/hypr
 | `SUPER + [0-9]` | Switch Workspaces |
 | `SUPER + Mouse Wheel` | Cycle Workspaces |
 | `SUPER + , / .` | Cycle Workspaces (Keyboard) |
-| `SUPER + X` | Jump Back to Last Workspace |
+| `SUPER + X` | Session/Logout Menu (Quickshell) |
+| `SUPER + SHIFT + X` | Jump Back to Last Workspace |
 | `SUPER + `` ` `` | Toggle Scratchpad Workspace |
 | `Print` / `SHIFT + Print` | Screenshot (Fullscreen / Area) |
 

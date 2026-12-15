@@ -289,7 +289,7 @@ Item {
     Flickable {
         id: servicesFlickable
         anchors.fill: parent
-        anchors.topMargin: 40
+        anchors.topMargin: 8
         anchors.leftMargin: 12
         anchors.rightMargin: 12
         contentWidth: width
@@ -314,13 +314,13 @@ Item {
                         font.pixelSize: 18
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                     Text {
                         text: "Manage background system and user daemons."
                         font.pixelSize: 11
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                 }
 
@@ -341,7 +341,7 @@ Item {
                         font.pixelSize: 11
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                     
                     TapHandler {
@@ -394,7 +394,7 @@ Item {
                                 font.pixelSize: 11
                                 font.bold: !root.isUserScope
                                 color: root.isUserScope ? Theme.fgMuted : Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                             
                             TapHandler {
@@ -415,7 +415,7 @@ Item {
                                 font.pixelSize: 11
                                 font.bold: root.isUserScope
                                 color: root.isUserScope ? Theme.fg : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                             
                             TapHandler {
@@ -455,14 +455,14 @@ Item {
                             Layout.fillWidth: true
                             font.pixelSize: 12
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             verticalAlignment: TextInput.AlignVCenter
                             
                             Text {
                                 text: "Search daemons..."
                                 font.pixelSize: 12
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 visible: searchInput.text === ""
                             }
                         }
@@ -493,7 +493,7 @@ Item {
                         font.pixelSize: 13
                         font.bold: true
                         color: Theme.red
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                     Rectangle {
                         height: 1
@@ -559,7 +559,7 @@ Item {
                                         font.pixelSize: 9
                                         font.bold: true
                                         color: model.active === "active" ? Theme.green : model.active === "failed" ? Theme.red : Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
                                 }
                             }
@@ -574,21 +574,21 @@ Item {
                                     font.pixelSize: 13
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
                                     text: model.name + ".service  •  " + (model.enabled ? "Boot Enabled" : "Boot Disabled")
                                     font.pixelSize: 10
                                     color: model.enabled ? Theme.green : Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
                                     text: model.description
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
@@ -613,7 +613,7 @@ Item {
                                         text: "Logs"
                                         font.pixelSize: 11
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     TapHandler {
@@ -664,7 +664,7 @@ Item {
                                         font.pixelSize: 11
                                         font.bold: model.active !== "active"
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     TapHandler {
@@ -692,7 +692,7 @@ Item {
                         font.pixelSize: 13
                         font.bold: true
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                     Rectangle {
                         height: 1
@@ -761,7 +761,7 @@ Item {
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: model.active === "active" ? Theme.green : model.active === "failed" ? Theme.red : Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
                                     }
                                 }
@@ -775,14 +775,14 @@ Item {
                                         font.pixelSize: 12
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
                                         text: model.description
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -806,7 +806,7 @@ Item {
                                             text: "Logs"
                                             font.pixelSize: 10
                                             color: Theme.fg
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                         TapHandler {
@@ -834,7 +834,7 @@ Item {
                                             }
                                             font.pixelSize: 10
                                             color: Theme.fg
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                         TapHandler {
@@ -926,14 +926,14 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: root.selectedUnitDescription
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -962,7 +962,7 @@ Item {
                             font.pixelSize: 8
                             font.bold: true
                             color: root.selectedUnitActive === "active" ? Theme.green : root.selectedUnitActive === "failed" ? Theme.red : Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
                 }
@@ -1015,7 +1015,7 @@ Item {
                         font.pixelSize: 11
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     TapHandler {
@@ -1041,7 +1041,7 @@ Item {
                         text: "Restart"
                         font.pixelSize: 11
                         color: parent.enabled ? Theme.fg : Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     TapHandler {
@@ -1069,7 +1069,7 @@ Item {
                         }
                         font.pixelSize: 11
                         color: root.selectedUnitEnabled ? Theme.green : Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     TapHandler {
@@ -1155,7 +1155,7 @@ Item {
 
                         Text {
                             text: "Reading systemd journal logs..."
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             font.pixelSize: 10
                             color: Theme.fg
                         }

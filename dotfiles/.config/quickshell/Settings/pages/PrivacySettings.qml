@@ -222,10 +222,8 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
 
         command: ["grep", "-q", "telemetry-blocker", "/etc/hosts"]
         running: false
-        onRunningChanged: {
-            if (!running)
-                root.hostsBlockActive = exitCode === 0;
-
+        onExited: (exitCode) => {
+            root.hostsBlockActive = exitCode === 0;
         }
     }
 
@@ -374,7 +372,7 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
             width: parent.width - 24
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
             // Header Section
@@ -387,14 +385,14 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                     font.pixelSize: 14
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Text {
                     text: "Toggle hardware killswitches, restrict telemetry modules, block tracker servers, and strip file EXIF metadata."
                     font.pixelSize: 10
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
             }
@@ -405,7 +403,7 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             GridLayout {
@@ -460,12 +458,12 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
                 Layout.fillWidth: true
-                height: teleCol.implicitHeight + 32
+                implicitHeight: teleCol.implicitHeight + 32
                 radius: 12
                 color: Theme.bgTertiary
                 border.color: Theme.border
@@ -491,14 +489,14 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: "Stops MS Dotnet SDK from sending command line behavior logs in background"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -555,14 +553,14 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: "Blocks deployment structures and metric stats from being sent to Vercel/builders"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -619,14 +617,14 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: "Forces Microsoft telemetry.telemetryLevel configuration to 'off' in settings.json"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -683,14 +681,14 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: "Reroutes MS Diagnostic and metric endpoints inside /etc/hosts directly to loopback (127.0.0.1)"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -738,7 +736,7 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
@@ -778,7 +776,7 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                             font.pixelSize: 13
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             elide: Text.ElideRight
                             Layout.fillWidth: true
                         }
@@ -787,7 +785,7 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                             text: "Select any JPG, PNG, or PDF file to clean out GPS stamps, camera hardware indices, creator credits, and creation dates immediately."
                             font.pixelSize: 9
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             wrapMode: Text.Wrap
                             Layout.fillWidth: true
                         }
@@ -818,7 +816,7 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                                 font.pixelSize: 11
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -842,7 +840,7 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             ColumnLayout {
@@ -881,7 +879,7 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                                     font.pixelSize: 14
                                     font.bold: true
                                     color: Theme.red
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -895,14 +893,14 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
                                     text: model.appId
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
@@ -917,7 +915,7 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                                     text: "Network Sockets"
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Rectangle {
@@ -966,7 +964,7 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                                     text: "Home Folders"
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Rectangle {
@@ -1041,7 +1039,7 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                     anchors.centerIn: parent
                     text: "No Flatpak sandboxed applications found on host system."
                     font.pixelSize: 11
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                     color: Theme.fgMuted
                 }
 
@@ -1100,7 +1098,7 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                     horizontalAlignment: Text.AlignHCenter
                     Layout.alignment: Qt.AlignHCenter
                 }
@@ -1109,7 +1107,7 @@ with open(path, 'w') as f: json.dump(data, f, indent=4)
                     text: "Removing tags and geographic stamps asynchronously."
                     font.pixelSize: 9
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                     horizontalAlignment: Text.AlignHCenter
                     Layout.alignment: Qt.AlignHCenter
                     elide: Text.ElideRight

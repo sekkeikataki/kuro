@@ -247,14 +247,14 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: "Monitor and manage connected drive volumes, partition tables, and SMART diagnostics."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -287,7 +287,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: root.scanning ? Theme.fgDark : Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -312,7 +312,7 @@ Item {
                 font.bold: true
                 font.letterSpacing: 1.2
                 color: Theme.red
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             // Loading state
@@ -339,7 +339,7 @@ Item {
                         text: "Scanning storage roster and SMART diagnostics..."
                         font.pixelSize: 11
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -361,7 +361,7 @@ Item {
                     text: "No storage drives detected."
                     font.pixelSize: 11
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
             }
@@ -381,7 +381,7 @@ Item {
                         readonly property var driveData: modelData
 
                         Layout.fillWidth: true
-                        height: driveCardCol.implicitHeight + 24
+                        implicitHeight: driveCardCol.implicitHeight + 24
                         radius: 12
                         color: Theme.bgTertiary
                         border.color: Theme.border
@@ -412,14 +412,14 @@ Item {
                                         font.pixelSize: 12
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
                                         text: "(" + driveData.size + ")"
                                         font.pixelSize: 10
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -436,7 +436,7 @@ Item {
                                     // Temperature Badge
                                     Rectangle {
                                         height: 18
-                                        width: tempText.implicitWidth + 12
+                                        implicitWidth: tempText.implicitWidth + 12
                                         radius: 4
                                         color: Theme.bgSecondary
                                         border.color: Theme.border
@@ -459,7 +459,7 @@ Item {
                                                 text: driveData.smart.temp
                                                 font.pixelSize: 9
                                                 color: Theme.fg
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                         }
@@ -469,7 +469,7 @@ Item {
                                     // Health Badge
                                     Rectangle {
                                         height: 18
-                                        width: healthText.implicitWidth + 16
+                                        implicitWidth: healthText.implicitWidth + 16
                                         radius: 4
                                         color: driveData.smart.health.indexOf("Warning") !== -1 ? "#e03131" : Theme.bgSecondary
                                         border.color: driveData.smart.health.indexOf("Warning") !== -1 ? "#ff8787" : Theme.border
@@ -483,7 +483,7 @@ Item {
                                                 width: 5
                                                 height: 5
                                                 radius: 2.5
-                                                color: driveData.smart.health.indexOf("Warning") !== -1 ? "#ff0000" : (driveData.smart.health.indexOf("RAM") !== -1 ? "#2575fc" : Theme.green)
+                                                color: driveData.smart.health.indexOf("Warning") !== -1 ? "#ff0000" : (driveData.smart.health.indexOf("RAM") !== -1 ? "#2575fc" : (driveData.smart.health.indexOf("Healthy") !== -1 ? Theme.green : Theme.fgDark))
                                             }
 
                                             Text {
@@ -493,7 +493,7 @@ Item {
                                                 font.pixelSize: 9
                                                 font.bold: true
                                                 color: driveData.smart.health.indexOf("Warning") !== -1 ? "#ffffff" : Theme.fg
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                         }
@@ -549,7 +549,7 @@ Item {
                                                     font.pixelSize: 9
                                                     font.bold: true
                                                     color: "#ffffff"
-                                                    font.family: "Outfit"
+                                                    font.family: Theme.fontFamily
                                                     horizontalAlignment: Text.AlignHCenter
                                                     elide: Text.ElideRight
                                                     Layout.maximumWidth: partBlock.width - 8
@@ -559,7 +559,7 @@ Item {
                                                     text: modelData.size
                                                     font.pixelSize: 8
                                                     color: Qt.rgba(255, 255, 255, 0.75)
-                                                    font.family: "Outfit"
+                                                    font.family: Theme.fontFamily
                                                     horizontalAlignment: Text.AlignHCenter
                                                     elide: Text.ElideRight
                                                     Layout.maximumWidth: partBlock.width - 8
@@ -616,7 +616,7 @@ Item {
                     font.pixelSize: 9
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 RowLayout {
@@ -633,7 +633,7 @@ Item {
                         text: "ext4 (Linux)"
                         font.pixelSize: 9
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -652,7 +652,7 @@ Item {
                         text: "btrfs (Linux CoW)"
                         font.pixelSize: 9
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -671,7 +671,7 @@ Item {
                         text: "vfat/ntfs (EFI/Win)"
                         font.pixelSize: 9
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -690,7 +690,7 @@ Item {
                         text: "unformatted/swap"
                         font.pixelSize: 9
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -704,14 +704,14 @@ Item {
                 font.bold: true
                 font.letterSpacing: 1.2
                 color: Theme.red
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
                 id: inspectorCard
 
                 Layout.fillWidth: true
-                height: inspectorCol.implicitHeight + 32
+                implicitHeight: inspectorCol.implicitHeight + 32
                 radius: 12
                 color: Theme.bgTertiary
                 border.color: Theme.border
@@ -743,14 +743,14 @@ Item {
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: "Parent Drive: " + root.selectedParentDriveName
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 visible: root.selectedParentDriveName !== ""
                             }
 
@@ -763,7 +763,7 @@ Item {
                         // Filesystem badge
                         Rectangle {
                             height: 20
-                            width: fsText.implicitWidth + 16
+                            implicitWidth: fsText.implicitWidth + 16
                             radius: 6
                             color: root.getFsColor(root.selectedPartFs)
                             border.color: Qt.rgba(255, 255, 255, 0.15)
@@ -778,7 +778,7 @@ Item {
                                 font.pixelSize: 9
                                 font.bold: true
                                 color: "#ffffff"
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -805,7 +805,7 @@ Item {
                                 text: "Mount Path"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             RowLayout {
@@ -822,7 +822,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: root.selectedPartMount !== ""
                                     color: root.selectedPartMount ? Theme.fg : Theme.fgDark
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -836,7 +836,7 @@ Item {
                                 text: "SMART Health Status"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             RowLayout {
@@ -846,7 +846,7 @@ Item {
                                     width: 6
                                     height: 6
                                     radius: 3
-                                    color: root.selectedDriveHealth.indexOf("Warning") !== -1 ? "#e03131" : Theme.green
+                                    color: root.selectedDriveHealth.indexOf("Warning") !== -1 ? "#e03131" : (root.selectedDriveHealth.indexOf("Healthy") !== -1 ? Theme.green : Theme.fgDark)
                                 }
 
                                 Text {
@@ -854,7 +854,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: root.selectedDriveHealth.indexOf("Warning") !== -1 ? "#ff3333" : Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -868,14 +868,14 @@ Item {
                                 text: "Partition UUID"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: root.selectedPartUUID
                                 font.pixelSize: 10
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 elide: Text.ElideRight
                                 Layout.maximumWidth: 240
                             }
@@ -889,14 +889,14 @@ Item {
                                 text: "Drive Temperature"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: root.selectedDriveTemp
                                 font.pixelSize: 11
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -908,7 +908,7 @@ Item {
                                 text: "Total Capacity"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
@@ -916,7 +916,7 @@ Item {
                                 font.pixelSize: 11
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -928,14 +928,14 @@ Item {
                                 text: "Power-On Lifetime"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: root.selectedDriveHours !== "N/A" && root.selectedDriveHours !== "0" ? root.selectedDriveHours + " Hours" : "N/A"
                                 font.pixelSize: 11
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -981,7 +981,7 @@ Item {
                                         text: "System Locked: Safety lock enabled for critical boot, OS root, or home partitions."
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -1015,7 +1015,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: root.actionRunning ? Theme.fgDark : Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }

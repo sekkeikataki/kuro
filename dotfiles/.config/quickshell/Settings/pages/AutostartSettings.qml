@@ -75,7 +75,7 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 20
 
             RowLayout {
@@ -85,7 +85,7 @@ Item {
                     font.pixelSize: 14
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
                 Item { Layout.fillWidth: true }
                 
@@ -101,7 +101,7 @@ Item {
                         font.pixelSize: 10
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                     TapHandler {
                         onTapped: root.showAddForm = !root.showAddForm
@@ -124,7 +124,7 @@ Item {
                     anchors.margins: 14
                     spacing: 12
 
-                    Text { text: "Register New Startup App"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                    Text { text: "Register New Startup App"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
 
                     RowLayout {
                         spacing: 12
@@ -134,11 +134,11 @@ Item {
                         ColumnLayout {
                             Layout.fillWidth: true
                             spacing: 4
-                            Text { text: "Name"; font.pixelSize: 9; color: Theme.fgMuted; font.family: "Outfit" }
+                            Text { text: "Name"; font.pixelSize: 9; color: Theme.fgMuted; font.family: Theme.fontFamily }
                             Rectangle {
                                 Layout.fillWidth: true; height: 30; radius: 5; color: Theme.bgSecondary; border.color: nameInput.activeFocus ? Theme.red : Theme.border; border.width: 1
                                 TextInput {
-                                    id: nameInput; anchors.fill: parent; anchors.margins: 8; font.pixelSize: 10; font.family: "Outfit"; color: Theme.fg; clip: true
+                                    id: nameInput; anchors.fill: parent; anchors.margins: 8; font.pixelSize: 10; font.family: Theme.fontFamily; color: Theme.fg; clip: true
                                     onTextChanged: root.newAppName = text
                                 }
                             }
@@ -148,11 +148,11 @@ Item {
                         ColumnLayout {
                             Layout.fillWidth: true
                             spacing: 4
-                            Text { text: "Command / Binary"; font.pixelSize: 9; color: Theme.fgMuted; font.family: "Outfit" }
+                            Text { text: "Command / Binary"; font.pixelSize: 9; color: Theme.fgMuted; font.family: Theme.fontFamily }
                             Rectangle {
                                 Layout.fillWidth: true; height: 30; radius: 5; color: Theme.bgSecondary; border.color: cmdInput.activeFocus ? Theme.red : Theme.border; border.width: 1
                                 TextInput {
-                                    id: cmdInput; anchors.fill: parent; anchors.margins: 8; font.pixelSize: 10; font.family: "Outfit"; color: Theme.fg; clip: true
+                                    id: cmdInput; anchors.fill: parent; anchors.margins: 8; font.pixelSize: 10; font.family: Theme.fontFamily; color: Theme.fg; clip: true
                                     onTextChanged: root.newAppCmd = text
                                 }
                             }
@@ -163,11 +163,11 @@ Item {
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 4
-                        Text { text: "Description (Optional)"; font.pixelSize: 9; color: Theme.fgMuted; font.family: "Outfit" }
+                        Text { text: "Description (Optional)"; font.pixelSize: 9; color: Theme.fgMuted; font.family: Theme.fontFamily }
                         Rectangle {
                             Layout.fillWidth: true; height: 30; radius: 5; color: Theme.bgSecondary; border.color: descInput.activeFocus ? Theme.red : Theme.border; border.width: 1
                             TextInput {
-                                id: descInput; anchors.fill: parent; anchors.margins: 8; font.pixelSize: 10; font.family: "Outfit"; color: Theme.fg; clip: true; text: "Custom Startup Program"
+                                id: descInput; anchors.fill: parent; anchors.margins: 8; font.pixelSize: 10; font.family: Theme.fontFamily; color: Theme.fg; clip: true; text: "Custom Startup Program"
                                 onTextChanged: root.newAppComment = text
                             }
                         }
@@ -183,7 +183,7 @@ Item {
                         opacity: (root.newAppName && root.newAppCmd) ? 1.0 : 0.4
 
                         Text {
-                            anchors.centerIn: parent; text: "Save Entry"; font.pixelSize: 10; font.bold: true; color: Theme.fg; font.family: "Outfit"
+                            anchors.centerIn: parent; text: "Save Entry"; font.pixelSize: 10; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily
                         }
 
                         TapHandler {
@@ -204,7 +204,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             ListView {
@@ -245,9 +245,9 @@ Item {
                         ColumnLayout {
                             Layout.fillWidth: true
                             spacing: 1
-                            Text { text: model.name; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                            Text { text: model.comment; font.pixelSize: 9; color: Theme.fgMuted; font.family: "Outfit"; elide: Text.ElideRight; Layout.fillWidth: true }
-                            Text { text: "Exec: " + model.exec; font.pixelSize: 8; color: Theme.fgDark; font.family: "Outfit"; elide: Text.ElideRight; Layout.fillWidth: true }
+                            Text { text: model.name; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                            Text { text: model.comment; font.pixelSize: 9; color: Theme.fgMuted; font.family: Theme.fontFamily; elide: Text.ElideRight; Layout.fillWidth: true }
+                            Text { text: "Exec: " + model.exec; font.pixelSize: 8; color: Theme.fgDark; font.family: Theme.fontFamily; elide: Text.ElideRight; Layout.fillWidth: true }
                         }
 
                         // Rule Delete Button
@@ -255,7 +255,7 @@ Item {
                             text: "✕"
                             font.pixelSize: 12
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.rightMargin: 6
                             
                             TapHandler {

@@ -35,7 +35,8 @@ def main():
         smart_temp = "N/A"
         smart_hours = "N/A"
         smart_warn = "None"
-        smart_health = "Healthy (100%)"
+        smart_health = "Unknown"
+        smart_data_seen = False
         
         if drive_path and drive_path != "/":
             drive_name = os.path.basename(drive_path)
@@ -46,35 +47,34 @@ def main():
                     parts = line.split(":", 1)
                     if len(parts) > 1:
                         temp_k = parts[1].strip()
+                        smart_data_seen = True
                 elif "SmartPowerOnHours:" in line:
                     parts = line.split(":", 1)
                     if len(parts) > 1:
                         smart_hours = parts[1].strip()
+                        smart_data_seen = True
                 elif "SmartCriticalWarning:" in line:
                     parts = line.split(":", 1)
                     if len(parts) > 1:
                         smart_warn = parts[1].strip()
+                        smart_data_seen = True
             
-            if temp_k and temp_k.isdigit():
-                smart_temp = f"{int(temp_k) - 273}°C"
-                
-            if smart_warn and smart_warn != "None" and smart_warn != "N/A" and len(smart_warn.strip()) > 0:
+            try:
+                smart_temp = f"{float(temp_k) - 273.15:.0f}°C"
+            except (TypeError, ValueError):
+                pass
+
+            warning = smart_warn.strip().lower()
+            if warning not in ("", "none", "n/a", "0", "0x0", "0x00"):
                 smart_health = f"Warning: {smart_warn}"
-            elif smart_hours != "N/A" and smart_hours.isdigit():
-                hours_int = int(smart_hours)
-                # Degradation calculation based on standard 80,000 hours expected SSD lifespan
-                health_pct = max(10, 100 - int(hours_int / 1000))
-                smart_health = f"Healthy ({health_pct}%)"
-            else:
-                smart_health = "Healthy (100%)"
+            elif smart_data_seen:
+                smart_health = "Healthy"
         else:
             if "zram" in name:
                 smart_health = "Healthy (RAM Disk)"
                 smart_temp = "N/A"
                 smart_hours = "0"
                 smart_warn = "None"
-            else:
-                smart_health = "Healthy (100%)"
                 
         dev["smart"] = {
             "temp": smart_temp,

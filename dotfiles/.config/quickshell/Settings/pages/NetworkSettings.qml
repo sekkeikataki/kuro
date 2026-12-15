@@ -150,7 +150,7 @@ Item {
         stdout: StdioCollector {
             onStreamFinished: {
                 let output = text.trim()
-                if (output.includes("successfully activated") || output.includes("success") || exitCode === 0) {
+                if (output.includes("successfully activated") || output.includes("success") || output === "") {
                     root.connectionStatus = "Success"
                     root.connectionMessage = "Connected successfully!"
                     root.scanWifi()
@@ -300,7 +300,7 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             anchors.leftMargin: 20
             anchors.rightMargin: 20
             spacing: 28
@@ -313,13 +313,13 @@ Item {
                     font.pixelSize: 18
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
                 Text {
                     text: "Manage your Wi-Fi, Ethernet, and VPN connections."
                     font.pixelSize: 11
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
             }
 
@@ -355,13 +355,13 @@ Item {
                             font.pixelSize: 13
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                         Text {
                             text: root.wifiEnabled ? "Active & Scanning" : "Disabled"
                             font.pixelSize: 10
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
 
@@ -406,7 +406,7 @@ Item {
                         font.pixelSize: 12
                         font.bold: true
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                     Item { Layout.fillWidth: true }
 
@@ -427,7 +427,7 @@ Item {
                             text: root.scanning ? "Scanning..." : "Scan"
                             font.pixelSize: 11
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler { id: scanHover }
@@ -485,14 +485,14 @@ Item {
                                         font.pixelSize: 13
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                     }
                                     Text {
                                         text: modelData.active ? "Connected" : "Signal: " + modelData.signal + "%" + (modelData.security !== "" ? " • Secure" : " • Open")
                                         font.pixelSize: 10
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
                                 }
 
@@ -501,7 +501,7 @@ Item {
                                     text: "󰌾"
                                     font.pixelSize: 14
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     visible: modelData.security !== ""
                                 }
 
@@ -519,7 +519,7 @@ Item {
                                         font.pixelSize: 9
                                         font.bold: true
                                         color: "white"
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
                                 }
                             }
@@ -580,13 +580,13 @@ Item {
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                             Text {
                                 text: root.scanning ? "Searching nearby wireless access points." : "Ensure your Wi-Fi device is connected and retry scanning."
                                 font.pixelSize: 10
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                         }
                     }
@@ -603,7 +603,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Repeater {
@@ -635,13 +635,13 @@ Item {
                                     font.pixelSize: 13
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
                                 Text {
                                     text: modelData.inactive ? "No ethernet connection detected." : "IP: " + modelData.ip + " • Speed: " + modelData.speed
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
                             }
 
@@ -659,7 +659,7 @@ Item {
                                     font.pixelSize: 10
                                     font.bold: true
                                     color: modelData.inactive ? Theme.fgMuted : Theme.red
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
                             }
                         }
@@ -677,7 +677,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 ColumnLayout {
@@ -714,14 +714,14 @@ Item {
                                         font.pixelSize: 13
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                     }
                                     Text {
                                         text: modelData.active ? "Status: Connected" : "Status: Disconnected"
                                         font.pixelSize: 10
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
                                 }
 
@@ -784,13 +784,13 @@ Item {
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                             Text {
                                 text: "Configure a VPN using connection settings or nmcli."
                                 font.pixelSize: 10
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                         }
                     }
@@ -842,13 +842,13 @@ Item {
                         font.pixelSize: 15
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                     Text {
                         text: root.selectedSsid
                         font.pixelSize: 12
                         color: Theme.red
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         elide: Text.ElideRight
                     }
                 }
@@ -862,7 +862,7 @@ Item {
                         font.pixelSize: 10
                         font.bold: true
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -880,7 +880,7 @@ Item {
                             anchors.rightMargin: 12
                             anchors.verticalCenter: parent.verticalCenter
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             font.pixelSize: 13
                             echoMode: TextInput.Password
                             focus: true
@@ -889,7 +889,7 @@ Item {
                             Text {
                                 text: "Enter Wi-Fi password..."
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 font.pixelSize: 13
                                 visible: passwordInput.text === "" && !passwordInput.activeFocus
                                 anchors.fill: parent
@@ -903,7 +903,7 @@ Item {
                     Layout.fillWidth: true
                     text: root.connectionMessage
                     font.pixelSize: 11
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                     color: root.connectionStatus === "Error" ? "#ff4444" : (root.connectionStatus === "Success" ? Theme.green : Theme.fgMuted)
                     visible: root.connectionMessage !== ""
                     elide: Text.ElideRight
@@ -926,7 +926,7 @@ Item {
                             text: "Cancel"
                             font.pixelSize: 12
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {
@@ -950,7 +950,7 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: root.connectionStatus === "Connecting" ? Theme.fgMuted : "white"
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {

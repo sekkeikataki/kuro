@@ -26,6 +26,8 @@ xdg-desktop-portal-gtk
 jq
 libnotify
 wl-clipboard
+quickshell                                           # Desktop shell: bar, launcher, notifications, control center, AI sidebar
+python-requests                                      # Python dep for the Quickshell AI sidebar
 
 ## media - Screenshots, screen recording, color picker, volume/brightness OSD, media keys
 pipewire
@@ -68,3 +70,6 @@ moonlight-qt
 
 ## extras - Bandwidth-limited app launcher (trickle)
 trickle
+cava
+qt5ct
+qt6ct

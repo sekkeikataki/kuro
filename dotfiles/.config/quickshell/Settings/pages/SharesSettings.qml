@@ -270,7 +270,7 @@ Item {
             width: parent.width - 24
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
             // Header Section
@@ -286,14 +286,14 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: "Configure persistent network connections to Samba/CIFS, NFS, and SSHFS network storage directories."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -318,7 +318,7 @@ Item {
                             text: root.loading ? "Loading..." : "Refresh"
                             font.pixelSize: 10
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler {
@@ -347,7 +347,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler {
@@ -393,7 +393,7 @@ Item {
                         font.pixelSize: 10
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.fillWidth: true
                         elide: Text.ElideRight
                     }
@@ -428,7 +428,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Rectangle {
@@ -456,14 +456,14 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
                             text: "Click '+ Add Share' above or select a discovered share to establish a network mount."
                             font.pixelSize: 9
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -516,12 +516,12 @@ Item {
                                         font.pixelSize: 12
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     // Active Status Badge
                                     Rectangle {
-                                        width: statusText.implicitWidth + 10
+                                        implicitWidth: statusText.implicitWidth + 10
                                         height: 16
                                         radius: 8
                                         color: model.active ? "#1a3b1a" : "#2d2d2d"
@@ -536,14 +536,14 @@ Item {
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: model.active ? Theme.green : Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
 
                                     // Write Mode Badge
                                     Rectangle {
-                                        width: writeModeText.implicitWidth + 10
+                                        implicitWidth: writeModeText.implicitWidth + 10
                                         height: 16
                                         radius: 8
                                         color: Theme.bgTertiary
@@ -557,7 +557,7 @@ Item {
                                             text: model.write_mode === "fstab" ? "fstab" : (model.write_mode === "systemd" ? "systemd" : "runtime")
                                             font.pixelSize: 8
                                             color: Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -568,7 +568,7 @@ Item {
                                     text: model.source
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
@@ -577,7 +577,7 @@ Item {
                                     text: "Options: " + (model.options ? model.options : "defaults")
                                     font.pixelSize: 8
                                     color: Theme.fgDark
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
@@ -603,7 +603,7 @@ Item {
                                         font.pixelSize: 10
                                         font.bold: !model.active
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     TapHandler {
@@ -664,14 +664,14 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Text {
                     text: "Automatically scanned active network storage directories. Click a share card to pre-fill configuration."
                     font.pixelSize: 9
                     color: Theme.fgDark
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Rectangle {
@@ -699,14 +699,14 @@ Item {
                             font.pixelSize: 11
                             font.bold: true
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
                             text: "Ensure Samba, NFS, or SSH servers are active and reachable in your local subnet."
                             font.pixelSize: 8
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -749,7 +749,7 @@ Item {
                                         font.pixelSize: 10
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -758,7 +758,7 @@ Item {
                                         text: model.description
                                         font.pixelSize: 8
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -850,14 +850,14 @@ Item {
                         font.pixelSize: 13
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: "🔒 Administrator authentication (pkexec) will be requested to secure changes."
                         font.pixelSize: 8
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -876,7 +876,7 @@ Item {
                             text: "Filesystem Type"
                             font.pixelSize: 8
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         RowLayout {
@@ -899,7 +899,7 @@ Item {
                                         font.pixelSize: 8
                                         font.bold: root.formType === modelData
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     TapHandler {
@@ -923,7 +923,7 @@ Item {
                             text: "Storage Strategy"
                             font.pixelSize: 8
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         RowLayout {
@@ -946,7 +946,7 @@ Item {
                                         font.pixelSize: 8
                                         font.bold: root.formWriteMode === modelData
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     TapHandler {
@@ -972,7 +972,7 @@ Item {
                         text: "Remote Source Path (e.g. 192.168.1.100:/srv/nfs or //server/share)"
                         font.pixelSize: 8
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -989,7 +989,7 @@ Item {
                             anchors.fill: parent
                             anchors.margins: 8
                             font.pixelSize: 10
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fg
                             text: root.formSource
                             onTextChanged: root.formSource = text
@@ -1008,7 +1008,7 @@ Item {
                         text: "Local Mount Point Directory"
                         font.pixelSize: 8
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -1025,7 +1025,7 @@ Item {
                             anchors.fill: parent
                             anchors.margins: 8
                             font.pixelSize: 10
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fg
                             text: root.formMountpoint
                             onTextChanged: root.formMountpoint = text
@@ -1045,7 +1045,7 @@ Item {
                         text: "Private share requiring login credentials"
                         font.pixelSize: 9
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.fillWidth: true
                     }
 
@@ -1098,7 +1098,7 @@ Item {
                             text: "Username"
                             font.pixelSize: 8
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Rectangle {
@@ -1115,7 +1115,7 @@ Item {
                                 anchors.fill: parent
                                 anchors.margins: 8
                                 font.pixelSize: 10
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 color: Theme.fg
                                 text: root.formUsername
                                 onTextChanged: root.formUsername = text
@@ -1133,7 +1133,7 @@ Item {
                             text: "Password"
                             font.pixelSize: 8
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Rectangle {
@@ -1150,7 +1150,7 @@ Item {
                                 anchors.fill: parent
                                 anchors.margins: 8
                                 font.pixelSize: 10
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 color: Theme.fg
                                 echoMode: TextInput.Password
                                 text: root.formPassword
@@ -1172,7 +1172,7 @@ Item {
                         text: "Custom Mount Options (Optional - override defaults)"
                         font.pixelSize: 8
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -1189,7 +1189,7 @@ Item {
                             anchors.fill: parent
                             anchors.margins: 8
                             font.pixelSize: 10
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fg
                             text: root.formOptions
                             onTextChanged: root.formOptions = text
@@ -1218,7 +1218,7 @@ Item {
                             text: "Cancel"
                             font.pixelSize: 10
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler {
@@ -1249,7 +1249,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: (root.formSource !== "" && root.formMountpoint !== "" && savH.hovered) ? Theme.fg : Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler {

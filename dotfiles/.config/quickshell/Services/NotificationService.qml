@@ -16,8 +16,6 @@ QtObject {
         actionsSupported: true
         
         onNotification: (notification) => {
-            console.log("[NotificationReceived] App: " + notification.appName + " | Summary: " + notification.summary)
-            
             var sum = (notification.summary || "").toLowerCase()
             var app = (notification.appName || "").toLowerCase()
             

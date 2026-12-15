@@ -7,338 +7,247 @@ import "../Services"
 
 PanelWindow {
     id: ncWindow
-    
-    // Position at top-right, just below the 44px top bar (identical to ControlCenter)
+
+    readonly property bool isBottom: Theme.barPosition === "bottom"
+    readonly property int barOffset: Theme.barHeight + (Theme.barStyle === "floating" ? Theme.barMargin * 2 : 0) + 8
+
     anchors {
         right: true
-        top: true
+        top: !isBottom
+        bottom: isBottom
     }
     margins {
-        top: 48
-        right: 12
+        top: !isBottom ? barOffset : 0
+        bottom: isBottom ? barOffset : 0
+        right: 10
     }
-    implicitWidth: 360
-    implicitHeight: 520
-    
+    implicitWidth: 370
+    implicitHeight: 540
+
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Top
-    
+    WlrLayershell.namespace: "quickshell-notif"
+
     visible: ShellState.notificationCenterVisible
     color: "transparent"
-    
-    // Close other overlay panel if toggled
+
     onVisibleChanged: {
         if (visible) {
             ShellState.controlCenterVisible = false
+            ShellState.systemMonitorVisible = false
         }
     }
-    
+
+    readonly property var notifList: (NotificationService.server && NotificationService.server.trackedNotifications && NotificationService.server.trackedNotifications.values)
+        ? NotificationService.server.trackedNotifications.values
+        : []
+
     Rectangle {
         anchors.fill: parent
-        color: Theme.bg
-        radius: 12
-        border.color: Theme.red
-        border.width: 1
+        radius: Theme.radius + 2
+        color: Theme.surfaceBg
+        border.color: Theme.accentGlow
+        border.width: Theme.borderWidth
         clip: true
-        
-        // Header Panel
+
         Rectangle {
-            id: header
-            anchors.left: parent.left
-            anchors.right: parent.right
+            visible: Theme.accentLine
             anchors.top: parent.top
-            height: 48
-            color: "transparent"
-            
-            Text {
-                anchors.left: parent.left
-                anchors.leftMargin: 16
-                anchors.verticalCenter: parent.verticalCenter
-                text: "NOTIFICATIONS"
-                font.pixelSize: 13
-                font.bold: true
-                font.family: "Outfit"
-                color: Theme.red
-            }
-            
-            // Clear All Button
-            Rectangle {
-                id: clearAllBtn
-                anchors.right: closeBtn.left
-                anchors.rightMargin: 12
-                anchors.verticalCenter: parent.verticalCenter
-                height: 24
-                width: clearLayout.width + 12
-                radius: 4
-                
-                readonly property bool hasNotifications: (NotificationService.server && NotificationService.server.trackedNotifications && NotificationService.server.trackedNotifications.values) ? (NotificationService.server.trackedNotifications.values.length > 0) : false
-                
-                color: (clearHover.hovered && hasNotifications) ? Theme.redBg : "transparent"
-                border.color: (clearHover.hovered && hasNotifications) ? Theme.red : "transparent"
-                border.width: 1
-                
-                visible: true
-                opacity: hasNotifications ? 1.0 : 0.4
-                
-                Row {
-                    id: clearLayout
-                    anchors.centerIn: parent
-                    spacing: 4
-                    Text { 
-                        text: "󰎟"
-                        font.pixelSize: 11
-                        font.family: "Outfit"
-                        color: clearAllBtn.hasNotifications ? Theme.red : Theme.fgMuted 
-                    }
-                    Text { 
-                        text: "Clear All"
-                        font.pixelSize: 9
-                        font.bold: true
-                        font.family: "Outfit"
-                        color: clearAllBtn.hasNotifications ? Theme.fg : Theme.fgMuted 
-                    }
-                }
-                
-                HoverHandler { id: clearHover }
-                TapHandler {
-                    enabled: clearAllBtn.hasNotifications
-                    onTapped: {
-                        var list = NotificationService.server.trackedNotifications.values
-                        var items = []
-                        for (var i = 0; i < list.length; i++) {
-                            items.push(list[i])
-                        }
-                        for (var j = 0; j < items.length; j++) {
-                            if (items[j]) items[j].dismiss()
-                        }
-                    }
-                }
-            }
-            
-            // Mute All Button
-            Rectangle {
-                id: muteAllBtn
-                anchors.right: clearAllBtn.left
-                anchors.rightMargin: 8
-                anchors.verticalCenter: parent.verticalCenter
-                height: 24
-                width: muteLayout.width + 12
-                radius: 4
-                
-                readonly property bool isMuted: ShellState.dndEnabled
-                
-                color: isMuted ? Theme.redBg : (muteHover.hovered ? Theme.bgSecondary : "transparent")
-                border.color: isMuted ? Theme.red : (muteHover.hovered ? Theme.border : "transparent")
-                border.width: 1
-                
-                Row {
-                    id: muteLayout
-                    anchors.centerIn: parent
-                    spacing: 4
-                    Text { 
-                        text: muteAllBtn.isMuted ? "󰂛" : "󰂚"
-                        font.pixelSize: 11
-                        font.family: "Outfit"
-                        color: muteAllBtn.isMuted ? Theme.red : Theme.fgMuted 
-                    }
-                    Text { 
-                        text: muteAllBtn.isMuted ? "Muted" : "Mute All"
-                        font.pixelSize: 9
-                        font.bold: true
-                        font.family: "Outfit"
-                        color: muteAllBtn.isMuted ? Theme.fg : Theme.fgMuted 
-                    }
-                }
-                
-                HoverHandler { id: muteHover }
-                TapHandler {
-                    onTapped: ShellState.dndEnabled = !ShellState.dndEnabled
-                }
-            }
-            
-            // Close Button
-            Text {
-                id: closeBtn
-                anchors.right: parent.right
-                anchors.rightMargin: 16
-                anchors.verticalCenter: parent.verticalCenter
-                text: "󰅖"
-                font.pixelSize: 16
-                font.family: "Outfit"
-                color: Theme.fgMuted
-                
-                TapHandler {
-                    onTapped: ShellState.notificationCenterVisible = false
-                }
-            }
-            
-            Rectangle {
-                anchors.bottom: parent.bottom
-                anchors.left: parent.left
-                anchors.right: parent.right
-                height: 1
-                color: Theme.border
-            }
-        }
-        
-        // Notification List
-        ListView {
-            id: ncList
-            anchors.top: header.bottom
-            anchors.bottom: parent.bottom
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.margins: 12
-            spacing: 8
-            clip: true
-            
-            model: NotificationService.server.trackedNotifications
-            
-            // Empty state placeholder
-            Text {
-                anchors.centerIn: parent
-                visible: ncList.count === 0
-                
-                text: "󰂛\nNo Notifications"
-                font.pixelSize: 14
-                font.family: "Outfit"
-                color: Theme.fgMuted
-                horizontalAlignment: Text.AlignHCenter
-                lineHeight: 1.5
+            anchors.leftMargin: Theme.radius
+            anchors.rightMargin: Theme.radius
+            height: 2
+            color: Theme.red
+            opacity: 0.85
+        }
+
+        ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: 16
+            spacing: 12
+
+            // Header
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+
+                Text {
+                    text: "NOTIFICATIONS"
+                    font.pixelSize: 11
+                    font.bold: true
+                    font.letterSpacing: 1.4
+                    font.family: Theme.fontFamily
+                    color: Theme.red
+                }
+
+                Rectangle {
+                    implicitHeight: 20
+                    implicitWidth: cLbl.implicitWidth + 12
+                    radius: 5
+                    color: Theme.redBg
+                    Text {
+                        id: cLbl
+                        anchors.centerIn: parent
+                        text: ncWindow.notifList.length.toString()
+                        font.pixelSize: 10
+                        font.bold: true
+                        font.family: Theme.monoFont
+                        color: Theme.red
+                    }
+                }
+
+                Item { Layout.fillWidth: true }
+
+                Rectangle {
+                    implicitHeight: 26
+                    implicitWidth: dndLbl.implicitWidth + 16
+                    radius: 6
+                    color: ShellState.dndEnabled ? Theme.redBg : Theme.alpha(Theme.fg, 0.04)
+                    border.color: ShellState.dndEnabled ? Theme.red : Theme.glassBorder
+                    Text {
+                        id: dndLbl
+                        anchors.centerIn: parent
+                        text: ShellState.dndEnabled ? "󰂛 DND" : "󰂚 DND"
+                        font.pixelSize: 10
+                        font.bold: ShellState.dndEnabled
+                        font.family: Theme.fontFamily
+                        color: ShellState.dndEnabled ? Theme.red : Theme.fgMuted
+                    }
+                    TapHandler { onTapped: ShellState.dndEnabled = !ShellState.dndEnabled }
+                }
+
+                Rectangle {
+                    visible: ncWindow.notifList.length > 0
+                    implicitHeight: 26
+                    implicitWidth: clrLbl.implicitWidth + 16
+                    radius: 6
+                    color: clrHover.hovered ? Theme.redBg : Theme.alpha(Theme.fg, 0.04)
+                    border.color: clrHover.hovered ? Theme.red : Theme.glassBorder
+                    Text {
+                        id: clrLbl
+                        anchors.centerIn: parent
+                        text: "Clear"
+                        font.pixelSize: 10
+                        font.family: Theme.fontFamily
+                        color: clrHover.hovered ? Theme.red : Theme.fgMuted
+                    }
+                    HoverHandler { id: clrHover }
+                    TapHandler {
+                        onTapped: {
+                            var copy = ncWindow.notifList.slice()
+                            for (var i = 0; i < copy.length; i++) copy[i].dismiss()
+                        }
+                    }
+                }
             }
-            
-            delegate: Rectangle {
-                width: ncList.width
-                height: cardLayout.implicitHeight + 16
-                radius: 8
-                color: cardHover.hovered ? Theme.bgSecondary : Theme.bg
-                border.color: cardHover.hovered ? Theme.red : Theme.border
-                border.width: 1
-                
-                Behavior on color { ColorAnimation { duration: 100 } }
-                Behavior on border.color { ColorAnimation { duration: 100 } }
-                
-                HoverHandler { id: cardHover }
-                
-                ColumnLayout {
-                    id: cardLayout
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.top: parent.top
-                    anchors.margins: 8
-                    spacing: 6
-                    
-                    // App title & time row
-                    RowLayout {
-                        Layout.fillWidth: true
-                        spacing: 8
-                        
-                        Text {
-                            text: "󰂚"
-                            font.pixelSize: 12
-                            color: Theme.red
-                            font.family: "Outfit"
-                        }
-                        
-                        Text {
-                            text: (modelData.appName || "Notification").toUpperCase()
-                            font.pixelSize: 9
-                            font.bold: true
-                            font.family: "Outfit"
-                            color: Theme.red
+
+            Rectangle { Layout.fillWidth: true; height: 1; color: Theme.glassBorder }
+
+            // List
+            ListView {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                model: ncWindow.notifList
+                spacing: 8
+                clip: true
+                boundsBehavior: Flickable.StopAtBounds
+
+                delegate: Rectangle {
+                    width: ListView.view.width
+                    implicitHeight: cardCol.implicitHeight + 20
+                    height: implicitHeight
+                    radius: Theme.radiusSmall
+                    color: Theme.alpha(Theme.fg, 0.04)
+                    border.color: Theme.glassBorder
+                    border.width: 1
+
+                    ColumnLayout {
+                        id: cardCol
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.top: parent.top
+                        anchors.margins: 10
+                        spacing: 4
+
+                        RowLayout {
                             Layout.fillWidth: true
-                            elide: Text.ElideRight
-                        }
-                        
-                        // Delete individual notification button
-                        Rectangle {
-                            width: 16
-                            height: 16
-                            radius: 3
-                            color: delHover.hovered ? Theme.redBg : "transparent"
-                            
-                            Text {
-                                anchors.centerIn: parent
-                                text: "󰅖"
-                                font.pixelSize: 10
-                                font.family: "Outfit"
-                                color: delHover.hovered ? Theme.red : Theme.fgMuted
-                            }
-                            
-                            HoverHandler { id: delHover }
-                            TapHandler {
-                                onTapped: {
-                                    modelData.dismiss()
+                            spacing: 8
+
+                            Rectangle {
+                                width: 26; height: 26; radius: 6
+                                color: Theme.redBg
+                                Image {
+                                    id: ico
+                                    anchors.centerIn: parent
+                                    width: 16; height: 16
+                                    source: modelData.appIcon ? Quickshell.iconPath(modelData.appIcon, true) : ""
+                                    visible: source !== "" && status === Image.Ready
+                                }
+                                Text {
+                                    anchors.centerIn: parent
+                                    visible: !ico.visible
+                                    text: "󰂚"
+                                    font.pixelSize: 13
+                                    font.family: Theme.monoFont
+                                    color: Theme.red
                                 }
                             }
+
+                            Text {
+                                text: modelData.appName || "App"
+                                font.pixelSize: 10
+                                font.bold: true
+                                font.family: Theme.fontFamily
+                                color: Theme.red
+                            }
+
+                            Item { Layout.fillWidth: true }
+
+                            Text {
+                                text: "󰅖"
+                                font.pixelSize: 12
+                                font.family: Theme.monoFont
+                                color: Theme.fgMuted
+                                TapHandler { onTapped: modelData.dismiss() }
+                            }
                         }
-                    }
-                    
-                    // Notification Content
-                    ColumnLayout {
-                        Layout.fillWidth: true
-                        spacing: 2
-                        
+
                         Text {
                             text: modelData.summary || ""
                             font.pixelSize: 12
                             font.bold: true
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fg
-                            Layout.fillWidth: true
-                            elide: Text.ElideRight
                             wrapMode: Text.Wrap
+                            Layout.fillWidth: true
                         }
-                        
+
                         Text {
+                            visible: (modelData.body || "") !== ""
                             text: modelData.body || ""
-                            font.pixelSize: 10
-                            font.family: "Outfit"
+                            font.pixelSize: 11
+                            font.family: Theme.fontFamily
                             color: Theme.fgMuted
-                            Layout.fillWidth: true
                             wrapMode: Text.Wrap
-                            maximumLineCount: 3
-                        }
-                    }
-                    
-                    // Action Buttons Row
-                    RowLayout {
-                        Layout.fillWidth: true
-                        spacing: 6
-                        visible: modelData.actions.length > 0
-                        
-                        Repeater {
-                            model: modelData.actions
-                            
-                            delegate: Rectangle {
-                                Layout.preferredHeight: 20
-                                Layout.fillWidth: true
-                                radius: 3
-                                color: btnHover.hovered ? Theme.redBg : Theme.bgTertiary
-                                border.color: btnHover.hovered ? Theme.red : Theme.border
-                                border.width: 1
-                                
-                                Behavior on color { ColorAnimation { duration: 100 } }
-                                
-                                Text {
-                                    anchors.centerIn: parent
-                                    text: modelData.text
-                                    font.pixelSize: 9
-                                    font.bold: true
-                                    font.family: "Outfit"
-                                    color: btnHover.hovered ? Theme.red : Theme.fg
-                                }
-                                
-                                HoverHandler { id: btnHover }
-                                TapHandler {
-                                    onTapped: {
-                                        modelData.invoke()
-                                    }
-                                }
-                            }
+                            maximumLineCount: 4
+                            elide: Text.ElideRight
+                            Layout.fillWidth: true
                         }
                     }
                 }
+            }
+
+            // Empty State
+            ColumnLayout {
+                visible: ncWindow.notifList.length === 0
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                spacing: 6
+                Item { Layout.fillHeight: true }
+                Text { Layout.alignment: Qt.AlignHCenter; text: "󰂚"; font.pixelSize: 32; font.family: Theme.monoFont; color: Theme.fgDark }
+                Text { Layout.alignment: Qt.AlignHCenter; text: "All caught up"; font.pixelSize: 13; font.bold: true; font.family: Theme.fontFamily; color: Theme.fgMuted }
+                Item { Layout.fillHeight: true }
             }
         }
     }

@@ -38,18 +38,25 @@ def get_user_shell(username):
         return os.environ.get("SHELL", "/bin/bash")
 
 def get_installed_shells():
-    shells = []
+    by_name = {}
+    skip = {"nologin", "false", "git-shell", "systemd-home-fallback-shell"}
     if os.path.exists("/etc/shells"):
         with open("/etc/shells", "r") as f:
             for line in f:
                 line = line.strip()
-                if line and not line.startswith("#"):
-                    shells.append(line)
-    # Ensure standard shells are listed if etc/shells is sparse
-    for s in ["/bin/bash", "/bin/zsh", "/bin/fish"]:
-        if os.path.exists(s) and s not in shells:
-            shells.append(s)
-    return sorted(list(set(shells)))
+                if line and not line.startswith("#") and os.path.exists(line):
+                    name = os.path.basename(line)
+                    if name in skip:
+                        continue
+                    # Prefer /usr/bin/* over /bin/* (symlink on Arch)
+                    if name not in by_name or line.startswith("/usr/bin/"):
+                        by_name[name] = line
+    for s in ["/usr/bin/bash", "/usr/bin/zsh", "/usr/bin/fish"]:
+        if os.path.exists(s):
+            name = os.path.basename(s)
+            if name not in by_name:
+                by_name[name] = s
+    return [by_name[k] for k in sorted(by_name.keys())]
 
 def change_user_shell(username, shell_path):
     if not username:

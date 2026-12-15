@@ -236,7 +236,7 @@ Item {
 
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 20
 
             Text {
@@ -244,7 +244,7 @@ Item {
                 font.pixelSize: 14
                 font.bold: true
                 color: Theme.fg
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             // ═══════════════════════════════════════════
@@ -252,7 +252,7 @@ Item {
             // ═══════════════════════════════════════════
             Rectangle {
                 Layout.fillWidth: true
-                height: profileCardCol.implicitHeight + 32
+                implicitHeight: profileCardCol.implicitHeight + 32
                 radius: 12
                 color: Theme.bgTertiary
                 border.color: Theme.border
@@ -292,7 +292,7 @@ Item {
                                 font.pixelSize: 26
                                 font.bold: true
                                 color: Theme.red
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             // 2. Custom Avatar Image
@@ -340,7 +340,7 @@ Item {
                                         font.pixelSize: 8
                                         font.bold: true
                                         color: "white"
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -384,14 +384,14 @@ Item {
                                 font.pixelSize: 18
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: root.username ? ("@" + root.username + "  •  UID " + root.userId) : ""
                                 font.pixelSize: 11
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -427,7 +427,7 @@ Item {
                                     text: "Home Directory"
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
@@ -435,7 +435,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -459,7 +459,7 @@ Item {
                                     text: "Default Shell"
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
@@ -467,7 +467,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -491,7 +491,7 @@ Item {
                                     text: "User ID"
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
@@ -499,7 +499,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -520,12 +520,12 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
                 Layout.fillWidth: true
-                height: groupFlowCol.implicitHeight + 32
+                implicitHeight: groupFlowCol.implicitHeight + 32
                 radius: 10
                 color: Theme.bgTertiary
                 border.color: Theme.border
@@ -545,7 +545,7 @@ Item {
                         font.pixelSize: 11
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Flow {
@@ -556,7 +556,7 @@ Item {
                             model: groupsModel
 
                             delegate: Rectangle {
-                                width: groupPillText.implicitWidth + 18
+                                implicitWidth: groupPillText.implicitWidth + 18
                                 height: 24
                                 radius: 12
                                 color: model.privileged ? Theme.redBg : Theme.bgSecondary
@@ -571,7 +571,7 @@ Item {
                                     font.pixelSize: 10
                                     font.bold: model.privileged
                                     color: model.privileged ? Theme.red : Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -592,7 +592,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
@@ -633,7 +633,7 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
@@ -641,7 +641,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: root.hasWheel ? Theme.green : Theme.red
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         RowLayout {
@@ -658,7 +658,7 @@ Item {
                                 text: root.polkitRunning ? "Polkit authentication agent active" : "No polkit agent detected"
                                 font.pixelSize: 9
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -677,12 +677,12 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
                 Layout.fillWidth: true
-                height: sessionsInnerCol.implicitHeight + 32
+                implicitHeight: sessionsInnerCol.implicitHeight + 32
                 radius: 10
                 color: Theme.bgTertiary
                 border.color: Theme.border
@@ -707,7 +707,7 @@ Item {
                             font.pixelSize: 9
                             font.bold: true
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.preferredWidth: 80
                         }
 
@@ -716,7 +716,7 @@ Item {
                             font.pixelSize: 9
                             font.bold: true
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.preferredWidth: 120
                         }
 
@@ -725,7 +725,7 @@ Item {
                             font.pixelSize: 9
                             font.bold: true
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.preferredWidth: 100
                         }
 
@@ -734,7 +734,7 @@ Item {
                             font.pixelSize: 9
                             font.bold: true
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.fillWidth: true
                         }
 
@@ -768,7 +768,7 @@ Item {
                                     font.pixelSize: 10
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     Layout.preferredWidth: 80
                                 }
 
@@ -776,7 +776,7 @@ Item {
                                     text: model.suser
                                     font.pixelSize: 10
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     Layout.preferredWidth: 120
                                 }
 
@@ -784,13 +784,13 @@ Item {
                                     text: model.seat
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     Layout.preferredWidth: 100
                                 }
 
                                 // State badge
                                 Rectangle {
-                                    width: stateBadgeText.implicitWidth + 14
+                                    implicitWidth: stateBadgeText.implicitWidth + 14
                                     height: 18
                                     radius: 9
                                     color: model.state === "active" ? "#153315" : Theme.bgSecondary
@@ -805,7 +805,7 @@ Item {
                                         font.pixelSize: 9
                                         font.bold: true
                                         color: model.state === "active" ? Theme.green : Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -827,7 +827,7 @@ Item {
                         font.pixelSize: 9
                         font.italic: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -842,12 +842,12 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
                 Layout.fillWidth: true
-                height: shellCol.implicitHeight + 32
+                implicitHeight: shellCol.implicitHeight + 32
                 radius: 10
                 color: Theme.bgTertiary
                 border.color: Theme.border
@@ -866,7 +866,7 @@ Item {
                         text: "Select a shell to set as your default login shell"
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     RowLayout {
@@ -898,7 +898,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: root.defaultShell === "/bin/bash" ? Theme.fg : Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     Layout.alignment: Qt.AlignHCenter
                                 }
 
@@ -941,7 +941,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: parent.parent.isActive ? Theme.fg : Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     Layout.alignment: Qt.AlignHCenter
                                 }
 
@@ -984,7 +984,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: parent.parent.isActive ? Theme.fg : Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     Layout.alignment: Qt.AlignHCenter
                                 }
 
@@ -1017,7 +1017,7 @@ Item {
                             text: "Current shell: " + (root.defaultShell ? root.defaultShell : "detecting...")
                             font.pixelSize: 9
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }

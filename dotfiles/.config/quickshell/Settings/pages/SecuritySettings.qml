@@ -185,7 +185,7 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 20
 
             Text {
@@ -193,7 +193,7 @@ Item {
                 font.pixelSize: 14
                 font.bold: true
                 color: Theme.fg
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             // FIREWALL STATUS CARD
@@ -233,7 +233,7 @@ Item {
                             font.pixelSize: 13
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
@@ -241,14 +241,14 @@ Item {
                             font.pixelSize: 11
                             font.bold: true
                             color: root.ufwActive ? Theme.green : Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                         
                         Text {
                             text: "Controls incoming network sockets to shield system ports."
                             font.pixelSize: 9
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
 
@@ -265,7 +265,7 @@ Item {
                             text: root.ufwActive ? "Turn Off" : "Turn On"
                             font.pixelSize: 11
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {
@@ -287,7 +287,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
                 visible: root.ufwActive
             }
 
@@ -307,7 +307,7 @@ Item {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        Text { text: "Authorized Sockets"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                        Text { text: "Authorized Sockets"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                         Item { Layout.fillWidth: true }
                         // Quick Rule Buttons
                         Rectangle {
@@ -315,7 +315,7 @@ Item {
                             color: Theme.bgSecondary
                             border.color: Theme.border
                             border.width: 1
-                            Text { anchors.centerIn: parent; text: "+ Allow SSH (22)"; font.pixelSize: 9; color: Theme.fg; font.family: "Outfit" }
+                            Text { anchors.centerIn: parent; text: "+ Allow SSH (22)"; font.pixelSize: 9; color: Theme.fg; font.family: Theme.fontFamily }
                             TapHandler { onTapped: root.runAction(["pkexec", "ufw", "allow", "22"]) }
                         }
                         Rectangle {
@@ -323,7 +323,7 @@ Item {
                             color: Theme.bgSecondary
                             border.color: Theme.border
                             border.width: 1
-                            Text { anchors.centerIn: parent; text: "+ Allow Web (80)"; font.pixelSize: 9; color: Theme.fg; font.family: "Outfit" }
+                            Text { anchors.centerIn: parent; text: "+ Allow Web (80)"; font.pixelSize: 9; color: Theme.fg; font.family: Theme.fontFamily }
                             TapHandler { onTapped: root.runAction(["pkexec", "ufw", "allow", "80"]) }
                         }
                     }
@@ -350,11 +350,11 @@ Item {
                                 spacing: 10
 
                                 Text { text: model.action === "ALLOW" ? "󰄲" : "󰂭"; font.pixelSize: 11; color: model.action === "ALLOW" ? Theme.green : Theme.red }
-                                Text { text: "Port/Service: " + model.port; font.pixelSize: 10; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                                Text { text: "Dir: " + model.direction; font.pixelSize: 9; color: Theme.fgMuted; font.family: "Outfit" }
-                                Text { text: "Source: " + model.source; font.pixelSize: 9; color: Theme.fgMuted; font.family: "Outfit" }
+                                Text { text: "Port/Service: " + model.port; font.pixelSize: 10; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                                Text { text: "Dir: " + model.direction; font.pixelSize: 9; color: Theme.fgMuted; font.family: Theme.fontFamily }
+                                Text { text: "Source: " + model.source; font.pixelSize: 9; color: Theme.fgMuted; font.family: Theme.fontFamily }
                                 Item { Layout.fillWidth: true }
-                                Text { text: "✕ Delete"; font.pixelSize: 9; color: Theme.fgMuted; font.family: "Outfit" }
+                                Text { text: "✕ Delete"; font.pixelSize: 9; color: Theme.fgMuted; font.family: Theme.fontFamily }
                                 TapHandler {
                                     onTapped: {
                                         root.runAction(["pkexec", "ufw", "delete", model.num])
@@ -370,7 +370,7 @@ Item {
                         font.pixelSize: 9
                         font.italic: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                 }
             }
@@ -381,7 +381,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
@@ -402,8 +402,8 @@ Item {
                         Text { text: "󰞯"; font.pixelSize: 18; color: Theme.red }
                         ColumnLayout {
                             spacing: 1
-                            Text { text: "Linux Security Modules (LSM)"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                            Text { text: root.activeLSMs; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
+                            Text { text: "Linux Security Modules (LSM)"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                            Text { text: root.activeLSMs; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
                         }
                     }
 
@@ -411,8 +411,8 @@ Item {
                         Layout.fillWidth: true
                         ColumnLayout {
                             spacing: 2
-                            Text { text: "Save Storage (Disable Core Dumps)"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                            Text { text: "Stops writing massive crash dumps to disk to free space"; font.pixelSize: 9; color: Theme.fgMuted; font.family: "Outfit" }
+                            Text { text: "Save Storage (Disable Core Dumps)"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                            Text { text: "Stops writing massive crash dumps to disk to free space"; font.pixelSize: 9; color: Theme.fgMuted; font.family: Theme.fontFamily }
                         }
                         Item { Layout.fillWidth: true }
                         Rectangle {
@@ -445,7 +445,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
@@ -461,7 +461,7 @@ Item {
                     anchors.margins: 14
                     spacing: 10
 
-                    Text { text: "Active Sockets Listeners"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                    Text { text: "Active Sockets Listeners"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
 
                     ListView {
                         id: portsList
@@ -490,10 +490,10 @@ Item {
                                     Text { anchors.centerIn: parent; text: model.type; font.pixelSize: 7; font.bold: true; color: model.type === "TCP" ? "#38bdf8" : "#c084fc" }
                                 }
 
-                                Text { text: "Port " + model.port; font.pixelSize: 10; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                                Text { text: model.service; font.pixelSize: 9; color: Theme.fgMuted; font.family: "Outfit" }
+                                Text { text: "Port " + model.port; font.pixelSize: 10; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                                Text { text: model.service; font.pixelSize: 9; color: Theme.fgMuted; font.family: Theme.fontFamily }
                                 Item { Layout.fillWidth: true }
-                                Text { text: model.addr; font.pixelSize: 8; color: Theme.fgDark; font.family: "Outfit" }
+                                Text { text: model.addr; font.pixelSize: 8; color: Theme.fgDark; font.family: Theme.fontFamily }
                             }
                         }
                     }

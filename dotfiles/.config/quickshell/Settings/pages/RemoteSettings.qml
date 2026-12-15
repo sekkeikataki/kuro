@@ -203,7 +203,7 @@ Item {
             width: parent.width - 24
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
             // Header Row
@@ -219,14 +219,14 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: "Manage secure terminal shell access, configure listener ports, and toggle graphical screen sharing options."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -266,7 +266,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -293,13 +293,13 @@ Item {
                     font.pixelSize: 10
                     font.bold: true
                     color: Theme.fgDark
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                     font.letterSpacing: 1
                 }
 
                 Rectangle {
                     Layout.fillWidth: true
-                    height: sshCardCol.implicitHeight + 32
+                    implicitHeight: sshCardCol.implicitHeight + 32
                     radius: 12
                     color: Theme.bgSecondary
                     border.color: Theme.border
@@ -346,12 +346,12 @@ Item {
                                         font.pixelSize: 12
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     // Active Status Badge
                                     Rectangle {
-                                        width: sshActiveText.implicitWidth + 14
+                                        implicitWidth: sshActiveText.implicitWidth + 14
                                         height: 18
                                         radius: 9
                                         color: root.sshServiceActive ? Qt.rgba(0.1, 0.8, 0.1, 0.12) : Theme.bgTertiary
@@ -397,7 +397,7 @@ Item {
                                                 font.pixelSize: 8
                                                 font.bold: true
                                                 color: root.sshServiceActive ? Theme.green : Theme.fgMuted
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                         }
@@ -407,7 +407,7 @@ Item {
                                     // Boot Enabled Badge
                                     Rectangle {
                                         visible: root.sshServiceEnabled
-                                        width: bootText.implicitWidth + 10
+                                        implicitWidth: bootText.implicitWidth + 10
                                         height: 18
                                         radius: 4
                                         color: Qt.rgba(Theme.red.r, Theme.red.g, Theme.red.b, 0.08)
@@ -422,7 +422,7 @@ Item {
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: Theme.red
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -433,7 +433,7 @@ Item {
                                     text: "Provides encrypted communication sessions over non-secure networks."
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -497,7 +497,7 @@ Item {
                                         font.pixelSize: 11
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -543,7 +543,7 @@ Item {
                                         font.pixelSize: 11
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -559,7 +559,7 @@ Item {
                                     text: "Listener Port"
                                     font.pixelSize: 9
                                     color: Theme.fgDark
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     font.bold: true
                                 }
 
@@ -582,7 +582,7 @@ Item {
                                             text: root.sshPort.toString()
                                             font.pixelSize: 12
                                             color: Theme.fg
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                             verticalAlignment: TextInput.AlignVCenter
                                             horizontalAlignment: TextInput.AlignHCenter
                                             onTextChanged: {
@@ -607,7 +607,7 @@ Item {
                                         text: "Default port is 22. High ports are recommended to prevent scan attacks."
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         Layout.fillWidth: true
                                         wrapMode: Text.WordWrap
                                     }
@@ -634,7 +634,7 @@ Item {
                                 font.pixelSize: 9
                                 font.bold: true
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 font.letterSpacing: 0.5
                             }
 
@@ -664,14 +664,14 @@ Item {
                                                 font.pixelSize: 11
                                                 font.bold: true
                                                 color: Theme.fg
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                             Text {
                                                 text: "Allow connecting using system user passwords."
                                                 font.pixelSize: 8
                                                 color: Theme.fgMuted
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                         }
@@ -733,14 +733,14 @@ Item {
                                                 font.pixelSize: 11
                                                 font.bold: true
                                                 color: Theme.fg
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                             Text {
                                                 text: "Allow highly secure cryptographic key file entry."
                                                 font.pixelSize: 8
                                                 color: Theme.fgMuted
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                         }
@@ -813,7 +813,7 @@ Item {
                                         text: "You have unsaved changes. Apply them to update the SSH Daemon override configs."
                                         font.pixelSize: 9
                                         color: Theme.yellow
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         Layout.fillWidth: true
                                     }
 
@@ -845,7 +845,7 @@ Item {
                                         font.pixelSize: 10
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -878,7 +878,7 @@ Item {
                     font.pixelSize: 10
                     font.bold: true
                     color: Theme.fgDark
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                     font.letterSpacing: 1
                 }
 
@@ -930,14 +930,14 @@ Item {
                                         font.pixelSize: 11
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
                                         text: "WayVNC protocol on port 5900"
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -948,7 +948,7 @@ Item {
                                 text: "Allows clients to view and control the active Wayland graphical desktop environment."
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
                                 Layout.fillHeight: true
@@ -1004,7 +1004,7 @@ Item {
                                         text: "Share Screen"
                                         font.pixelSize: 10
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -1049,7 +1049,7 @@ Item {
                                         text: "Boot"
                                         font.pixelSize: 10
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -1104,14 +1104,14 @@ Item {
                                         font.pixelSize: 11
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
                                         text: "Plasma KRDP Protocol on port 3389"
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -1122,7 +1122,7 @@ Item {
                                 text: "Provides secure graphical desktop access utilizing native Remote Desktop Protocol (RDP) modules."
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
                                 Layout.fillHeight: true
@@ -1178,7 +1178,7 @@ Item {
                                         text: "Share Screen"
                                         font.pixelSize: 10
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -1223,7 +1223,7 @@ Item {
                                         text: "Boot"
                                         font.pixelSize: 10
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -1248,7 +1248,7 @@ Item {
                     font.pixelSize: 10
                     font.bold: true
                     color: Theme.fgDark
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                     font.letterSpacing: 1
                 }
 
@@ -1265,7 +1265,7 @@ Item {
                         font.pixelSize: 8
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.preferredWidth: 80
                     }
 
@@ -1274,7 +1274,7 @@ Item {
                         font.pixelSize: 8
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.fillWidth: true
                     }
 
@@ -1283,7 +1283,7 @@ Item {
                         font.pixelSize: 8
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.preferredWidth: 150
                     }
 
@@ -1292,7 +1292,7 @@ Item {
                         font.pixelSize: 8
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.preferredWidth: 100
                         horizontalAlignment: Text.AlignRight
                     }
@@ -1349,7 +1349,7 @@ Item {
                                         font.pixelSize: 9
                                         font.bold: true
                                         color: model.protocol === "SSH" ? Theme.red : Theme.green
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -1366,14 +1366,14 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
                                     text: "Logged in: " + model.login_time
                                     font.pixelSize: 8
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -1383,7 +1383,7 @@ Item {
                                 text: model.ip
                                 font.pixelSize: 10
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.preferredWidth: 150
                             }
 
@@ -1402,7 +1402,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -1440,7 +1440,7 @@ Item {
                             font.pixelSize: 11
                             font.bold: true
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
@@ -1448,7 +1448,7 @@ Item {
                             text: "Remote SSH clients or graphic screen sharing connections will show here."
                             font.pixelSize: 9
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -1497,7 +1497,7 @@ Item {
                 font.pixelSize: 10
                 font.bold: true
                 color: Theme.fg
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
                 Layout.fillWidth: true
                 elide: Text.ElideRight
             }
@@ -1506,7 +1506,7 @@ Item {
                 text: "✕"
                 font.pixelSize: 10
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
 
                 TapHandler {
                     onTapped: root.showStatusToast = false
@@ -1568,7 +1568,7 @@ Item {
                 font.pixelSize: 11
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
         }

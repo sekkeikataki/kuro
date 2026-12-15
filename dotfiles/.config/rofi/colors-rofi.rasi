@@ -1,6 +1,9 @@
 * {
-    background:     #0a0a0a;
-    background-alt: #1a1a1a;
-    foreground:     #dddddd;
-    accent:         #ff3333;
+    background:     #0a0a0ce6;
+    background-alt: #1a1a20f0;
+    foreground:     #f4f4f6ff;
+    accent:         #ff3333ff;
+    selected:       #ff3333cc;
+    active:         #98c379ff;
+    urgent:         #ff3333ff;
 }

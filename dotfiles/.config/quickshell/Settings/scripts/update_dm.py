@@ -189,6 +189,8 @@ def read_autologin(active_dm):
                             user = u_match.group(1).strip().strip('"').strip("'")
                         if s_match:
                             session = s_match.group(1).strip().strip('"').strip("'")
+                            if session.endswith(".desktop"):
+                                session = session[:-8]
             except Exception:
                 pass
         if user:
@@ -328,7 +330,7 @@ def update_autologin(active_dm, enabled, user, session):
             
         cp.set("Autologin", "User", user)
         if session:
-            cp.set("Autologin", "Session", session)
+            cp.set("Autologin", "Session", session if session.endswith(".desktop") else session + ".desktop")
         cp.set("Autologin", "Relogin", "false")
         
         try:

@@ -5,17 +5,18 @@ Item {
     id: root
     
     required property Flickable target
+    property Item anchorItem: target
     property real topMargin: 0
     property real bottomMargin: 0
     property real rightMargin: 0
-    
+
     visible: target.contentHeight > target.height
     width: 6
-    anchors.right: target.right
+    anchors.right: anchorItem.right
     anchors.rightMargin: rightMargin
-    anchors.top: target.top
+    anchors.top: anchorItem.top
     anchors.topMargin: topMargin
-    anchors.bottom: target.bottom
+    anchors.bottom: anchorItem.bottom
     anchors.bottomMargin: bottomMargin
     z: 10
 

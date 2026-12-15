@@ -232,7 +232,7 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 20
 
             // ── Title Row with Notification Count Badge ──
@@ -245,7 +245,7 @@ Item {
                     font.pixelSize: 14
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 // Count badge
@@ -265,7 +265,7 @@ Item {
                         font.pixelSize: 10
                         font.bold: true
                         color: Theme.red
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                 }
 
@@ -275,7 +275,7 @@ Item {
                 Rectangle {
                     visible: root.dndEnabled
                     height: 22
-                    width: dndPillRow.implicitWidth + 14
+                    implicitWidth: dndPillRow.implicitWidth + 14
                     radius: 11
                     color: Theme.redBg
                     border.color: Theme.red
@@ -285,8 +285,8 @@ Item {
                         id: dndPillRow
                         anchors.centerIn: parent
                         spacing: 4
-                        Text { text: "󰂛"; font.pixelSize: 11; color: Theme.red; font.family: "Outfit" }
-                        Text { text: "DND Active"; font.pixelSize: 9; font.bold: true; color: Theme.red; font.family: "Outfit" }
+                        Text { text: "󰂛"; font.pixelSize: 11; color: Theme.red; font.family: Theme.fontFamily }
+                        Text { text: "DND Active"; font.pixelSize: 9; font.bold: true; color: Theme.red; font.family: Theme.fontFamily }
                     }
                 }
             }
@@ -297,7 +297,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             // Do Not Disturb Toggle
@@ -330,7 +330,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Item { Layout.fillWidth: true }
@@ -349,7 +349,7 @@ Item {
                         text: "󰑐"
                         font.pixelSize: 14
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     HoverHandler { id: refreshHover }
@@ -366,7 +366,7 @@ Item {
                 // Clear All Button
                 Rectangle {
                     height: 26
-                    width: clearRow.implicitWidth + 16
+                    implicitWidth: clearRow.implicitWidth + 16
                     radius: 6
                     color: clearAllHover.hovered ? Theme.redBg : Theme.bgTertiary
                     border.color: clearAllHover.hovered ? Theme.red : Theme.border
@@ -378,8 +378,8 @@ Item {
                         anchors.centerIn: parent
                         spacing: 4
 
-                        Text { text: "󰎟"; font.pixelSize: 11; color: clearAllHover.hovered ? Theme.red : Theme.fgMuted; font.family: "Outfit" }
-                        Text { text: "Clear All"; font.pixelSize: 10; font.bold: true; color: clearAllHover.hovered ? Theme.fg : Theme.fgMuted; font.family: "Outfit" }
+                        Text { text: "󰎟"; font.pixelSize: 11; color: clearAllHover.hovered ? Theme.red : Theme.fgMuted; font.family: Theme.fontFamily }
+                        Text { text: "Clear All"; font.pixelSize: 10; font.bold: true; color: clearAllHover.hovered ? Theme.fg : Theme.fgMuted; font.family: Theme.fontFamily }
                     }
 
                     HoverHandler { id: clearAllHover }
@@ -397,7 +397,7 @@ Item {
 
                 delegate: Rectangle {
                     Layout.fillWidth: true
-                    height: nativeCardCol.implicitHeight + 20
+                    implicitHeight: nativeCardCol.implicitHeight + 20
                     radius: 10
                     color: nativeCardHover.hovered ? Theme.bgSecondary : Theme.bgTertiary
                     border.color: nativeCardHover.hovered ? Theme.red : Theme.border
@@ -431,7 +431,7 @@ Item {
                                     text: "󰂚"
                                     font.pixelSize: 14
                                     color: Theme.red
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
                             }
 
@@ -440,7 +440,7 @@ Item {
                                 font.pixelSize: 9
                                 font.bold: true
                                 color: Theme.red
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.fillWidth: true
                                 elide: Text.ElideRight
                             }
@@ -459,7 +459,7 @@ Item {
                                     text: "󰅖"
                                     font.pixelSize: 11
                                     color: nativeDelHover.hovered ? Theme.red : Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 HoverHandler { id: nativeDelHover }
@@ -474,7 +474,7 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.fillWidth: true
                             elide: Text.ElideRight
                             wrapMode: Text.Wrap
@@ -485,7 +485,7 @@ Item {
                             text: modelData.body || ""
                             font.pixelSize: 10
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.fillWidth: true
                             wrapMode: Text.Wrap
                             maximumLineCount: 3
@@ -502,7 +502,7 @@ Item {
 
                 delegate: Rectangle {
                     Layout.fillWidth: true
-                    height: makoCardCol.implicitHeight + 20
+                    implicitHeight: makoCardCol.implicitHeight + 20
                     radius: 10
                     color: makoCardHover.hovered ? Theme.bgSecondary : Theme.bgTertiary
                     border.color: makoCardHover.hovered ? Theme.red : Theme.border
@@ -536,7 +536,7 @@ Item {
                                     text: "󰂚"
                                     font.pixelSize: 14
                                     color: Theme.red
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
                             }
 
@@ -549,7 +549,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: Theme.red
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
@@ -558,7 +558,7 @@ Item {
                                     text: model.timestamp
                                     font.pixelSize: 8
                                     color: Theme.fgDark
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     visible: model.timestamp !== ""
                                 }
                             }
@@ -577,7 +577,7 @@ Item {
                                     text: "󰅖"
                                     font.pixelSize: 11
                                     color: makoDelHover.hovered ? Theme.red : Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 HoverHandler { id: makoDelHover }
@@ -592,7 +592,7 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.fillWidth: true
                             elide: Text.ElideRight
                             wrapMode: Text.Wrap
@@ -603,7 +603,7 @@ Item {
                             text: model.body
                             font.pixelSize: 10
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.fillWidth: true
                             wrapMode: Text.Wrap
                             maximumLineCount: 3
@@ -632,7 +632,7 @@ Item {
                         text: "󰂛"
                         font.pixelSize: 28
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.alignment: Qt.AlignHCenter
                     }
                     Text {
@@ -640,14 +640,14 @@ Item {
                         font.pixelSize: 12
                         font.bold: true
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.alignment: Qt.AlignHCenter
                     }
                     Text {
                         text: "You're all caught up"
                         font.pixelSize: 10
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.alignment: Qt.AlignHCenter
                     }
                 }
@@ -678,7 +678,7 @@ Item {
                             text: "󰀦"
                             font.pixelSize: 20
                             color: Theme.yellow
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
 
@@ -690,19 +690,19 @@ Item {
                             font.pixelSize: 11
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                         Text {
                             text: "Install mako for notification management."
                             font.pixelSize: 10
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                         Text {
                             text: "pacman -S mako"
                             font.pixelSize: 9
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
                 }
@@ -716,12 +716,12 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
                 Layout.fillWidth: true
-                height: daemonInfoCol.implicitHeight + 24
+                implicitHeight: daemonInfoCol.implicitHeight + 24
                 radius: 10
                 color: Theme.bgTertiary
                 border.color: Theme.border
@@ -751,7 +751,7 @@ Item {
                             text: "Quickshell Notification Server"
                             font.pixelSize: 11
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.fillWidth: true
                         }
 
@@ -760,7 +760,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: root.nativeServerAvailable ? Theme.green : Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
 
@@ -780,7 +780,7 @@ Item {
                             text: "mako (makoctl)"
                             font.pixelSize: 11
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.fillWidth: true
                         }
 
@@ -789,7 +789,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: root.makoAvailable ? Theme.green : Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
 
@@ -802,14 +802,14 @@ Item {
                             text: "󰈔"
                             font.pixelSize: 12
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
                             text: "DND config: ~/.config/quickshell/dnd_enabled"
                             font.pixelSize: 9
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.fillWidth: true
                         }
                     }
@@ -823,14 +823,14 @@ Item {
                             text: "󰈔"
                             font.pixelSize: 12
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
                             text: "Sound config: ~/.config/quickshell/notif_config.json"
                             font.pixelSize: 9
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.fillWidth: true
                         }
                     }

@@ -180,7 +180,7 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 20
 
             // Title row with badge
@@ -192,13 +192,13 @@ Item {
                     font.pixelSize: 14
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 // Update count badge
                 Rectangle {
                     visible: root.totalCount > 0
-                    width: badgeText.implicitWidth + 14
+                    implicitWidth: badgeText.implicitWidth + 14
                     height: 20
                     radius: 10
                     color: Theme.redBg
@@ -212,7 +212,7 @@ Item {
                         font.pixelSize: 10
                         font.bold: true
                         color: Theme.red
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                 }
 
@@ -223,7 +223,7 @@ Item {
                     font.pixelSize: 10
                     font.italic: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
             }
 
@@ -264,13 +264,13 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                         Text {
                             text: root.lastCheckTime
                             font.pixelSize: 11
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
 
@@ -289,7 +289,7 @@ Item {
                             text: root.checking ? "  Checking..." : "  Check Now"
                             font.pixelSize: 11
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         MouseArea {
@@ -335,13 +335,13 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.yellow
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                         Text {
                             text: "Install pacman-contrib:  sudo pacman -S pacman-contrib"
                             font.pixelSize: 10
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
                 }
@@ -372,7 +372,7 @@ Item {
                         font.pixelSize: 13
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                 }
 
@@ -413,7 +413,7 @@ Item {
                         font.pixelSize: 13
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
@@ -421,7 +421,7 @@ Item {
                         text: "All packages are at their latest versions"
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                 }
             }
@@ -432,7 +432,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
                 visible: pacmanModel.count > 0
             }
 
@@ -478,12 +478,12 @@ Item {
                                         font.pixelSize: 12
                                         font.bold: true
                                         color: model.critical ? Theme.red : Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Rectangle {
                                         visible: model.critical
-                                        width: critLabel.implicitWidth + 8
+                                        implicitWidth: critLabel.implicitWidth + 8
                                         height: 14
                                         radius: 3
                                         color: Theme.redBg
@@ -495,7 +495,7 @@ Item {
                                             font.pixelSize: 7
                                             font.bold: true
                                             color: Theme.red
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
                                     }
                                 }
@@ -507,19 +507,19 @@ Item {
                                         text: model.oldVersion
                                         font.pixelSize: 10
                                         color: Theme.fgDark
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
                                     Text {
                                         text: "→"
                                         font.pixelSize: 10
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
                                     Text {
                                         text: model.newVersion
                                         font.pixelSize: 10
                                         color: Theme.green
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
                                 }
                             }
@@ -534,7 +534,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
                 visible: aurModel.count > 0
             }
 
@@ -572,7 +572,7 @@ Item {
                                     font.pixelSize: 7
                                     font.bold: true
                                     color: "#38bdf8"
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
                             }
 
@@ -585,7 +585,7 @@ Item {
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 RowLayout {
@@ -595,19 +595,19 @@ Item {
                                         text: model.oldVersion
                                         font.pixelSize: 10
                                         color: Theme.fgDark
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
                                     Text {
                                         text: "→"
                                         font.pixelSize: 10
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
                                     Text {
                                         text: model.newVersion
                                         font.pixelSize: 10
                                         color: "#38bdf8"
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
                                 }
                             }

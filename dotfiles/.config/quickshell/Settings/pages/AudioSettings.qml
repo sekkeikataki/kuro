@@ -462,7 +462,7 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
             // HEADER TITLE PANEL
@@ -481,7 +481,7 @@ Item {
                         text: "󰕾"
                         font.pixelSize: 20
                         color: Theme.red
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                 }
                 
@@ -489,11 +489,11 @@ Item {
                     spacing: 2
                     Text {
                         text: "Advanced Audio Control Center"
-                        font.pixelSize: 18; font.bold: true; color: Theme.fg; font.family: "Outfit"
+                        font.pixelSize: 18; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily
                     }
                     Text {
                         text: "Configure physical audio interfaces, balance individual stream volumes, and tune system effects processing"
-                        font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit"
+                        font.pixelSize: 11; color: Theme.fgMuted; font.family: Theme.fontFamily
                     }
                 }
             }
@@ -523,7 +523,7 @@ Item {
                             Text {
                                 anchors.centerIn: parent
                                 text: root.isMuted ? "󰝟" : "󰕾"
-                                font.pixelSize: 18; color: root.isMuted ? Theme.fgDark : Theme.red; font.family: "Outfit"
+                                font.pixelSize: 18; color: root.isMuted ? Theme.fgDark : Theme.red; font.family: Theme.fontFamily
                             }
                             
                             TapHandler { onTapped: root.toggleOutputMute() }
@@ -533,9 +533,9 @@ Item {
                             Layout.fillWidth: true; spacing: 6
                             
                             RowLayout {
-                                Text { text: "Main Speaker / Output"; font.pixelSize: 11; font.bold: true; color: Theme.fgMuted; font.family: "Outfit" }
+                                Text { text: "Main Speaker / Output"; font.pixelSize: 11; font.bold: true; color: Theme.fgMuted; font.family: Theme.fontFamily }
                                 Item { Layout.fillWidth: true }
-                                Text { text: root.mainVolume + "%"; font.pixelSize: 12; color: Theme.fg; font.family: "Outfit"; font.bold: true }
+                                Text { text: root.mainVolume + "%"; font.pixelSize: 12; color: Theme.fg; font.family: Theme.fontFamily; font.bold: true }
                             }
                             
                             Rectangle {
@@ -585,7 +585,7 @@ Item {
                             Text {
                                 anchors.centerIn: parent
                                 text: root.inputMuted ? "󰍬" : "󰍮"
-                                font.pixelSize: 18; color: root.inputMuted ? Theme.fgDark : Theme.red; font.family: "Outfit"
+                                font.pixelSize: 18; color: root.inputMuted ? Theme.fgDark : Theme.red; font.family: Theme.fontFamily
                             }
                             
                             TapHandler { onTapped: root.toggleInputMute() }
@@ -595,9 +595,9 @@ Item {
                             Layout.fillWidth: true; spacing: 6
                             
                             RowLayout {
-                                Text { text: "Microphone / Input"; font.pixelSize: 11; font.bold: true; color: Theme.fgMuted; font.family: "Outfit" }
+                                Text { text: "Microphone / Input"; font.pixelSize: 11; font.bold: true; color: Theme.fgMuted; font.family: Theme.fontFamily }
                                 Item { Layout.fillWidth: true }
-                                Text { text: root.inputVolume + "%"; font.pixelSize: 12; color: Theme.fg; font.family: "Outfit"; font.bold: true }
+                                Text { text: root.inputVolume + "%"; font.pixelSize: 12; color: Theme.fg; font.family: Theme.fontFamily; font.bold: true }
                             }
                             
                             Rectangle {
@@ -650,7 +650,7 @@ Item {
                             text: "󰓃"
                             font.pixelSize: 18
                             color: root.easyEffectsRunning ? (root.easyEffectsBypass ? Theme.fgMuted : Theme.red) : Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
                     
@@ -660,7 +660,7 @@ Item {
                             spacing: 8
                             Text {
                                 text: "EasyEffects Engine Status"
-                                font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit"
+                                font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily
                             }
                             Rectangle {
                                 width: 8; height: 8; radius: 4
@@ -668,12 +668,12 @@ Item {
                             }
                             Text {
                                 text: root.easyEffectsRunning ? (root.easyEffectsBypass ? "BYPASSED" : "ACTIVE") : "OFFLINE"
-                                font.pixelSize: 8; font.bold: true; color: root.easyEffectsRunning ? (root.easyEffectsBypass ? Theme.yellow : Theme.green) : Theme.fgDark; font.family: "Outfit"
+                                font.pixelSize: 8; font.bold: true; color: root.easyEffectsRunning ? (root.easyEffectsBypass ? Theme.yellow : Theme.green) : Theme.fgDark; font.family: Theme.fontFamily
                             }
                         }
                         Text {
                             text: root.easyEffectsRunning ? "Loaded DSP Preset: " + root.easyEffectsPreset : "Background system sound processing service is offline."
-                            font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit"
+                            font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily
                         }
                     }
                     
@@ -692,7 +692,7 @@ Item {
                         Text {
                             anchors.centerIn: parent
                             text: root.easyEffectsBypass ? "Enable Sound DSP" : "Bypass Effects"
-                            font.pixelSize: 10; font.bold: true; color: btnHover.hovered ? Theme.red : Theme.fg; font.family: "Outfit"
+                            font.pixelSize: 10; font.bold: true; color: btnHover.hovered ? Theme.red : Theme.fg; font.family: Theme.fontFamily
                         }
                         
                         HoverHandler { id: btnHover }
@@ -713,7 +713,7 @@ Item {
                         Text {
                             anchors.centerIn: parent
                             text: "Launch Daemon"
-                            font.pixelSize: 10; font.bold: true; color: startHover.hovered ? Theme.red : Theme.fg; font.family: "Outfit"
+                            font.pixelSize: 10; font.bold: true; color: startHover.hovered ? Theme.red : Theme.fg; font.family: Theme.fontFamily
                         }
                         
                         HoverHandler { id: startHover }
@@ -736,7 +736,7 @@ Item {
                     
                     Text {
                         text: "Output Destinations (Sinks)"
-                        font.pixelSize: 11; font.bold: true; color: Theme.fgMuted; font.family: "Outfit"; font.letterSpacing: 0.5
+                        font.pixelSize: 11; font.bold: true; color: Theme.fgMuted; font.family: Theme.fontFamily; font.letterSpacing: 0.5
                     }
                     
                     ColumnLayout {
@@ -780,11 +780,11 @@ Item {
                                         Layout.fillWidth: true
                                         Text {
                                             text: model.description || "Output Sink"
-                                            font.pixelSize: 11; font.bold: isSelected; color: Theme.fg; font.family: "Outfit"; elide: Text.ElideRight
+                                            font.pixelSize: 11; font.bold: isSelected; color: Theme.fg; font.family: Theme.fontFamily; elide: Text.ElideRight
                                         }
                                         Text {
                                             text: model.name
-                                            font.pixelSize: 8; color: Theme.fgDark; font.family: "Outfit"; elide: Text.ElideRight
+                                            font.pixelSize: 8; color: Theme.fgDark; font.family: Theme.fontFamily; elide: Text.ElideRight
                                         }
                                     }
                                 }
@@ -805,7 +805,7 @@ Item {
                     
                     Text {
                         text: "Input Sources (Microphones)"
-                        font.pixelSize: 11; font.bold: true; color: Theme.fgMuted; font.family: "Outfit"; font.letterSpacing: 0.5
+                        font.pixelSize: 11; font.bold: true; color: Theme.fgMuted; font.family: Theme.fontFamily; font.letterSpacing: 0.5
                     }
                     
                     ColumnLayout {
@@ -849,11 +849,11 @@ Item {
                                         Layout.fillWidth: true
                                         Text {
                                             text: model.description || "Input Source"
-                                            font.pixelSize: 11; font.bold: isSelected; color: Theme.fg; font.family: "Outfit"; elide: Text.ElideRight
+                                            font.pixelSize: 11; font.bold: isSelected; color: Theme.fg; font.family: Theme.fontFamily; elide: Text.ElideRight
                                         }
                                         Text {
                                             text: model.name
-                                            font.pixelSize: 8; color: Theme.fgDark; font.family: "Outfit"; elide: Text.ElideRight
+                                            font.pixelSize: 8; color: Theme.fgDark; font.family: Theme.fontFamily; elide: Text.ElideRight
                                         }
                                     }
                                 }
@@ -874,7 +874,7 @@ Item {
                 
                 Text {
                     text: "5-Band Graphic Equalizer"
-                    font.pixelSize: 11; font.bold: true; color: Theme.fgMuted; font.family: "Outfit"; font.letterSpacing: 0.5
+                    font.pixelSize: 11; font.bold: true; color: Theme.fgMuted; font.family: Theme.fontFamily; font.letterSpacing: 0.5
                 }
                 
                 Rectangle {
@@ -905,7 +905,7 @@ Item {
                                     Text {
                                         anchors.centerIn: parent
                                         text: modelData.toUpperCase()
-                                        font.pixelSize: 9; font.bold: true; font.family: "Outfit"
+                                        font.pixelSize: 9; font.bold: true; font.family: Theme.fontFamily
                                         color: isActive ? Theme.bg : Theme.fgMuted
                                     }
                                     
@@ -935,7 +935,7 @@ Item {
                                         Text {
                                             Layout.alignment: Qt.AlignHCenter
                                             text: (dbValue >= 0 ? "+" : "") + dbValue + " dB"
-                                            font.pixelSize: 8; color: dbValue !== 0 ? Theme.red : Theme.fgDark; font.bold: dbValue !== 0; font.family: "Outfit"
+                                            font.pixelSize: 8; color: dbValue !== 0 ? Theme.red : Theme.fgDark; font.bold: dbValue !== 0; font.family: Theme.fontFamily
                                         }
                                         
                                         Rectangle {
@@ -980,7 +980,7 @@ Item {
                                         
                                         Text {
                                             Layout.alignment: Qt.AlignHCenter
-                                            text: modelData; font.pixelSize: 9; color: Theme.fg; font.family: "Outfit"; font.bold: true
+                                            text: modelData; font.pixelSize: 9; color: Theme.fg; font.family: Theme.fontFamily; font.bold: true
                                         }
                                     }
                                 }
@@ -996,7 +996,7 @@ Item {
                 
                 Text {
                     text: "Application Volume Mixer"
-                    font.pixelSize: 11; font.bold: true; color: Theme.fgMuted; font.family: "Outfit"; font.letterSpacing: 0.5
+                    font.pixelSize: 11; font.bold: true; color: Theme.fgMuted; font.family: Theme.fontFamily; font.letterSpacing: 0.5
                 }
                 
                 ColumnLayout {
@@ -1011,7 +1011,7 @@ Item {
                         Text {
                             anchors.centerIn: parent
                             text: "No active application audio streams playing"
-                            font.pixelSize: 11; font.italic: true; color: Theme.fgDark; font.family: "Outfit"
+                            font.pixelSize: 11; font.italic: true; color: Theme.fgDark; font.family: Theme.fontFamily
                         }
                     }
                     
@@ -1039,7 +1039,7 @@ Item {
                                         text: model.icon || "󰓃"
                                         font.pixelSize: 18
                                         color: appMuted ? Theme.fgDark : Theme.red
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
                                 }
                                 
@@ -1053,7 +1053,7 @@ Item {
                                     Text {
                                         anchors.centerIn: parent
                                         text: appMuted ? "󰝟" : "󰕾"
-                                        font.pixelSize: 12; color: appMuted ? Theme.fgDark : Theme.red; font.family: "Outfit"
+                                        font.pixelSize: 12; color: appMuted ? Theme.fgDark : Theme.red; font.family: Theme.fontFamily
                                     }
                                     
                                     TapHandler {
@@ -1067,11 +1067,11 @@ Item {
                                     RowLayout {
                                         Text {
                                             text: model.app || "Application Stream"
-                                            font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit"; elide: Text.ElideRight; Layout.fillWidth: true
+                                            font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily; elide: Text.ElideRight; Layout.fillWidth: true
                                         }
                                         Text {
                                             text: model.volume + "%"
-                                            font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: "Outfit"
+                                            font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: Theme.fontFamily
                                         }
                                     }
                                     

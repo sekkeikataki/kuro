@@ -336,7 +336,7 @@ Item {
             width: parent.width - 24
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
             // Header Section
@@ -351,14 +351,14 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: "Monitor system health, check backup engines, and manage restore snapshots."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -381,7 +381,7 @@ Item {
                         text: "Refresh"
                         font.pixelSize: 11
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     HoverHandler {
@@ -418,7 +418,7 @@ Item {
                             font.pixelSize: 13
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Item {
@@ -429,7 +429,7 @@ Item {
                             text: "Total: " + root.formatBytes(root.diskTotal)
                             font.pixelSize: 11
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -506,7 +506,7 @@ Item {
                                 text: "System Backups: " + root.formatBytes(root.diskBackup)
                                 font.pixelSize: 10
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -526,7 +526,7 @@ Item {
                                 text: "Other Data: " + root.formatBytes(root.diskOther)
                                 font.pixelSize: 10
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -552,7 +552,7 @@ Item {
                                 text: "Free Space: " + root.formatBytes(root.diskFree)
                                 font.pixelSize: 10
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -573,7 +573,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 RowLayout {
@@ -602,7 +602,7 @@ Item {
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Item {
@@ -621,7 +621,7 @@ Item {
                                 text: "System Snapshots"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
@@ -629,7 +629,7 @@ Item {
                                 font.pixelSize: 10
                                 font.bold: true
                                 color: root.hasTimeshift ? Theme.green : Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -658,7 +658,7 @@ Item {
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Item {
@@ -677,7 +677,7 @@ Item {
                                 text: "Deduplicated Backup"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
@@ -685,7 +685,7 @@ Item {
                                 font.pixelSize: 10
                                 font.bold: true
                                 color: root.hasRestic ? Theme.green : Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -714,7 +714,7 @@ Item {
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Item {
@@ -733,7 +733,7 @@ Item {
                                 text: "Deduplicating Archiver"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
@@ -741,7 +741,7 @@ Item {
                                 font.pixelSize: 10
                                 font.bold: true
                                 color: root.hasBorg ? Theme.green : Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -770,7 +770,7 @@ Item {
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Item {
@@ -789,7 +789,7 @@ Item {
                                 text: "File Sync Service"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
@@ -797,7 +797,7 @@ Item {
                                 font.pixelSize: 10
                                 font.bold: true
                                 color: root.hasRsync ? Theme.green : Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -814,12 +814,12 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
                 Layout.fillWidth: true
-                height: schedulerCol.implicitHeight + 36
+                implicitHeight: schedulerCol.implicitHeight + 36
                 radius: 12
                 color: Theme.bgTertiary
                 border.color: Theme.border
@@ -843,14 +843,14 @@ Item {
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: root.schedulerActionStatus !== "" ? root.schedulerActionStatus : "Select when to perform system snapshots and how many historical points to keep."
                                 font.pixelSize: 9
                                 color: root.schedulerActionStatus.includes("SUCCESS") ? Theme.green : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -898,7 +898,7 @@ Item {
                                 text: "On Boot Snapshots"
                                 font.pixelSize: 11
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.fillWidth: true
                             }
 
@@ -909,7 +909,7 @@ Item {
                                     text: "Keep"
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Rectangle {
@@ -947,7 +947,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     horizontalAlignment: Text.AlignHCenter
                                     Layout.preferredWidth: 20
                                 }
@@ -982,7 +982,7 @@ Item {
                                     text: "snapshots"
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -1025,7 +1025,7 @@ Item {
                                 text: "Hourly Snapshots"
                                 font.pixelSize: 11
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.fillWidth: true
                             }
 
@@ -1036,7 +1036,7 @@ Item {
                                     text: "Keep"
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Rectangle {
@@ -1074,7 +1074,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     horizontalAlignment: Text.AlignHCenter
                                     Layout.preferredWidth: 20
                                 }
@@ -1109,7 +1109,7 @@ Item {
                                     text: "snapshots"
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -1152,7 +1152,7 @@ Item {
                                 text: "Daily Snapshots"
                                 font.pixelSize: 11
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.fillWidth: true
                             }
 
@@ -1163,7 +1163,7 @@ Item {
                                     text: "Keep"
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Rectangle {
@@ -1201,7 +1201,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     horizontalAlignment: Text.AlignHCenter
                                     Layout.preferredWidth: 20
                                 }
@@ -1236,7 +1236,7 @@ Item {
                                     text: "snapshots"
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -1279,7 +1279,7 @@ Item {
                                 text: "Weekly Snapshots"
                                 font.pixelSize: 11
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.fillWidth: true
                             }
 
@@ -1290,7 +1290,7 @@ Item {
                                     text: "Keep"
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Rectangle {
@@ -1328,7 +1328,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     horizontalAlignment: Text.AlignHCenter
                                     Layout.preferredWidth: 20
                                 }
@@ -1363,7 +1363,7 @@ Item {
                                     text: "snapshots"
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -1406,7 +1406,7 @@ Item {
                                 text: "Monthly Snapshots"
                                 font.pixelSize: 11
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.fillWidth: true
                             }
 
@@ -1417,7 +1417,7 @@ Item {
                                     text: "Keep"
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Rectangle {
@@ -1455,7 +1455,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     horizontalAlignment: Text.AlignHCenter
                                     Layout.preferredWidth: 20
                                 }
@@ -1490,7 +1490,7 @@ Item {
                                     text: "snapshots"
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -1514,7 +1514,7 @@ Item {
                             font.pixelSize: 11
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler {
@@ -1544,14 +1544,14 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: "Available snapshots created by Timeshift on this system."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -1586,7 +1586,7 @@ Item {
                             font.pixelSize: 11
                             font.bold: true
                             color: createHover.hovered ? Theme.fg : Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -1633,7 +1633,7 @@ Item {
                         font.pixelSize: 13
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         horizontalAlignment: Text.AlignHCenter
                         Layout.alignment: Qt.AlignHCenter
                     }
@@ -1642,7 +1642,7 @@ Item {
                         text: "Your system has no restore points configured. Create a snapshot now\nto protect your current setup from unexpected issues."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         horizontalAlignment: Text.AlignHCenter
                         Layout.alignment: Qt.AlignHCenter
                         wrapMode: Text.Wrap
@@ -1689,7 +1689,7 @@ Item {
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: model.isCurrent ? Theme.red : Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -1707,7 +1707,7 @@ Item {
                                         font.pixelSize: 13
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     // Current Indicator
@@ -1726,7 +1726,7 @@ Item {
                                             font.pixelSize: 9
                                             font.bold: true
                                             color: Theme.red
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -1740,7 +1740,7 @@ Item {
                                         text: "Created: " + model.created
                                         font.pixelSize: 10
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
@@ -1753,7 +1753,7 @@ Item {
                                         text: "Type: " + model.type
                                         font.pixelSize: 10
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
@@ -1766,7 +1766,7 @@ Item {
                                         text: "Path: " + model.path
                                         font.pixelSize: 10
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideMiddle
                                         Layout.fillWidth: true
                                     }
@@ -1793,7 +1793,7 @@ Item {
                                         text: "Restore"
                                         font.pixelSize: 11
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     HoverHandler {
@@ -1904,7 +1904,7 @@ Item {
                     font.pixelSize: 13
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                     horizontalAlignment: Text.AlignHCenter
                     Layout.alignment: Qt.AlignHCenter
                 }
@@ -1913,7 +1913,7 @@ Item {
                     text: "Timeshift is snapshotting the system subvolumes in the background. Please enter root password if prompted."
                     font.pixelSize: 10
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                     horizontalAlignment: Text.AlignHCenter
                     Layout.alignment: Qt.AlignHCenter
                     wrapMode: Text.Wrap

@@ -433,7 +433,7 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             anchors.leftMargin: 20
             anchors.rightMargin: 20
             spacing: 24
@@ -441,8 +441,8 @@ Item {
             // Header Section
             ColumnLayout {
                 spacing: 8
-                Text { text: "Night Light Manager"; font.pixelSize: 18; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                Text { text: "High-fidelity display color temperature and blue light regulator."; font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit" }
+                Text { text: "Night Light Manager"; font.pixelSize: 18; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                Text { text: "High-fidelity display color temperature and blue light regulator."; font.pixelSize: 11; color: Theme.fgMuted; font.family: Theme.fontFamily }
             }
 
             // Live Color Temperature Glow Ring
@@ -525,7 +525,7 @@ Item {
                             font.pixelSize: 15
                             font.bold: true
                             color: Theme.fg;
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
@@ -533,7 +533,7 @@ Item {
                             text: root.getTempLabel(root.currentActiveTemp)
                             font.pixelSize: 9
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
                 }
@@ -563,8 +563,8 @@ Item {
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 2
-                        Text { text: "Blue Light Regulator"; font.pixelSize: 13; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                        Text { text: root.nlActive ? "Active & Calibrating Display Color Temp" : "Disabled"; font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit" }
+                        Text { text: "Blue Light Regulator"; font.pixelSize: 13; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                        Text { text: root.nlActive ? "Active & Calibrating Display Color Temp" : "Disabled"; font.pixelSize: 11; color: Theme.fgMuted; font.family: Theme.fontFamily }
                     }
 
                     Rectangle {
@@ -600,7 +600,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Rectangle {
@@ -644,14 +644,14 @@ Item {
                                             font.pixelSize: 11
                                             font.bold: root.scheduleMode === modelData.id
                                             color: root.scheduleMode === modelData.id ? Theme.fg : Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
                                         Text {
                                             Layout.alignment: Qt.AlignHCenter
                                             text: modelData.desc
                                             font.pixelSize: 8
                                             color: Theme.fgDark
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
                                     }
 
@@ -679,7 +679,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Rectangle {
@@ -703,7 +703,7 @@ Item {
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 spacing: 6
-                                Text { text: "Latitude"; font.pixelSize: 11; font.bold: true; color: Theme.fgMuted; font.family: "Outfit" }
+                                Text { text: "Latitude"; font.pixelSize: 11; font.bold: true; color: Theme.fgMuted; font.family: Theme.fontFamily }
                                 Rectangle {
                                     Layout.fillWidth: true
                                     height: 36
@@ -719,7 +719,7 @@ Item {
                                         verticalAlignment: TextInput.AlignVCenter
                                         text: root.latitude.toString()
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         font.pixelSize: 12
                                         
                                         onTextEdited: {
@@ -737,7 +737,7 @@ Item {
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 spacing: 6
-                                Text { text: "Longitude"; font.pixelSize: 11; font.bold: true; color: Theme.fgMuted; font.family: "Outfit" }
+                                Text { text: "Longitude"; font.pixelSize: 11; font.bold: true; color: Theme.fgMuted; font.family: Theme.fontFamily }
                                 Rectangle {
                                     Layout.fillWidth: true
                                     height: 36
@@ -753,7 +753,7 @@ Item {
                                         verticalAlignment: TextInput.AlignVCenter
                                         text: root.longitude.toString()
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         font.pixelSize: 12
                                         
                                         onTextEdited: {
@@ -791,7 +791,7 @@ Item {
                                         font.pixelSize: 10
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
                                 }
 
@@ -811,12 +811,12 @@ Item {
                                 RowLayout {
                                     spacing: 4
                                     Text { text: "🌅"; font.pixelSize: 11 }
-                                    Text { text: "Sunrise: " + root.sunriseStr; font.pixelSize: 10; color: Theme.fg; font.family: "Outfit" }
+                                    Text { text: "Sunrise: " + root.sunriseStr; font.pixelSize: 10; color: Theme.fg; font.family: Theme.fontFamily }
                                 }
                                 RowLayout {
                                     spacing: 4
                                     Text { text: "🌇"; font.pixelSize: 11 }
-                                    Text { text: "Sunset: " + root.sunsetStr; font.pixelSize: 10; color: Theme.fg; font.family: "Outfit" }
+                                    Text { text: "Sunset: " + root.sunsetStr; font.pixelSize: 10; color: Theme.fg; font.family: Theme.fontFamily }
                                 }
                             }
                         }
@@ -835,7 +835,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Rectangle {
@@ -857,9 +857,9 @@ Item {
                             spacing: 6
                             RowLayout {
                                 Layout.fillWidth: true
-                                Text { text: "Activation Start Time"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                                Text { text: "Activation Start Time"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                                 Item { Layout.fillWidth: true }
-                                Text { text: root.formatScheduleHour(root.scheduleStartHour); font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: "Outfit" }
+                                Text { text: root.formatScheduleHour(root.scheduleStartHour); font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: Theme.fontFamily }
                             }
                             Slider {
                                 Layout.fillWidth: true
@@ -879,9 +879,9 @@ Item {
                             spacing: 6
                             RowLayout {
                                 Layout.fillWidth: true
-                                Text { text: "Deactivation End Time"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                                Text { text: "Deactivation End Time"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                                 Item { Layout.fillWidth: true }
-                                Text { text: root.formatScheduleHour(root.scheduleEndHour); font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: "Outfit" }
+                                Text { text: root.formatScheduleHour(root.scheduleEndHour); font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: Theme.fontFamily }
                             }
                             Slider {
                                 Layout.fillWidth: true
@@ -903,7 +903,7 @@ Item {
                             text: "Active for " + root.getScheduleDurationString()
                             font.pixelSize: 11
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
                 }
@@ -919,7 +919,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Rectangle {
@@ -941,9 +941,9 @@ Item {
                             spacing: 6
                             RowLayout {
                                 Layout.fillWidth: true
-                                Text { text: "Daytime Temperature"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                                Text { text: "Daytime Temperature"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                                 Item { Layout.fillWidth: true }
-                                Text { text: root.dayTemp + "K"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: "Outfit" }
+                                Text { text: root.dayTemp + "K"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: Theme.fontFamily }
                             }
                             Slider {
                                 Layout.fillWidth: true
@@ -963,9 +963,9 @@ Item {
                             spacing: 6
                             RowLayout {
                                 Layout.fillWidth: true
-                                Text { text: "Nighttime Temperature"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                                Text { text: "Nighttime Temperature"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                                 Item { Layout.fillWidth: true }
-                                Text { text: root.nightTemp + "K"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: "Outfit" }
+                                Text { text: root.nightTemp + "K"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: Theme.fontFamily }
                             }
                             Slider {
                                 Layout.fillWidth: true
@@ -992,7 +992,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Rectangle {
@@ -1012,8 +1012,8 @@ Item {
                             Layout.fillWidth: true
                             ColumnLayout {
                                 spacing: 2
-                                Text { text: "Display Controller Backend"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                                Text { text: "Choose which display regulator manages screen temp"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
+                                Text { text: "Display Controller Backend"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                                Text { text: "Choose which display regulator manages screen temp"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
                             }
                             Item { Layout.fillWidth: true }
                             Text {
@@ -1021,7 +1021,7 @@ Item {
                                 font.pixelSize: 10
                                 font.bold: true
                                 color: Theme.green
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                         }
 
@@ -1049,14 +1049,14 @@ Item {
                                             font.pixelSize: 10
                                             font.bold: root.preferredBackend === modelData
                                             color: root.preferredBackend === modelData ? Theme.fg : Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
                                         Text {
                                             Layout.alignment: Qt.AlignHCenter
                                             text: root.getBackendStatusLabel(modelData)
                                             font.pixelSize: 8
                                             color: root.getBackendStatusColor(modelData)
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
                                     }
 

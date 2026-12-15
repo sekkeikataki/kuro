@@ -170,11 +170,12 @@ Item {
     
     function saveNewKeybind() {
         let modsStr = root.recMods.join(",")
+        let oldModsStr = decodeMods(root.recOldModmask).join(",")
         let cmd = [
             "python3",
             "/home/sekkei/.config/quickshell/Settings/scripts/change_bind.py",
             root.recDispatcher,
-            root.recArg,
+            oldModsStr,
             root.recOldKey,
             modsStr,
             root.recKeyName
@@ -246,7 +247,7 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 20
 
             // Page Title with count badge
@@ -259,12 +260,12 @@ Item {
                     font.pixelSize: 14
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Rectangle {
                     visible: root.loaded && !root.errorState
-                    width: countText.implicitWidth + 14
+                    implicitWidth: countText.implicitWidth + 14
                     height: 20
                     radius: 10
                     color: Theme.redBg
@@ -278,7 +279,7 @@ Item {
                         font.pixelSize: 10
                         font.bold: true
                         color: Theme.red
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                 }
 
@@ -310,7 +311,7 @@ Item {
                         id: searchInput
                         Layout.fillWidth: true
                         font.pixelSize: 12
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         color: Theme.fg
                         clip: true
                         selectByMouse: true
@@ -326,7 +327,7 @@ Item {
                             visible: !searchInput.text && !searchInput.activeFocus
                             text: "Filter by key, modifier, dispatcher, or argument..."
                             font.pixelSize: 12
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fgDark
                         }
                     }
@@ -378,17 +379,17 @@ Item {
                         font.pixelSize: 12
                         font.bold: true
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         Layout.alignment: Qt.AlignHCenter
                         text: root.errorState
                             ? "Make sure Hyprland is running and hyprctl is in your PATH."
-                            : "Add keybinds to your hyprland.conf to see them here."
+                            : "Add keybinds to your hyprland.lua to see them here."
                         font.pixelSize: 10
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                 }
             }
@@ -408,7 +409,7 @@ Item {
                     text: "Loading keybinds..."
                     font.pixelSize: 12
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
             }
 
@@ -432,14 +433,14 @@ Item {
                         font.pixelSize: 12
                         font.bold: true
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                     Text {
                         Layout.alignment: Qt.AlignHCenter
                         text: "No keybinds match \"" + root.searchText + "\""
                         font.pixelSize: 10
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                 }
             }
@@ -478,11 +479,11 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
-                width: headerCountText.implicitWidth + 10
+                implicitWidth: headerCountText.implicitWidth + 10
                 height: 16
                 radius: 8
                 color: Theme.bgSecondary
@@ -496,7 +497,7 @@ Item {
                     font.pixelSize: 9
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
             }
         }
@@ -508,7 +509,7 @@ Item {
 
         Rectangle {
             Layout.fillWidth: true
-            height: bindCardRow.implicitHeight + 24
+            implicitHeight: bindCardRow.implicitHeight + 24
             radius: 10
             color: Theme.bgTertiary
             border.color: Theme.border
@@ -528,7 +529,7 @@ Item {
                         model: root.decodeMods(p_modmask)
 
                         Rectangle {
-                            width: modPillText.implicitWidth + 12
+                            implicitWidth: modPillText.implicitWidth + 12
                             height: 22
                             radius: 11
                             color: root.modBgColor(modelData)
@@ -542,7 +543,7 @@ Item {
                                 font.pixelSize: 9
                                 font.bold: true
                                 color: root.modColor(modelData)
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                         }
                     }
@@ -554,7 +555,7 @@ Item {
                         font.pixelSize: 11
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     // Key badge
@@ -582,7 +583,7 @@ Item {
 
                 // Dispatcher label
                 Rectangle {
-                    width: dispatcherLabel.implicitWidth + 14
+                    implicitWidth: dispatcherLabel.implicitWidth + 14
                     height: 22
                     radius: 6
                     color: Theme.redBg
@@ -596,7 +597,7 @@ Item {
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.red
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                 }
 
@@ -678,7 +679,7 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                     Item { Layout.fillWidth: true }
                     Text {
@@ -699,7 +700,7 @@ Item {
                     text: "Modifying keybind for action:\n<b>" + root.recDispatcher + "</b> " + root.recArg
                     font.pixelSize: 11
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                     wrapMode: Text.Wrap
                     Layout.fillWidth: true
                 }
@@ -722,7 +723,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: root.recComplete ? Theme.green : Theme.red
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             Layout.alignment: Qt.AlignHCenter
                         }
                         
@@ -735,7 +736,7 @@ Item {
                             Repeater {
                                 model: root.recMods
                                 delegate: Rectangle {
-                                    width: pillText.implicitWidth + 12
+                                    implicitWidth: pillText.implicitWidth + 12
                                     height: 22
                                     radius: 11
                                     color: root.modBgColor(modelData)
@@ -749,7 +750,7 @@ Item {
                                         font.pixelSize: 9
                                         font.bold: true
                                         color: root.modColor(modelData)
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
                                 }
                             }
@@ -760,7 +761,7 @@ Item {
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                             
                             // Key Name
@@ -790,7 +791,7 @@ Item {
                                 text: "Waiting for input..."
                                 font.pixelSize: 12
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                         }
                     }
@@ -815,7 +816,7 @@ Item {
                             text: "Clear / Retry"
                             font.pixelSize: 11
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                         
                         TapHandler {
@@ -844,7 +845,7 @@ Item {
                             font.pixelSize: 11
                             font.bold: true
                             color: root.recComplete ? Theme.red : Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                         
                         TapHandler {

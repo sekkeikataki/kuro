@@ -7,1124 +7,405 @@ import "../../Services"
 Item {
     id: root
 
-    // Syncing properties
-    property string gtkTheme: "..."
-    property string iconTheme: "..."
-    property string cursorTheme: "..."
+    property string statusMsg: ""
+    property string hexInput: Theme.red.toString().toUpperCase()
 
-    property var gtkThemes: []
-    property var iconThemes: []
-    property var cursorThemes: []
-
-    property bool gtkExpanded: false
-    property bool iconExpanded: false
-    property bool cursorExpanded: false
-
-    // Color properties
-    property string activeAccent: Theme.red
-    property string hexInputText: Theme.red
-
-    // Wallust properties
-    property string wallpaperPath: ""
-    property bool isWallustRunning: false
-
-    // Scheduler properties
-    property bool isDarkMode: true
-    property bool schedulerEnabled: false
-    property string lightTime: "07:00"
-    property string darkTime: "19:00"
-
-    // Curated quick-palette grid colors
-    property var quickPalette: [
-        { name: "Crimson", hex: "#ff3355" },
-        { name: "Cobalt", hex: "#3b82f6" },
-        { name: "Emerald", hex: "#10b981" },
-        { name: "Amber", hex: "#fbbf24" },
-        { name: "Violet", hex: "#8b5cf6" },
-        { name: "Magenta", hex: "#ec4899" }
+    readonly property var presets: [
+        { id: "elite-crimson",    name: "Elite Crimson",    accent: "#ff3333", bg: "#0a0a0c" },
+        { id: "cyber-violet",     name: "Cyber Violet",     accent: "#a855f7", bg: "#0b0912" },
+        { id: "catppuccin-mocha", name: "Catppuccin Mocha", accent: "#cba6f7", bg: "#11111b" },
+        { id: "nord-frost",       name: "Nord Frost",       accent: "#88c0d0", bg: "#191e26" },
+        { id: "emerald-matrix",   name: "Emerald Matrix",   accent: "#10b981", bg: "#070d0a" },
+        { id: "amber-forge",      name: "Amber Forge",      accent: "#f59e0b", bg: "#0d0a08" },
+        { id: "oled-mono",        name: "OLED Mono",        accent: "#e5e5e5", bg: "#050505" }
     ]
 
-    // Time checker timer (runs every 15s to check scheduled mode)
-    Timer {
-        id: schedulerTimer
-        interval: 15000
-        running: root.schedulerEnabled
-        repeat: true
-        onTriggered: {
-            let now = new Date()
-            let curMinutes = now.getHours() * 60 + now.getMinutes()
-            
-            let lightParts = root.lightTime.split(":")
-            let lightMin = 7 * 60
-            if (lightParts.length === 2) {
-                let h = parseInt(lightParts[0])
-                let m = parseInt(lightParts[1])
-                if (!isNaN(h) && !isNaN(m)) lightMin = h * 60 + m
-            }
-            
-            let darkParts = root.darkTime.split(":")
-            let darkMin = 19 * 60
-            if (darkParts.length === 2) {
-                let h = parseInt(darkParts[0])
-                let m = parseInt(darkParts[1])
-                if (!isNaN(h) && !isNaN(m)) darkMin = h * 60 + m
-            }
-            
-            let targetDark = false
-            if (darkMin > lightMin) {
-                targetDark = (curMinutes >= darkMin || curMinutes < lightMin)
-            } else {
-                targetDark = (curMinutes >= darkMin && curMinutes < lightMin)
-            }
-            
-            if (targetDark !== root.isDarkMode) {
-                root.applySystemColorScheme(targetDark)
-            }
-        }
-    }
+    readonly property var accentSwatches: [
+        "#ff3333", "#ff5577", "#f97316", "#f59e0b", "#10b981",
+        "#06b6d4", "#3b82f6", "#8b5cf6", "#a855f7", "#ec4899", "#e5e5e5"
+    ]
 
-    // Startup configuration loader
+    readonly property var fontChoices: [
+        "Inter", "Inter Display", "Noto Sans", "JetBrainsMono Nerd Font"
+    ]
+
     Process {
-        id: themeConfigLoader
-        command: ["sh", "-c", "cat ~/.config/quickshell/theme.json 2>/dev/null || echo '{\"accent\":\"#ff3333\"}'"]
-        running: true
+        id: themeRunner
         stdout: StdioCollector {
             onStreamFinished: {
-                try {
-                    let data = JSON.parse(text)
-                    if (data) {
-                        if (data.accent) {
-                            root.activeAccent = data.accent
-                            root.hexInputText = data.accent
-                            Theme.red = data.accent
-                        }
-                        if (data.scheduler) {
-                            root.schedulerEnabled = !!data.scheduler.enabled
-                            root.lightTime = data.scheduler.lightTime || "07:00"
-                            root.darkTime = data.scheduler.darkTime || "19:00"
-                        }
-                    }
-                } catch (e) {
-                    console.log("Error loading theme config in ThemingSettings.qml:", e)
-                }
+                if (text.trim().length > 0) root.statusMsg = "Applied live across Quickshell, Hyprland, Alacritty, GTK, Qt & Hyprlock"
             }
         }
     }
 
-    // Get current dark mode status from system
-    Process {
-        id: colorSchemeGetter
-        command: ["gsettings", "get", "org.gnome.desktop.interface", "color-scheme"]
-        running: true
-        stdout: StdioCollector {
-            onStreamFinished: {
-                let res = text.trim().replace(/'/g, "")
-                root.isDarkMode = (res === "prefer-dark")
+    function runTheme(args) {
+        themeRunner.running = false
+        themeRunner.command = ["python3", "/home/sekkei/.config/quickshell/scripts/apply_theme.py"].concat(args)
+        themeRunner.running = true
+    }
+
+    function setKey(k, v) {
+        runTheme(["--set", k + "=" + v])
+    }
+
+    // Compact toggle chip component
+    component ToggleChip: Rectangle {
+        property string label: ""
+        property bool checked: false
+        signal toggled()
+
+        height: 32
+        implicitWidth: chipTxt.implicitWidth + 24
+        radius: Theme.radiusSmall
+        color: checked ? Theme.redBg : Theme.bgTertiary
+        border.color: checked ? Theme.red : Theme.border
+        border.width: 1
+
+        Text {
+            id: chipTxt
+            anchors.centerIn: parent
+            text: (parent.checked ? "● " : "○ ") + parent.label
+            font.pixelSize: 11
+            font.bold: parent.checked
+            font.family: Theme.fontFamily
+            color: parent.checked ? Theme.red : Theme.fgMuted
+        }
+        TapHandler { onTapped: parent.toggled() }
+    }
+
+    // Compact stepper row component
+    component StepControl: Rectangle {
+        property string label: ""
+        property string valueText: ""
+        signal dec()
+        signal inc()
+
+        Layout.fillWidth: true
+        height: 40
+        radius: Theme.radiusSmall
+        color: Theme.bgTertiary
+        border.color: Theme.border
+        border.width: 1
+
+        RowLayout {
+            anchors.fill: parent
+            anchors.leftMargin: 12
+            anchors.rightMargin: 8
+            spacing: 8
+
+            Text {
+                text: label
+                font.pixelSize: 12
+                font.family: Theme.fontFamily
+                color: Theme.fg
+                Layout.fillWidth: true
+            }
+            Text {
+                text: valueText
+                font.pixelSize: 11
+                font.bold: true
+                font.family: Theme.monoFont
+                color: Theme.red
+            }
+            Rectangle {
+                width: 26; height: 26; radius: 6
+                color: Theme.bgSecondary; border.color: Theme.border
+                Text { anchors.centerIn: parent; text: "−"; color: Theme.fg; font.pixelSize: 14; font.bold: true }
+                TapHandler { onTapped: dec() }
+            }
+            Rectangle {
+                width: 26; height: 26; radius: 6
+                color: Theme.bgSecondary; border.color: Theme.border
+                Text { anchors.centerIn: parent; text: "+"; color: Theme.fg; font.pixelSize: 14; font.bold: true }
+                TapHandler { onTapped: inc() }
             }
         }
-    }
-
-    // Load active wallpaper path
-    Process {
-        id: wallpaperPathLoader
-        command: ["sh", "-c", "cat ~/.cache/wal/wal 2>/dev/null || cat ~/.cache/wallust/wallpaper 2>/dev/null || echo ''"]
-        running: true
-        stdout: StdioCollector {
-            onStreamFinished: {
-                let path = text.trim()
-                if (path !== "") {
-                    root.wallpaperPath = path
-                }
-            }
-        }
-    }
-
-    // Save configurations
-    Process {
-        id: themeConfigSaver
-    }
-
-    function applyAccent(hex) {
-        let cleanHex = hex.trim()
-        if (!cleanHex.startsWith("#")) {
-            cleanHex = "#" + cleanHex
-        }
-        root.activeAccent = cleanHex
-        root.hexInputText = cleanHex
-        Theme.red = cleanHex
-        saveThemeConfig()
-    }
-
-    function saveThemeConfig() {
-        let config = {
-            accent: root.activeAccent.toString().toUpperCase(),
-            scheduler: {
-                enabled: root.schedulerEnabled,
-                lightTime: root.lightTime.trim(),
-                darkTime: root.darkTime.trim()
-            }
-        }
-        let json = JSON.stringify(config)
-        themeConfigSaver.running = false
-        themeConfigSaver.command = ["sh", "-c", "echo '" + json.replace(/'/g, "'\\''") + "' > ~/.config/quickshell/theme.json"]
-        themeConfigSaver.running = true
-    }
-
-    function validateAndApplyHex(hex) {
-        let cleanHex = hex.trim()
-        if (!cleanHex.startsWith("#") && (cleanHex.length === 3 || cleanHex.length === 6)) {
-            cleanHex = "#" + cleanHex
-        }
-        let regex = /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/
-        if (regex.test(cleanHex)) {
-            if (cleanHex.length === 4) {
-                let r = cleanHex[1]
-                let g = cleanHex[2]
-                let b = cleanHex[3]
-                cleanHex = "#" + r + r + g + g + b + b
-            }
-            root.applyAccent(cleanHex)
-            return true
-        }
-        return false
-    }
-
-    function isValidTime(timeStr) {
-        let regex = /^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/
-        return regex.test(timeStr.trim())
-    }
-
-    function applySystemColorScheme(isDark) {
-        root.isDarkMode = isDark
-        let val = isDark ? "prefer-dark" : "prefer-light"
-        themeSetter.running = false
-        themeSetter.command = ["gsettings", "set", "org.gnome.desktop.interface", "color-scheme", val]
-        themeSetter.running = true
-        saveThemeConfig()
-    }
-
-    // Wallust execution processes
-    Process {
-        id: wallustRunner
-        stdout: StdioCollector {
-            onStreamFinished: {
-                root.isWallustRunning = false
-                quickshellReloader.running = false
-                quickshellReloader.running = true
-            }
-        }
-    }
-
-    Process {
-        id: quickshellReloader
-        command: ["sh", "-c", "quickshell -d shell reload_now"]
-    }
-
-    function runWallust() {
-        if (root.wallpaperPath.trim() !== "") {
-            root.isWallustRunning = true
-            wallustRunner.command = ["wallust", "run", root.wallpaperPath.trim()]
-            wallustRunner.running = true
-        }
-    }
-
-    // Fast unified scanning query
-    Process {
-        id: themeGetter
-        command: [
-            "sh", "-c",
-            "echo \"CURRENT_GTK:$(gsettings get org.gnome.desktop.interface gtk-theme | tr -d \"'\")\"; " +
-            "echo \"CURRENT_ICON:$(gsettings get org.gnome.desktop.interface icon-theme | tr -d \"'\")\"; " +
-            "echo \"CURRENT_CURSOR:$(gsettings get org.gnome.desktop.interface cursor-theme | tr -d \"'\")\"; " +
-            "echo \"LIST_GTK:\"; " +
-            "find /usr/share/themes ~/.themes -maxdepth 1 -mindepth 1 -type d -exec basename {} \\; 2>/dev/null | sort -u; " +
-            "echo \"LIST_ICON:\"; " +
-            "find /usr/share/icons ~/.icons -maxdepth 1 -mindepth 1 -type d 2>/dev/null | while read dir; do if [ ! -d \"$dir/cursors\" ]; then basename \"$dir\"; fi; done | sort -u; " +
-            "echo \"LIST_CURSOR:\"; " +
-            "find /usr/share/icons ~/.icons -maxdepth 2 -mindepth 2 -type d -name cursors 2>/dev/null | xargs -I {} dirname {} | xargs -I {} basename {} | sort -u"
-        ]
-        running: true
-        stdout: StdioCollector {
-            onStreamFinished: {
-                let lines = text.split("\n")
-                let currentSection = ""
-                let gtks = []
-                let icons = []
-                let cursors = []
-
-                for (let i = 0; i < lines.length; i++) {
-                    let line = lines[i].trim()
-                    if (line === "") continue
-                    
-                    if (line.startsWith("CURRENT_GTK:")) {
-                        root.gtkTheme = line.substring("CURRENT_GTK:".length)
-                    } else if (line.startsWith("CURRENT_ICON:")) {
-                        root.iconTheme = line.substring("CURRENT_ICON:".length)
-                    } else if (line.startsWith("CURRENT_CURSOR:")) {
-                        root.cursorTheme = line.substring("CURRENT_CURSOR:".length)
-                    } else if (line === "LIST_GTK:") {
-                        currentSection = "gtk"
-                    } else if (line === "LIST_ICON:") {
-                        currentSection = "icon"
-                    } else if (line === "LIST_CURSOR:") {
-                        currentSection = "cursor"
-                    } else {
-                        if (currentSection === "gtk") {
-                            gtks.push(line)
-                        } else if (currentSection === "icon") {
-                            icons.push(line)
-                        } else if (currentSection === "cursor") {
-                            cursors.push(line)
-                        }
-                    }
-                }
-                
-                if (gtks.length === 0) gtks = ["Breeze-Dark", "Default"]
-                if (icons.length === 0) icons = ["breeze", "default"]
-                if (cursors.length === 0) cursors = ["default"]
-
-                root.gtkThemes = gtks
-                root.iconThemes = icons
-                root.cursorThemes = cursors
-            }
-        }
-    }
-
-    Process {
-        id: themeSetter
-    }
-
-    function applyTheme(key, val) {
-        themeSetter.running = false
-        themeSetter.command = ["gsettings", "set", "org.gnome.desktop.interface", key, val]
-        themeSetter.running = true
     }
 
     Flickable {
-        id: mainFlickable
+        id: pageFlickable
         anchors.fill: parent
-        contentHeight: mainLayout.height + 40
+        contentHeight: col.implicitHeight + 60
+        contentWidth: width
         clip: true
         boundsBehavior: Flickable.StopAtBounds
-        flickDeceleration: 4000
-        maximumFlickVelocity: 6000
 
         ColumnLayout {
-            id: mainLayout
+            id: col
             width: parent.width
-            spacing: 24
+            spacing: 18
 
-            // Header Section
-            Column {
+            // Status Banner
+            Rectangle {
                 Layout.fillWidth: true
-                spacing: 8
-                Text { text: "Elite Theme Studio"; font.pixelSize: 18; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                Text { text: "Take total control of your accent colors, dynamic wallust generation, desktop sync, and mode scheduler."; font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit" }
-            }
-
-            // ACCENT COLOR STUDIO
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 8
-
-                Text { text: "Accent Color Studio"; font.pixelSize: 12; font.bold: true; color: Theme.fgMuted; font.family: "Outfit" }
-
-                Rectangle {
-                    Layout.fillWidth: true
-                    height: 180
-                    radius: 12
-                    color: Theme.bgTertiary
-                    border.color: Theme.border
-                    border.width: 1
-                    clip: true
-
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.margins: 16
-                        spacing: 20
-
-                        // Preview and Custom HEX Input
-                        ColumnLayout {
-                            Layout.fillWidth: true
-                            Layout.fillHeight: true
-                            spacing: 12
-
-                            RowLayout {
-                                spacing: 12
-                                Layout.fillWidth: true
-
-                                Rectangle {
-                                    width: 48
-                                    height: 48
-                                    radius: 24
-                                    color: root.activeAccent
-                                    border.color: Theme.border
-                                    border.width: 2
-                                    
-                                    Rectangle {
-                                        anchors.fill: parent
-                                        radius: parent.radius
-                                        color: "transparent"
-                                        border.color: "white"
-                                        border.width: 1
-                                        opacity: 0.3
-                                    }
-                                }
-
-                                ColumnLayout {
-                                    spacing: 2
-                                    Text { text: "HEX ACCENT"; font.pixelSize: 10; font.bold: true; color: Theme.fgMuted; font.family: "Outfit" }
-                                    Text { text: root.activeAccent; font.pixelSize: 16; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                                }
-                            }
-
-                            Rectangle {
-                                Layout.fillWidth: true
-                                height: 42
-                                radius: 8
-                                color: Theme.bgSecondary
-                                border.color: hexInput.activeFocus ? root.activeAccent : Theme.border
-                                border.width: 1
-
-                                TextInput {
-                                    id: hexInput
-                                    anchors.fill: parent
-                                    anchors.leftMargin: 12
-                                    anchors.rightMargin: 12
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    verticalAlignment: TextInput.AlignVCenter
-                                    text: root.hexInputText
-                                    color: Theme.fg
-                                    font.pixelSize: 14
-                                    font.bold: true
-                                    font.family: "Outfit"
-                                    selectByMouse: true
-                                    
-                                    onTextChanged: {
-                                        if (text !== root.hexInputText) {
-                                            root.hexInputText = text
-                                            root.validateAndApplyHex(text)
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        // Divider
-                        Rectangle {
-                            width: 1
-                            Layout.fillHeight: true
-                            color: Theme.border
-                            opacity: 0.5
-                        }
-
-                        // Quick-palette grid
-                        ColumnLayout {
-                            width: 200
-                            Layout.fillHeight: true
-                            spacing: 8
-
-                            Text { text: "QUICK ACCENTS"; font.pixelSize: 10; font.bold: true; color: Theme.fgMuted; font.family: "Outfit" }
-
-                            GridLayout {
-                                columns: 3
-                                rowSpacing: 8
-                                columnSpacing: 8
-                                Layout.fillWidth: true
-                                Layout.fillHeight: true
-
-                                Repeater {
-                                    model: root.quickPalette
-                                    delegate: Rectangle {
-                                        width: 44
-                                        height: 44
-                                        radius: 22
-                                        color: modelData.hex
-                                        border.color: root.activeAccent.toLowerCase() === modelData.hex.toLowerCase() ? Theme.fg : "transparent"
-                                        border.width: 2
-                                        scale: mouse.containsMouse ? 1.05 : 1.0
-                                        
-                                        Behavior on scale { NumberAnimation { duration: 100 } }
-
-                                        Text {
-                                            anchors.centerIn: parent
-                                            text: modelData.name[0]
-                                            font.pixelSize: 12
-                                            font.bold: true
-                                            color: "white"
-                                            opacity: 0.7
-                                        }
-
-                                        MouseArea {
-                                            id: mouse
-                                            anchors.fill: parent
-                                            hoverEnabled: true
-                                            onClicked: {
-                                                root.applyAccent(modelData.hex)
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
+                height: 32
+                radius: Theme.radiusSmall
+                color: "#0f2318"
+                border.color: Theme.green
+                visible: root.statusMsg.length > 0
+                Text {
+                    anchors.centerIn: parent
+                    text: "󰄬  " + root.statusMsg
+                    font.pixelSize: 11
+                    font.family: Theme.fontFamily
+                    color: Theme.green
                 }
             }
 
-            // DYNAMIC PALETTE ENGINE (WALLUST)
-            ColumnLayout {
+            // ── SECTION 1: PRESETS & WALLUST ──────────────────────────────
+            RowLayout {
                 Layout.fillWidth: true
-                spacing: 8
-
-                Text { text: "Dynamic Palette Engine"; font.pixelSize: 12; font.bold: true; color: Theme.fgMuted; font.family: "Outfit" }
-
-                Rectangle {
+                Text {
+                    text: "THEME PRESETS & DYNAMIC WALLPAPER"
+                    font.pixelSize: 11; font.bold: true; font.family: Theme.fontFamily; color: Theme.fgMuted
                     Layout.fillWidth: true
-                    height: 120
-                    radius: 12
-                    color: Theme.bgTertiary
-                    border.color: Theme.border
-                    border.width: 1
-                    clip: true
+                }
+                Rectangle {
+                    height: 30
+                    implicitWidth: wallustBtnTxt.implicitWidth + 22
+                    radius: Theme.radiusSmall
+                    color: Theme.redBg
+                    border.color: Theme.red
+                    Text {
+                        id: wallustBtnTxt
+                        anchors.centerIn: parent
+                        text: "󰏘  Sync from Wallpaper (Wallust)"
+                        font.pixelSize: 11; font.bold: true; font.family: Theme.fontFamily; color: Theme.red
+                    }
+                    TapHandler { onTapped: root.runTheme(["--from-wallust"]) }
+                }
+            }
 
-                    ColumnLayout {
-                        anchors.fill: parent
-                        anchors.margins: 16
-                        spacing: 12
+            GridLayout {
+                Layout.fillWidth: true
+                columns: 4
+                columnSpacing: 10
+                rowSpacing: 10
 
-                        Text {
-                            text: "Generate dynamic system palettes matching the active wallpaper using Wallust in the background."
-                            font.pixelSize: 11
-                            color: Theme.fgMuted
-                            font.family: "Outfit"
-                        }
+                Repeater {
+                    model: root.presets
+                    delegate: Rectangle {
+                        readonly property bool active: Theme.preset === modelData.id
+                        Layout.fillWidth: true
+                        height: 56
+                        radius: Theme.radiusSmall
+                        color: active ? Theme.redBg : Theme.bgTertiary
+                        border.color: active ? modelData.accent : Theme.border
+                        border.width: active ? 2 : 1
 
                         RowLayout {
-                            spacing: 12
-                            Layout.fillWidth: true
+                            anchors.fill: parent
+                            anchors.margins: 10
+                            spacing: 10
 
                             Rectangle {
+                                width: 22; height: 22; radius: 11
+                                color: modelData.accent
+                                border.color: "#ffffff44"
+                            }
+                            Text {
+                                text: modelData.name
+                                font.pixelSize: 11
+                                font.bold: active
+                                font.family: Theme.fontFamily
+                                color: active ? Theme.fg : Theme.fgMuted
+                                elide: Text.ElideRight
                                 Layout.fillWidth: true
-                                height: 40
-                                radius: 8
-                                color: Theme.bgSecondary
-                                border.color: wallpaperInput.activeFocus ? root.activeAccent : Theme.border
-                                border.width: 1
-
-                                TextInput {
-                                    id: wallpaperInput
-                                    anchors.fill: parent
-                                    anchors.leftMargin: 12
-                                    anchors.rightMargin: 12
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    verticalAlignment: TextInput.AlignVCenter
-                                    text: root.wallpaperPath
-                                    color: Theme.fg
-                                    font.pixelSize: 12
-                                    font.family: "Outfit"
-                                    selectByMouse: true
-                                    onTextChanged: {
-                                        if (text !== root.wallpaperPath) {
-                                            root.wallpaperPath = text
-                                        }
-                                    }
-                                }
-                            }
-
-                            Rectangle {
-                                width: 160
-                                height: 40
-                                radius: 8
-                                color: root.isWallustRunning ? Theme.bgSecondary : root.activeAccent
-                                border.color: root.activeAccent
-                                border.width: 1
-                                scale: wMouse.containsMouse ? 1.02 : 1.0
-                                
-                                Behavior on scale { NumberAnimation { duration: 100 } }
-
-                                Text {
-                                    anchors.centerIn: parent
-                                    text: root.isWallustRunning ? "GENERATING..." : "RUN WALLUST"
-                                    color: root.isWallustRunning ? Theme.fgMuted : "white"
-                                    font.pixelSize: 11
-                                    font.bold: true
-                                    font.family: "Outfit"
-                                }
-
-                                MouseArea {
-                                    id: wMouse
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    enabled: !root.isWallustRunning
-                                    onClicked: {
-                                        root.runWallust()
-                                    }
-                                }
                             }
                         }
+
+                        TapHandler { onTapped: root.runTheme(["--preset", modelData.id]) }
                     }
                 }
             }
 
-            // DARK / LIGHT MODE SCHEDULER
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 8
-
-                Text { text: "Theme Scheduling & Sync"; font.pixelSize: 12; font.bold: true; color: Theme.fgMuted; font.family: "Outfit" }
-
-                Rectangle {
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: root.schedulerEnabled ? 200 : 120
-                    height: Layout.preferredHeight
-                    radius: 12
-                    color: Theme.bgTertiary
-                    border.color: Theme.border
-                    border.width: 1
-                    clip: true
-                    
-                    Behavior on Layout.preferredHeight { NumberAnimation { duration: 200; easing.type: Easing.InOutQuad } }
-
-                    ColumnLayout {
-                        anchors.fill: parent
-                        anchors.margins: 16
-                        spacing: 12
-
-                        // Toggles row
-                        RowLayout {
-                            Layout.fillWidth: true
-                            spacing: 20
-
-                            // Manual mode toggle
-                            ColumnLayout {
-                                spacing: 4
-                                Layout.fillWidth: true
-                                Text { text: "MANUAL SCHEME"; font.pixelSize: 9; font.bold: true; color: Theme.fgMuted; font.family: "Outfit" }
-                                RowLayout {
-                                    spacing: 8
-                                    // Toggle Switch
-                                    Rectangle {
-                                        width: 36
-                                        height: 18
-                                        radius: 9
-                                        color: root.isDarkMode ? root.activeAccent : Theme.bgSecondary
-                                        border.color: root.isDarkMode ? root.activeAccent : Theme.border
-                                        border.width: 1
-
-                                        Rectangle {
-                                            x: root.isDarkMode ? 20 : 2
-                                            anchors.verticalCenter: parent.verticalCenter
-                                            width: 14
-                                            height: 14
-                                            radius: 7
-                                            color: root.isDarkMode ? "white" : Theme.fgDark
-                                            Behavior on x { NumberAnimation { duration: 150 } }
-                                        }
-
-                                        TapHandler {
-                                            onTapped: {
-                                                root.applySystemColorScheme(!root.isDarkMode)
-                                            }
-                                        }
-                                    }
-                                    Text {
-                                        text: root.isDarkMode ? "Dark Mode" : "Light Mode"
-                                        font.pixelSize: 12
-                                        color: Theme.fg
-                                        font.family: "Outfit"
-                                    }
-                                }
-                            }
-
-                            // Scheduler enable toggle
-                            ColumnLayout {
-                                spacing: 4
-                                Layout.fillWidth: true
-                                Text { text: "AUTOMATIC SCHEDULER"; font.pixelSize: 9; font.bold: true; color: Theme.fgMuted; font.family: "Outfit" }
-                                RowLayout {
-                                    spacing: 8
-                                    // Toggle Switch
-                                    Rectangle {
-                                        width: 36
-                                        height: 18
-                                        radius: 9
-                                        color: root.schedulerEnabled ? root.activeAccent : Theme.bgSecondary
-                                        border.color: root.schedulerEnabled ? root.activeAccent : Theme.border
-                                        border.width: 1
-
-                                        Rectangle {
-                                            x: root.schedulerEnabled ? 20 : 2
-                                            anchors.verticalCenter: parent.verticalCenter
-                                            width: 14
-                                            height: 14
-                                            radius: 7
-                                            color: root.schedulerEnabled ? "white" : Theme.fgDark
-                                            Behavior on x { NumberAnimation { duration: 150 } }
-                                        }
-
-                                        TapHandler {
-                                            onTapped: {
-                                                root.schedulerEnabled = !root.schedulerEnabled
-                                                root.saveThemeConfig()
-                                            }
-                                        }
-                                    }
-                                    Text {
-                                        text: root.schedulerEnabled ? "Enabled" : "Disabled"
-                                        font.pixelSize: 12
-                                        color: Theme.fg
-                                        font.family: "Outfit"
-                                    }
-                                }
-                            }
-                        }
-
-                        // Scheduler sub-panel (expanded if enabled)
-                        ColumnLayout {
-                            Layout.fillWidth: true
-                            spacing: 8
-                            visible: root.schedulerEnabled
-
-                            Rectangle {
-                                width: parent.width
-                                height: 1
-                                color: Theme.border
-                                opacity: 0.5
-                            }
-
-                            RowLayout {
-                                spacing: 16
-                                Layout.fillWidth: true
-
-                                // Light Mode Time
-                                ColumnLayout {
-                                    spacing: 4
-                                    Layout.fillWidth: true
-                                    Text { text: "Light Mode Start Time (HH:MM)"; font.pixelSize: 10; font.bold: true; color: Theme.fgMuted; font.family: "Outfit" }
-                                    Rectangle {
-                                        Layout.fillWidth: true
-                                        height: 36
-                                        radius: 6
-                                        color: Theme.bgSecondary
-                                        border.color: !root.isValidTime(root.lightTime) ? "#ff3333" : (lightInput.activeFocus ? root.activeAccent : Theme.border)
-                                        border.width: 1
-
-                                        TextInput {
-                                            id: lightInput
-                                            anchors.fill: parent
-                                            anchors.leftMargin: 10
-                                            anchors.rightMargin: 10
-                                            anchors.verticalCenter: parent.verticalCenter
-                                            verticalAlignment: TextInput.AlignVCenter
-                                            text: root.lightTime
-                                            color: Theme.fg
-                                            font.pixelSize: 12
-                                            font.bold: true
-                                            font.family: "Outfit"
-
-                                            onTextChanged: {
-                                                if (text !== root.lightTime) {
-                                                    root.lightTime = text
-                                                    if (root.isValidTime(text)) {
-                                                        root.saveThemeConfig()
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-
-                                // Dark Mode Time
-                                ColumnLayout {
-                                    spacing: 4
-                                    Layout.fillWidth: true
-                                    Text { text: "Dark Mode Start Time (HH:MM)"; font.pixelSize: 10; font.bold: true; color: Theme.fgMuted; font.family: "Outfit" }
-                                    Rectangle {
-                                        Layout.fillWidth: true
-                                        height: 36
-                                        radius: 6
-                                        color: Theme.bgSecondary
-                                        border.color: !root.isValidTime(root.darkTime) ? "#ff3333" : (darkInput.activeFocus ? root.activeAccent : Theme.border)
-                                        border.width: 1
-
-                                        TextInput {
-                                            id: darkInput
-                                            anchors.fill: parent
-                                            anchors.leftMargin: 10
-                                            anchors.rightMargin: 10
-                                            anchors.verticalCenter: parent.verticalCenter
-                                            verticalAlignment: TextInput.AlignVCenter
-                                            text: root.darkTime
-                                            color: Theme.fg
-                                            font.pixelSize: 12
-                                            font.bold: true
-                                            font.family: "Outfit"
-
-                                            onTextChanged: {
-                                                if (text !== root.darkTime) {
-                                                    root.darkTime = text
-                                                    if (root.isValidTime(text)) {
-                                                        root.saveThemeConfig()
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            // ACCORDION SECTION - GTK THEME
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 6
-
-                Text { text: "GTK Theme Sync"; font.pixelSize: 12; font.bold: true; color: Theme.fgMuted; font.family: "Outfit" }
-                
-                // Header (Click to Toggle)
-                Rectangle {
-                    Layout.fillWidth: true
-                    height: 46
-                    radius: 8
-                    color: root.gtkExpanded ? Theme.redBg : Theme.bgTertiary
-                    border.color: root.gtkExpanded ? root.activeAccent : Theme.border
-                    border.width: 1
-
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.leftMargin: 16
-                        anchors.rightMargin: 16
-                        spacing: 12
-
-                        Text { text: "󰃟"; font.pixelSize: 18; color: root.gtkExpanded ? root.activeAccent : Theme.fgMuted }
-                        Text {
-                            text: root.gtkTheme
-                            color: Theme.fg
-                            font.pixelSize: 13
-                            font.bold: true
-                            font.family: "Outfit"
-                            Layout.fillWidth: true
-                        }
-                        Text {
-                            text: root.gtkExpanded ? "󰅃" : "󰅀"
-                            font.pixelSize: 16
-                            color: Theme.fgMuted
-                            font.family: "Outfit"
-                        }
-                    }
-
-                    TapHandler {
-                        onTapped: {
-                            root.gtkExpanded = !root.gtkExpanded
-                            root.iconExpanded = false
-                            root.cursorExpanded = false
-                        }
-                    }
-                }
-
-                // Expanded Selector List
-                Rectangle {
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: root.gtkExpanded ? Math.min(180, root.gtkThemes.length * 36) : 0
-                    height: Layout.preferredHeight
-                    visible: Layout.preferredHeight > 0
-                    color: Theme.bgSecondary
-                    border.color: Theme.border
-                    border.width: 1
-                    radius: 8
-                    clip: true
-                    Behavior on Layout.preferredHeight { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
-
-                    Flickable {
-                        anchors.fill: parent
-                        contentHeight: gtkColumn.height
-                        clip: true
-                        boundsBehavior: Flickable.StopAtBounds
-
-                        Column {
-                            id: gtkColumn
-                            width: parent.width
-
-                            Repeater {
-                                model: root.gtkThemes
-                                delegate: Rectangle {
-                                    width: gtkColumn.width
-                                    height: 36
-                                    color: root.gtkTheme === modelData ? Theme.redBg : "transparent"
-
-                                    Text {
-                                        anchors.left: parent.left
-                                        anchors.leftMargin: 16
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        text: modelData
-                                        color: root.gtkTheme === modelData ? root.activeAccent : Theme.fg
-                                        font.pixelSize: 13
-                                        font.family: "Outfit"
-                                    }
-
-                                    Rectangle {
-                                        anchors.right: parent.right
-                                        anchors.rightMargin: 16
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        width: 8; height: 8; radius: 4
-                                        color: root.activeAccent
-                                        visible: root.gtkTheme === modelData
-                                    }
-
-                                    TapHandler {
-                                        onTapped: {
-                                            root.gtkTheme = modelData
-                                            root.applyTheme("gtk-theme", modelData)
-                                            root.gtkExpanded = false
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            // ACCORDION SECTION - ICON THEME
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 6
-
-                Text { text: "Icon Theme Sync"; font.pixelSize: 12; font.bold: true; color: Theme.fgMuted; font.family: "Outfit" }
-                
-                // Header (Click to Toggle)
-                Rectangle {
-                    Layout.fillWidth: true
-                    height: 46
-                    radius: 8
-                    color: root.iconExpanded ? Theme.redBg : Theme.bgTertiary
-                    border.color: root.iconExpanded ? root.activeAccent : Theme.border
-                    border.width: 1
-
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.leftMargin: 16
-                        anchors.rightMargin: 16
-                        spacing: 12
-
-                        Text { text: "󰀻"; font.pixelSize: 18; color: root.iconExpanded ? root.activeAccent : Theme.fgMuted }
-                        Text {
-                            text: root.iconTheme
-                            color: Theme.fg
-                            font.pixelSize: 13
-                            font.bold: true
-                            font.family: "Outfit"
-                            Layout.fillWidth: true
-                        }
-                        Text {
-                            text: root.iconExpanded ? "󰅃" : "󰅀"
-                            font.pixelSize: 16
-                            color: Theme.fgMuted
-                            font.family: "Outfit"
-                        }
-                    }
-
-                    TapHandler {
-                        onTapped: {
-                            root.iconExpanded = !root.iconExpanded
-                            root.gtkExpanded = false
-                            root.cursorExpanded = false
-                        }
-                    }
-                }
-
-                // Expanded Selector List
-                Rectangle {
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: root.iconExpanded ? Math.min(180, root.iconThemes.length * 36) : 0
-                    height: Layout.preferredHeight
-                    visible: Layout.preferredHeight > 0
-                    color: Theme.bgSecondary
-                    border.color: Theme.border
-                    border.width: 1
-                    radius: 8
-                    clip: true
-                    Behavior on Layout.preferredHeight { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
-
-                    Flickable {
-                        anchors.fill: parent
-                        contentHeight: iconColumn.height
-                        clip: true
-                        boundsBehavior: Flickable.StopAtBounds
-
-                        Column {
-                            id: iconColumn
-                            width: parent.width
-
-                            Repeater {
-                                model: root.iconThemes
-                                delegate: Rectangle {
-                                    width: iconColumn.width
-                                    height: 36
-                                    color: root.iconTheme === modelData ? Theme.redBg : "transparent"
-
-                                    Text {
-                                        anchors.left: parent.left
-                                        anchors.leftMargin: 16
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        text: modelData
-                                        color: root.iconTheme === modelData ? root.activeAccent : Theme.fg
-                                        font.pixelSize: 13
-                                        font.family: "Outfit"
-                                    }
-
-                                    Rectangle {
-                                        anchors.right: parent.right
-                                        anchors.rightMargin: 16
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        width: 8; height: 8; radius: 4
-                                        color: root.activeAccent
-                                        visible: root.iconTheme === modelData
-                                    }
-
-                                    TapHandler {
-                                        onTapped: {
-                                            root.iconTheme = modelData
-                                            root.applyTheme("icon-theme", modelData)
-                                            root.iconExpanded = false
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            // ACCORDION SECTION - CURSOR THEME
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 6
-
-                Text { text: "Cursor Theme Sync"; font.pixelSize: 12; font.bold: true; color: Theme.fgMuted; font.family: "Outfit" }
-                
-                // Header (Click to Toggle)
-                Rectangle {
-                    Layout.fillWidth: true
-                    height: 46
-                    radius: 8
-                    color: root.cursorExpanded ? Theme.redBg : Theme.bgTertiary
-                    border.color: root.cursorExpanded ? root.activeAccent : Theme.border
-                    border.width: 1
-
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.leftMargin: 16
-                        anchors.rightMargin: 16
-                        spacing: 12
-
-                        Text { text: "󰇀"; font.pixelSize: 18; color: root.cursorExpanded ? root.activeAccent : Theme.fgMuted }
-                        Text {
-                            text: root.cursorTheme
-                            color: Theme.fg
-                            font.pixelSize: 13
-                            font.bold: true
-                            font.family: "Outfit"
-                            Layout.fillWidth: true
-                        }
-                        Text {
-                            text: root.cursorExpanded ? "󰅃" : "󰅀"
-                            font.pixelSize: 16
-                            color: Theme.fgMuted
-                            font.family: "Outfit"
-                        }
-                    }
-
-                    TapHandler {
-                        onTapped: {
-                            root.cursorExpanded = !root.cursorExpanded
-                            root.gtkExpanded = false
-                            root.iconExpanded = false
-                        }
-                    }
-                }
-
-                // Expanded Selector List
-                Rectangle {
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: root.cursorExpanded ? Math.min(180, root.cursorThemes.length * 36) : 0
-                    height: Layout.preferredHeight
-                    visible: Layout.preferredHeight > 0
-                    color: Theme.bgSecondary
-                    border.color: Theme.border
-                    border.width: 1
-                    radius: 8
-                    clip: true
-                    Behavior on Layout.preferredHeight { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
-
-                    Flickable {
-                        anchors.fill: parent
-                        contentHeight: cursorColumn.height
-                        clip: true
-                        boundsBehavior: Flickable.StopAtBounds
-
-                        Column {
-                            id: cursorColumn
-                            width: parent.width
-
-                            Repeater {
-                                model: root.cursorThemes
-                                delegate: Rectangle {
-                                    width: cursorColumn.width
-                                    height: 36
-                                    color: root.cursorTheme === modelData ? Theme.redBg : "transparent"
-
-                                    Text {
-                                        anchors.left: parent.left
-                                        anchors.leftMargin: 16
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        text: modelData
-                                        color: root.cursorTheme === modelData ? root.activeAccent : Theme.fg
-                                        font.pixelSize: 13
-                                        font.family: "Outfit"
-                                    }
-
-                                    Rectangle {
-                                        anchors.right: parent.right
-                                        anchors.rightMargin: 16
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        width: 8; height: 8; radius: 4
-                                        color: root.activeAccent
-                                        visible: root.cursorTheme === modelData
-                                    }
-
-                                    TapHandler {
-                                        onTapped: {
-                                            root.cursorTheme = modelData
-                                            root.applyTheme("cursor-theme", modelData)
-                                            root.cursorExpanded = false
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            Item { height: 10 }
-            
+            // ── SECTION 2: CUSTOM ACCENT ──────────────────────────────────
             Text {
-                Layout.alignment: Qt.AlignHCenter
-                text: "Select any accent or theme configuration to apply it instantly."
-                font.pixelSize: 10
-                color: Theme.fgDark
-                font.family: "Outfit"
+                text: "CUSTOM ACCENT COLOR"
+                font.pixelSize: 11; font.bold: true; font.family: Theme.fontFamily; color: Theme.fgMuted
             }
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+
+                Repeater {
+                    model: root.accentSwatches
+                    delegate: Rectangle {
+                        width: 28; height: 28; radius: 14
+                        color: modelData
+                        border.color: Theme.red.toString().toLowerCase() === modelData.toLowerCase() ? "#ffffff" : "transparent"
+                        border.width: 2
+                        TapHandler {
+                            onTapped: {
+                                root.hexInput = modelData.toUpperCase()
+                                root.setKey("accent", modelData)
+                            }
+                        }
+                    }
+                }
+
+                Item { Layout.fillWidth: true }
+
+                Rectangle {
+                    width: 110; height: 32; radius: 6
+                    color: Theme.bgSecondary; border.color: Theme.border
+                    TextInput {
+                        id: hexField
+                        anchors.fill: parent; anchors.margins: 6
+                        verticalAlignment: TextInput.AlignVCenter
+                        text: root.hexInput
+                        color: Theme.fg
+                        font.pixelSize: 12; font.family: Theme.monoFont
+                        onAccepted: {
+                            if (/^#[0-9a-fA-F]{6}$/.test(text.trim())) root.setKey("accent", text.trim())
+                        }
+                    }
+                }
+            }
+
+            // ── SECTION 3: GLASSMORPHISM & BAR STUDIO ─────────────────────
+            Text {
+                text: "SHELL GLASS & BAR STUDIO"
+                font.pixelSize: 11; font.bold: true; font.family: Theme.fontFamily; color: Theme.fgMuted
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+
+                ToggleChip {
+                    label: "Floating Bar"
+                    checked: Theme.barStyle === "floating"
+                    onToggled: root.setKey("bar.style", Theme.barStyle === "floating" ? "docked" : "floating")
+                }
+                ToggleChip {
+                    label: Theme.barPosition === "top" ? "Position: Top" : "Position: Bottom"
+                    checked: Theme.barPosition === "bottom"
+                    onToggled: root.setKey("bar.position", Theme.barPosition === "top" ? "bottom" : "top")
+                }
+                ToggleChip {
+                    label: "Accent Glow Line"
+                    checked: Theme.accentLine
+                    onToggled: root.setKey("accentLine", (!Theme.accentLine).toString())
+                }
+            }
+
+            GridLayout {
+                Layout.fillWidth: true
+                columns: 2
+                columnSpacing: 10
+                rowSpacing: 8
+
+                StepControl {
+                    label: "Glass Opacity"
+                    valueText: Math.round(Theme.surfaceOpacity * 100) + "%"
+                    onDec: root.setKey("surfaceOpacity", Math.max(0.35, Theme.surfaceOpacity - 0.05).toFixed(2))
+                    onInc: root.setKey("surfaceOpacity", Math.min(1.0, Theme.surfaceOpacity + 0.05).toFixed(2))
+                }
+                StepControl {
+                    label: "Shell Corner Radius"
+                    valueText: Theme.radius + "px"
+                    onDec: root.setKey("radius", Math.max(0, Theme.radius - 2))
+                    onInc: root.setKey("radius", Math.min(24, Theme.radius + 2))
+                }
+                StepControl {
+                    label: "Bar Height"
+                    valueText: Theme.barHeight + "px"
+                    onDec: root.setKey("bar.height", Math.max(32, Theme.barHeight - 2))
+                    onInc: root.setKey("bar.height", Math.min(56, Theme.barHeight + 2))
+                }
+                StepControl {
+                    label: "Floating Outer Margin"
+                    valueText: Theme.barMargin + "px"
+                    onDec: root.setKey("bar.margin", Math.max(0, Theme.barMargin - 1))
+                    onInc: root.setKey("bar.margin", Math.min(20, Theme.barMargin + 1))
+                }
+            }
+
+            Text {
+                text: "BAR MODULES"
+                font.pixelSize: 11; font.bold: true; font.family: Theme.fontFamily; color: Theme.fgMuted
+            }
+
+            Flow {
+                Layout.fillWidth: true
+                spacing: 8
+
+                ToggleChip { label: "Window Title";    checked: Theme.barShowTitle;      onToggled: root.setKey("bar.showTitle", (!Theme.barShowTitle).toString()) }
+                ToggleChip { label: "Live Media Pill"; checked: Theme.barShowMedia;      onToggled: root.setKey("bar.showMedia", (!Theme.barShowMedia).toString()) }
+                ToggleChip { label: "CAVA Visualizer"; checked: Theme.barShowVisualizer; onToggled: root.setKey("bar.showVisualizer", (!Theme.barShowVisualizer).toString()) }
+                ToggleChip { label: "CPU/RAM/Temp";    checked: Theme.barShowStats;      onToggled: root.setKey("bar.showStats", (!Theme.barShowStats).toString()) }
+                ToggleChip { label: "System Tray";     checked: Theme.barShowTray;       onToggled: root.setKey("bar.showTray", (!Theme.barShowTray).toString()) }
+                ToggleChip { label: "Clock";           checked: Theme.barShowClock;      onToggled: root.setKey("bar.showClock", (!Theme.barShowClock).toString()) }
+                ToggleChip { label: "Clock Seconds";   checked: Theme.barShowSeconds;    onToggled: root.setKey("bar.showSeconds", (!Theme.barShowSeconds).toString()) }
+                ToggleChip { label: "Glass Dock";      checked: Theme.dockEnabled;       onToggled: root.setKey("dock.enabled", (!Theme.dockEnabled).toString()) }
+                ToggleChip { label: "Dock Auto-Hide";  checked: Theme.dockAutoHide;      onToggled: root.setKey("dock.autoHide", (!Theme.dockAutoHide).toString()) }
+            }
+
+            // ── SECTION 4: HYPRLAND COMPOSITOR ────────────────────────────
+            Text {
+                text: "HYPRLAND COMPOSITOR (LIVE RELOAD)"
+                font.pixelSize: 11; font.bold: true; font.family: Theme.fontFamily; color: Theme.fgMuted
+            }
+
+            GridLayout {
+                Layout.fillWidth: true
+                columns: 2
+                columnSpacing: 10
+                rowSpacing: 8
+
+                StepControl {
+                    label: "Inner Gaps"
+                    valueText: Theme.hyprGapsIn + "px"
+                    onDec: root.setKey("hyprland.gapsIn", Math.max(0, Theme.hyprGapsIn - 1))
+                    onInc: root.setKey("hyprland.gapsIn", Math.min(24, Theme.hyprGapsIn + 1))
+                }
+                StepControl {
+                    label: "Outer Gaps"
+                    valueText: Theme.hyprGapsOut + "px"
+                    onDec: root.setKey("hyprland.gapsOut", Math.max(0, Theme.hyprGapsOut - 2))
+                    onInc: root.setKey("hyprland.gapsOut", Math.min(36, Theme.hyprGapsOut + 2))
+                }
+                StepControl {
+                    label: "Window Rounding"
+                    valueText: Theme.hyprRounding + "px"
+                    onDec: root.setKey("hyprland.rounding", Math.max(0, Theme.hyprRounding - 2))
+                    onInc: root.setKey("hyprland.rounding", Math.min(24, Theme.hyprRounding + 2))
+                }
+                StepControl {
+                    label: "Blur Passes"
+                    valueText: Theme.hyprBlurPasses.toString()
+                    onDec: root.setKey("hyprland.blurPasses", Math.max(1, Theme.hyprBlurPasses - 1))
+                    onInc: root.setKey("hyprland.blurPasses", Math.min(5, Theme.hyprBlurPasses + 1))
+                }
+            }
+
+            // ── SECTION 5: TYPOGRAPHY ─────────────────────────────────────
+            Text {
+                text: "UI FONT FAMILY"
+                font.pixelSize: 11; font.bold: true; font.family: Theme.fontFamily; color: Theme.fgMuted
+            }
+
+            Flow {
+                Layout.fillWidth: true
+                spacing: 8
+                Repeater {
+                    model: root.fontChoices
+                    delegate: ToggleChip {
+                        label: modelData
+                        checked: Theme.fontFamily === modelData
+                        onToggled: root.setKey("fontFamily", modelData)
+                    }
+                }
+            }
+
+            Item { height: 24 }
         }
     }
 
-    // Smooth Scrollbar with coordinate-mapping drag physics
     Scrollbar {
-        target: mainFlickable
-        topMargin: 80
+        target: pageFlickable
+        topMargin: 12
     }
 }

@@ -59,18 +59,18 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
         Column {
             spacing: 4
             Layout.fillWidth: true
-            Text { text: "Performance & Energy"; font.pixelSize: 14; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+            Text { text: "Performance & Energy"; font.pixelSize: 14; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
             Text { 
                 text: root.cpuName
                 font.pixelSize: 10
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
                 elide: Text.ElideRight
                 width: parent.width
             }
@@ -90,7 +90,7 @@ Item {
                 anchors.margins: 16
                 spacing: 12
 
-                Text { text: "Power Profile"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                Text { text: "Power Profile"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
 
                 RowLayout {
                     Layout.fillWidth: true
@@ -112,7 +112,7 @@ Item {
                                 font.pixelSize: 11
                                 font.bold: root.activeProfile === modelData
                                 color: root.activeProfile === modelData ? Theme.fg : Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             TapHandler {
@@ -131,7 +131,7 @@ Item {
             Layout.fillWidth: true
             spacing: 16
 
-            Text { text: "Resource Utilization"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+            Text { text: "Resource Utilization"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
 
             // CPU Bar
             Column {
@@ -139,9 +139,9 @@ Item {
                 spacing: 8
                 Row {
                     width: parent.width
-                    Text { text: "CPU Load"; font.pixelSize: 11; color: Theme.fg; font.family: "Outfit" }
+                    Text { text: "CPU Load"; font.pixelSize: 11; color: Theme.fg; font.family: Theme.fontFamily }
                     Item { width: 10; height: 1 }
-                    Text { text: SystemStats.cpu + "%"; font.pixelSize: 11; color: Theme.red; font.family: "Outfit"; font.bold: true }
+                    Text { text: SystemStats.cpu + "%"; font.pixelSize: 11; color: Theme.red; font.family: Theme.fontFamily; font.bold: true }
                 }
                 Rectangle {
                     width: parent.width
@@ -164,9 +164,9 @@ Item {
                 spacing: 8
                 Row {
                     width: parent.width
-                    Text { text: "Memory Usage"; font.pixelSize: 11; color: Theme.fg; font.family: "Outfit" }
+                    Text { text: "Memory Usage"; font.pixelSize: 11; color: Theme.fg; font.family: Theme.fontFamily }
                     Item { width: 10; height: 1 }
-                    Text { text: SystemStats.ram + "%"; font.pixelSize: 11; color: Theme.red; font.family: "Outfit"; font.bold: true }
+                    Text { text: SystemStats.ram + "%"; font.pixelSize: 11; color: Theme.red; font.family: Theme.fontFamily; font.bold: true }
                 }
                 Rectangle {
                     width: parent.width
@@ -189,9 +189,9 @@ Item {
                 spacing: 8
                 Row {
                     width: parent.width
-                    Text { text: "GPU Load"; font.pixelSize: 11; color: Theme.fg; font.family: "Outfit" }
+                    Text { text: "GPU Load"; font.pixelSize: 11; color: Theme.fg; font.family: Theme.fontFamily }
                     Item { width: 10; height: 1 }
-                    Text { text: SystemStats.gpu + "%"; font.pixelSize: 11; color: Theme.red; font.family: "Outfit"; font.bold: true }
+                    Text { text: SystemStats.gpu + "%"; font.pixelSize: 11; color: Theme.red; font.family: Theme.fontFamily; font.bold: true }
                 }
                 Rectangle {
                     width: parent.width
@@ -228,11 +228,11 @@ Item {
                         anchors.margins: 12
                         spacing: 10
 
-                        Text { text: "󰏈"; font.pixelSize: 18; color: Theme.red; font.family: "Outfit" }
+                        Text { text: "󰏈"; font.pixelSize: 18; color: Theme.red; font.family: Theme.fontFamily }
                         ColumnLayout {
                             spacing: 1
-                            Text { text: "CPU Temp"; font.pixelSize: 9; color: Theme.fgMuted; font.family: "Outfit" }
-                            Text { text: SystemStats.cpuTemp + "°C"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                            Text { text: "CPU Temp"; font.pixelSize: 9; color: Theme.fgMuted; font.family: Theme.fontFamily }
+                            Text { text: SystemStats.cpuTemp + "°C"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                         }
                     }
                 }
@@ -251,11 +251,11 @@ Item {
                         anchors.margins: 12
                         spacing: 10
 
-                        Text { text: "󰢮"; font.pixelSize: 18; color: Theme.red; font.family: "Outfit" }
+                        Text { text: "󰢮"; font.pixelSize: 18; color: Theme.red; font.family: Theme.fontFamily }
                         ColumnLayout {
                             spacing: 1
-                            Text { text: "GPU Temp"; font.pixelSize: 9; color: Theme.fgMuted; font.family: "Outfit" }
-                            Text { text: SystemStats.gpuTemp + "°C"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                            Text { text: "GPU Temp"; font.pixelSize: 9; color: Theme.fgMuted; font.family: Theme.fontFamily }
+                            Text { text: SystemStats.gpuTemp + "°C"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                         }
                     }
                 }

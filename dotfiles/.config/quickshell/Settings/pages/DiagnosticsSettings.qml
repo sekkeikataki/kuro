@@ -216,15 +216,13 @@ Item {
 
         command: ["sh", "-c", "printf \"========================================\\nSYSTEM DIAGNOSTICS & LOGS REPORT\\n========================================\\nGenerated on: $(date)\\nHostname: $(cat /etc/hostname)\\nKernel: $(uname -r)\\n\\nSYSTEM BOOT TIMINGS:\\n--------------------\\n$(systemd-analyze)\\n\\nSLOWEST BACKGROUND SERVICES (BLAME):\\n-------------------------------------\\n$(systemd-analyze blame | head -n 15)\\n\\nRECENT SYSTEMD CORE CRASHES:\\n----------------------------\\n$(coredumpctl list -r -n 15 2>/dev/null || echo 'No core dumps logged.')\\n\\nRECENT KERNEL ERROR LOGS:\\n-------------------------\\n$(journalctl -p 3 -xb -n 30 --no-pager)\\n\\n\" > " + targetFile]
         running: false
-        onRunningChanged: {
-            if (!running) {
-                root.exportRunning = false;
-                if (exitCode === 0)
-                    root.reportStatus = "SUCCESS: Diagnostic report saved to ~/System_Diagnostic_Report.txt";
-                else
-                    root.reportStatus = "ERROR: Failed to export report.";
-                statusTimer.start();
-            }
+        onExited: (exitCode) => {
+            root.exportRunning = false;
+            if (exitCode === 0)
+                root.reportStatus = "SUCCESS: Diagnostic report saved to ~/System_Diagnostic_Report.txt";
+            else
+                root.reportStatus = "ERROR: Failed to export report.";
+            statusTimer.start();
         }
     }
 
@@ -253,7 +251,7 @@ Item {
             width: parent.width - 24
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
             // Header Row
@@ -269,14 +267,14 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: root.reportStatus !== "" ? root.reportStatus : "Examine boot initialization speeds, analyze service blame timing, and audit core logs."
                         font.pixelSize: 10
                         color: root.reportStatus.includes("SUCCESS") ? Theme.green : (root.reportStatus.includes("ERROR") ? Theme.red : Theme.fgMuted)
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -307,7 +305,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -346,7 +344,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -374,7 +372,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
@@ -398,7 +396,7 @@ Item {
                             font.pixelSize: 13
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Item {
@@ -410,7 +408,7 @@ Item {
                             font.pixelSize: 11
                             font.bold: true
                             color: Theme.red
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -511,7 +509,7 @@ Item {
                                     text: "Kernel Init"
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
@@ -519,7 +517,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -544,7 +542,7 @@ Item {
                                     text: "Initrd Load"
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
@@ -552,7 +550,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -577,7 +575,7 @@ Item {
                                     text: "Userspace Load"
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
@@ -585,7 +583,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -622,7 +620,7 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         ColumnLayout {
@@ -646,7 +644,7 @@ Item {
                                         text: model.service
                                         font.pixelSize: 10
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         Layout.fillWidth: true
                                         elide: Text.ElideRight
                                     }
@@ -656,7 +654,7 @@ Item {
                                         font.pixelSize: 10
                                         font.bold: true
                                         color: Theme.red
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -669,7 +667,7 @@ Item {
                             visible: blameModel.count === 0
                             text: "No startup service metrics available."
                             font.pixelSize: 10
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fgMuted
                         }
 
@@ -696,7 +694,7 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         ColumnLayout {
@@ -725,7 +723,7 @@ Item {
                                             font.pixelSize: 10
                                             font.bold: true
                                             color: Theme.fg
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                             elide: Text.ElideRight
                                         }
 
@@ -733,7 +731,7 @@ Item {
                                             text: model.time + " • " + model.size
                                             font.pixelSize: 8
                                             color: Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -752,7 +750,7 @@ Item {
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: Theme.red
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -779,7 +777,7 @@ Item {
                             Text {
                                 text: "No system core crashes registered."
                                 font.pixelSize: 10
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 color: Theme.fgMuted
                                 Layout.alignment: Qt.AlignHCenter
                             }
@@ -801,7 +799,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Item {
@@ -825,7 +823,7 @@ Item {
                             font.pixelSize: 9
                             font.bold: true
                             color: root.activeLogLevel === "3" ? Theme.fg : Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {
@@ -850,7 +848,7 @@ Item {
                             font.pixelSize: 9
                             font.bold: true
                             color: root.activeLogLevel === "4" ? Theme.fg : Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {
@@ -875,7 +873,7 @@ Item {
                             font.pixelSize: 9
                             font.bold: true
                             color: root.activeLogLevel === "6" ? Theme.fg : Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {
@@ -917,7 +915,7 @@ Item {
 
                         Layout.fillWidth: true
                         font.pixelSize: 11
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         color: Theme.fg
                         clip: true
                         onTextChanged: root.logSearchQuery = text
@@ -925,7 +923,7 @@ Item {
                         Text {
                             text: "Type to filter log lines dynamically..."
                             font.pixelSize: 11
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fgDark
                             visible: parent.text === ""
                             anchors.fill: parent
@@ -937,7 +935,7 @@ Item {
                     Text {
                         text: "✕"
                         font.pixelSize: 9
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         color: Theme.fgMuted
                         visible: searchField.text !== ""
 
@@ -968,7 +966,7 @@ Item {
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.preferredWidth: 60
                     }
 
@@ -977,7 +975,7 @@ Item {
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.preferredWidth: 120
                     }
 
@@ -986,7 +984,7 @@ Item {
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.fillWidth: true
                     }
 
@@ -1019,7 +1017,7 @@ Item {
                                 text: model.time
                                 font.pixelSize: 10
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.preferredWidth: 60
                                 Layout.alignment: Qt.AlignTop
                             }
@@ -1029,7 +1027,7 @@ Item {
                                 font.pixelSize: 10
                                 font.bold: true
                                 color: root.activeLogLevel === "3" ? Theme.red : (root.activeLogLevel === "4" ? Theme.yellow : "#38bdf8")
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.preferredWidth: 120
                                 elide: Text.ElideRight
                                 Layout.alignment: Qt.AlignTop
@@ -1041,7 +1039,7 @@ Item {
                                 text: model.message
                                 font.pixelSize: 10
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 wrapMode: Text.Wrap
                                 Layout.fillWidth: true
                                 Layout.alignment: Qt.AlignTop
@@ -1066,7 +1064,7 @@ Item {
                         anchors.centerIn: parent
                         text: "No matching boot logs in this scope."
                         font.pixelSize: 10
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         color: Theme.fgMuted
                     }
 
@@ -1127,7 +1125,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                     horizontalAlignment: Text.AlignHCenter
                     Layout.alignment: Qt.AlignHCenter
                 }
@@ -1136,7 +1134,7 @@ Item {
                     text: "Exporting logs and boot analytics asynchronously."
                     font.pixelSize: 9
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                     horizontalAlignment: Text.AlignHCenter
                     Layout.alignment: Qt.AlignHCenter
                     elide: Text.ElideRight

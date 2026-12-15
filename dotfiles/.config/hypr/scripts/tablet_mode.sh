@@ -5,7 +5,7 @@
 #          replicating the Windows "Tablet Mode" experience:
 #          - Starts the on-screen touch keyboard (wvkbd)
 #          - Enables accelerometer auto-rotation
-#          Triggered by the 'switch' binds in hyprland.conf; those binds
+#          Triggered by the 'switch' binds in hyprland.lua; those binds
 #          never fire on hardware without a tablet-mode switch.
 # Dependencies (optional): wvkbd, iio-sensor-proxy, jq
 # Usage: ./tablet_mode.sh [on|off]
@@ -16,9 +16,9 @@ reset_rotation() {
     local internal
     internal=$(hyprctl monitors all -j | jq -r '.[].name' | grep -m1 '^eDP')
     [[ -z "$internal" ]] && return
-    hyprctl keyword monitor "$internal, preferred, auto, 1, transform, 0" >/dev/null
-    hyprctl keyword input:touchdevice:transform 0 >/dev/null
-    hyprctl keyword input:tablet:transform 0 >/dev/null
+    hyprctl eval "hl.monitor({ output = \"$internal\", mode = \"preferred\", position = \"auto\", scale = 1, transform = 0 })" >/dev/null
+    hyprctl eval 'hl.config({ input = { touchdevice = { transform = 0 } } })' >/dev/null
+    hyprctl eval 'hl.config({ input = { tablet = { transform = 0 } } })' >/dev/null
 }
 
 case "$1" in

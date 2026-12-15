@@ -61,7 +61,7 @@ Item {
             runDriverAction("Removing " + moduleName + " from blacklist...", ["sh", "-c", cmd]);
         } else {
             // Add to blacklist
-            cmd = "mkdir -p /etc/modprobe.d && touch /etc/modprobe.d/blacklist.conf && grep -q 'blacklist " + moduleName + "' /etc/modprobe.d/blacklist.conf || pkexec sh -c 'echo \"blacklist " + moduleName + "\" >> /etc/modprobe.d/blacklist.conf'";
+            cmd = "pkexec sh -c 'mkdir -p /etc/modprobe.d && touch /etc/modprobe.d/blacklist.conf && (grep -q \"blacklist " + moduleName + "\" /etc/modprobe.d/blacklist.conf || echo \"blacklist " + moduleName + "\" >> /etc/modprobe.d/blacklist.conf)'";
             runDriverAction("Blacklisting " + moduleName + " module...", ["sh", "-c", cmd]);
         }
     }
@@ -109,7 +109,7 @@ Item {
                         if (parts.length >= 3) {
                             let name = parts[0];
                             let size = parseInt(parts[1]);
-                            let usedBy = parts.length > 2 ? parts[2] : "0";
+                            let usedBy = parts.length > 3 ? parts[3] : "0";
                             // Format size to KB
                             let sizeStr = (size / 1024).toFixed(1) + " KB";
                             moduleModel.append({
@@ -233,7 +233,7 @@ Item {
             width: parent.width - 24
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
             // Header Section
@@ -249,14 +249,14 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: root.driverActionStatus !== "" ? root.driverActionStatus : "Audit loaded kernel modules, inspect active PCI system drivers, and manage hardware overrides."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -277,7 +277,7 @@ Item {
                         text: "Refresh"
                         font.pixelSize: 11
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     HoverHandler {
@@ -298,7 +298,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             ColumnLayout {
@@ -310,7 +310,7 @@ Item {
 
                     delegate: Rectangle {
                         Layout.fillWidth: true
-                        height: pciCol.implicitHeight + 24
+                        implicitHeight: pciCol.implicitHeight + 24
                         radius: 10
                         color: Theme.bgTertiary
                         border.color: model.driver !== "N/A" ? Theme.red : Theme.border
@@ -346,7 +346,7 @@ Item {
                                     font.pixelSize: 10
                                     font.bold: true
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Item {
@@ -367,7 +367,7 @@ Item {
                                         font.pixelSize: 8
                                         font.bold: true
                                         color: model.driver !== "N/A" ? Theme.green : Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -379,7 +379,7 @@ Item {
                                 font.pixelSize: 11
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 wrapMode: Text.Wrap
                                 Layout.fillWidth: true
                             }
@@ -392,7 +392,7 @@ Item {
                                     text: "Driver in use: " + model.driver
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
@@ -405,7 +405,7 @@ Item {
                                     text: "Kernel Modules: " + model.modules
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
@@ -429,7 +429,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Item {
@@ -462,7 +462,7 @@ Item {
 
                             Layout.fillWidth: true
                             font.pixelSize: 10
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             color: Theme.fg
                             clip: true
                             onTextChanged: root.moduleSearchQuery = text
@@ -471,7 +471,7 @@ Item {
                                 text: "Search modules..."
                                 font.pixelSize: 10
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 visible: parent.text === ""
                                 anchors.fill: parent
                                 verticalAlignment: TextInput.AlignVCenter
@@ -513,7 +513,7 @@ Item {
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.preferredWidth: 140
                     }
 
@@ -522,7 +522,7 @@ Item {
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.preferredWidth: 100
                     }
 
@@ -531,7 +531,7 @@ Item {
                         font.pixelSize: 9
                         font.bold: true
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.fillWidth: true
                     }
 
@@ -569,7 +569,7 @@ Item {
                                 font.pixelSize: 10
                                 font.bold: true
                                 color: model.isBlacklisted ? Theme.red : Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.preferredWidth: 140
                                 elide: Text.ElideRight
                             }
@@ -578,7 +578,7 @@ Item {
                                 text: model.size
                                 font.pixelSize: 10
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.preferredWidth: 100
                             }
 
@@ -586,7 +586,7 @@ Item {
                                 text: model.usedBy
                                 font.pixelSize: 10
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.fillWidth: true
                                 elide: Text.ElideRight
                             }
@@ -606,7 +606,7 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: true
                                     color: model.isBlacklisted ? Theme.red : Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 TapHandler {

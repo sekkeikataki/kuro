@@ -196,7 +196,7 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 20
 
             Text {
@@ -204,7 +204,7 @@ Item {
                 font.pixelSize: 14
                 font.bold: true
                 color: Theme.fg
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             // ═══════════════════════════════════════════
@@ -245,7 +245,7 @@ Item {
                             text: "System Language"
                             font.pixelSize: 11
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
@@ -253,14 +253,14 @@ Item {
                             font.pixelSize: 16
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
                             text: "Active LANG environment variable"
                             font.pixelSize: 9
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
 
@@ -275,7 +275,7 @@ Item {
                             anchors.centerIn: parent
                             spacing: 4
                             Text { text: "󰗊"; font.pixelSize: 10; color: "#22ff22" }
-                            Text { text: "Active"; font.pixelSize: 9; color: Theme.fg; font.family: "Outfit" }
+                            Text { text: "Active"; font.pixelSize: 9; color: Theme.fg; font.family: Theme.fontFamily }
                         }
                     }
                 }
@@ -289,12 +289,12 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
                 Layout.fillWidth: true
-                height: localeGrid.implicitHeight + 32
+                implicitHeight: localeGrid.implicitHeight + 32
                 radius: 10
                 color: Theme.bgTertiary
                 border.color: Theme.border
@@ -312,41 +312,41 @@ Item {
                     RowLayout {
                         spacing: 8
                         Text { text: "󰗊"; font.pixelSize: 14; color: Theme.red }
-                        Text { text: "LANG"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                        Text { text: "LANG"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                     }
-                    Text { text: root.langValue; font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit"; Layout.fillWidth: true }
+                    Text { text: root.langValue; font.pixelSize: 11; color: Theme.fgMuted; font.family: Theme.fontFamily; Layout.fillWidth: true }
 
                     // LC_NUMERIC
                     RowLayout {
                         spacing: 8
                         Text { text: "󰎠"; font.pixelSize: 14; color: Theme.yellow }
-                        Text { text: "LC_NUMERIC"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                        Text { text: "LC_NUMERIC"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                     }
-                    Text { text: root.lcNumeric; font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit"; Layout.fillWidth: true }
+                    Text { text: root.lcNumeric; font.pixelSize: 11; color: Theme.fgMuted; font.family: Theme.fontFamily; Layout.fillWidth: true }
 
                     // LC_TIME
                     RowLayout {
                         spacing: 8
                         Text { text: "󰥔"; font.pixelSize: 14; color: Theme.green }
-                        Text { text: "LC_TIME"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                        Text { text: "LC_TIME"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                     }
-                    Text { text: root.lcTime; font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit"; Layout.fillWidth: true }
+                    Text { text: root.lcTime; font.pixelSize: 11; color: Theme.fgMuted; font.family: Theme.fontFamily; Layout.fillWidth: true }
 
                     // LC_MONETARY
                     RowLayout {
                         spacing: 8
                         Text { text: "󰸶"; font.pixelSize: 14; color: Theme.yellow }
-                        Text { text: "LC_MONETARY"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                        Text { text: "LC_MONETARY"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                     }
-                    Text { text: root.lcMonetary; font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit"; Layout.fillWidth: true }
+                    Text { text: root.lcMonetary; font.pixelSize: 11; color: Theme.fgMuted; font.family: Theme.fontFamily; Layout.fillWidth: true }
 
                     // LC_MESSAGES
                     RowLayout {
                         spacing: 8
                         Text { text: "󰍡"; font.pixelSize: 14; color: Theme.red }
-                        Text { text: "LC_MESSAGES"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                        Text { text: "LC_MESSAGES"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                     }
-                    Text { text: root.lcMessages; font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit"; Layout.fillWidth: true }
+                    Text { text: root.lcMessages; font.pixelSize: 11; color: Theme.fgMuted; font.family: Theme.fontFamily; Layout.fillWidth: true }
                 }
             }
 
@@ -358,7 +358,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
@@ -399,14 +399,14 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
                             text: root.activeKeymap
                             font.pixelSize: 11
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             elide: Text.ElideRight
                             Layout.fillWidth: true
                         }
@@ -415,7 +415,7 @@ Item {
                             text: "Configured: " + root.currentKbLayout
                             font.pixelSize: 9
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
                 }
@@ -429,12 +429,12 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
                 Layout.fillWidth: true
-                height: kbLayoutCol.implicitHeight + 32
+                implicitHeight: kbLayoutCol.implicitHeight + 32
                 radius: 10
                 color: Theme.bgTertiary
                 border.color: Theme.border
@@ -450,7 +450,7 @@ Item {
                         text: "Tap a layout to switch"
                         font.pixelSize: 10
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Repeater {
@@ -482,7 +482,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: isCurrent
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     Layout.fillWidth: true
                                 }
 
@@ -491,13 +491,13 @@ Item {
                                     font.pixelSize: 9
                                     font.bold: isCurrent
                                     color: isCurrent ? Theme.red : Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
                             }
 
                             TapHandler {
                                 onTapped: {
-                                    root.runAction(["hyprctl", "keyword", "input:kb_layout", modelData])
+                                    root.runAction(["hyprctl", "eval", 'hl.config({ input = { kb_layout = "' + modelData + '" } }})'])
                                 }
                             }
                         }
@@ -509,7 +509,7 @@ Item {
                         text: "No keyboard layouts detected"
                         font.pixelSize: 10
                         color: Theme.fgDark
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
                 }
             }
@@ -522,12 +522,12 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
                 Layout.fillWidth: true
-                height: tzLayout.implicitHeight + 32
+                implicitHeight: tzLayout.implicitHeight + 32
                 radius: 10
                 color: Theme.bgTertiary
                 border.color: Theme.border
@@ -569,14 +569,14 @@ Item {
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: "System Timezone"
                                 font.pixelSize: 9
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                         }
 
@@ -591,7 +591,7 @@ Item {
                                 anchors.centerIn: parent
                                 spacing: 4
                                 Text { text: root.ntpSynced ? "󰄲" : "󰂭"; font.pixelSize: 10; color: root.ntpSynced ? "#22ff22" : "#ff3333" }
-                                Text { text: root.ntpSynced ? "NTP Sync" : "No Sync"; font.pixelSize: 9; color: Theme.fg; font.family: "Outfit" }
+                                Text { text: root.ntpSynced ? "NTP Sync" : "No Sync"; font.pixelSize: 9; color: Theme.fg; font.family: Theme.fontFamily }
                             }
                         }
                     }
@@ -604,14 +604,14 @@ Item {
                         rowSpacing: 8
                         columnSpacing: 20
 
-                        Text { text: "NTP Service"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                        Text { text: root.ntpActive ? "Active" : "Inactive"; font.pixelSize: 11; color: root.ntpActive ? Theme.green : Theme.fgMuted; font.family: "Outfit" }
+                        Text { text: "NTP Service"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                        Text { text: root.ntpActive ? "Active" : "Inactive"; font.pixelSize: 11; color: root.ntpActive ? Theme.green : Theme.fgMuted; font.family: Theme.fontFamily }
 
-                        Text { text: "NTP Synchronized"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                        Text { text: root.ntpSynced ? "Yes" : "No"; font.pixelSize: 11; color: root.ntpSynced ? Theme.green : Theme.fgMuted; font.family: "Outfit" }
+                        Text { text: "NTP Synchronized"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                        Text { text: root.ntpSynced ? "Yes" : "No"; font.pixelSize: 11; color: root.ntpSynced ? Theme.green : Theme.fgMuted; font.family: Theme.fontFamily }
 
-                        Text { text: "RTC in Local TZ"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                        Text { text: root.rtcInLocalTz; font.pixelSize: 11; color: Theme.fgMuted; font.family: "Outfit" }
+                        Text { text: "RTC in Local TZ"; font.pixelSize: 11; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                        Text { text: root.rtcInLocalTz; font.pixelSize: 11; color: Theme.fgMuted; font.family: Theme.fontFamily }
                     }
                 }
             }
@@ -624,7 +624,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
@@ -661,7 +661,7 @@ Item {
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.alignment: Qt.AlignHCenter
                             }
 
@@ -669,7 +669,7 @@ Item {
                                 text: "Number"
                                 font.pixelSize: 9
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.alignment: Qt.AlignHCenter
                             }
                         }
@@ -705,7 +705,7 @@ Item {
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.alignment: Qt.AlignHCenter
                             }
 
@@ -713,7 +713,7 @@ Item {
                                 text: "Date & Time"
                                 font.pixelSize: 9
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.alignment: Qt.AlignHCenter
                             }
                         }
@@ -749,7 +749,7 @@ Item {
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.alignment: Qt.AlignHCenter
                             }
 
@@ -757,7 +757,7 @@ Item {
                                 text: "Currency"
                                 font.pixelSize: 9
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.alignment: Qt.AlignHCenter
                             }
                         }

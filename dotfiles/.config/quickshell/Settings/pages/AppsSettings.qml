@@ -117,7 +117,7 @@ Item {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.topMargin: 40
+        anchors.topMargin: 8
         spacing: 16
 
         // Search Bar Area
@@ -150,7 +150,7 @@ Item {
                         Layout.fillWidth: true
                         color: Theme.fg
                         font.pixelSize: 13
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         selectByMouse: true
                         
                         // Custom ghost placeholder text
@@ -158,7 +158,7 @@ Item {
                             text: "Search installed packages..."
                             color: Theme.fgDark
                             font.pixelSize: 13
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             visible: searchInput.text === ""
                             anchors.fill: parent
                             verticalAlignment: Text.AlignVCenter
@@ -276,7 +276,7 @@ Item {
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 elide: Text.ElideRight
                             }
 
@@ -284,7 +284,7 @@ Item {
                                 text: model.version
                                 font.pixelSize: 10
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
                         }
 
@@ -303,7 +303,7 @@ Item {
                                 font.pixelSize: 11
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             TapHandler {
@@ -342,7 +342,7 @@ Item {
                                     text: "Loading metadata..."
                                     font.pixelSize: 11
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
                             }
 
@@ -356,7 +356,7 @@ Item {
                                     text: model.description
                                     font.pixelSize: 11
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     wrapMode: Text.Wrap
                                     Layout.fillWidth: true
                                     maximumLineCount: 2
@@ -371,14 +371,14 @@ Item {
                                         text: "Size: " + (model.installedSize ? model.installedSize : "Calculating...")
                                         font.pixelSize: 10
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
                                         text: "Project: " + (model.url ? model.url : "Unknown")
                                         font.pixelSize: 10
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }

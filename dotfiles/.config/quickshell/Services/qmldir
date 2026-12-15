@@ -3,4 +3,4 @@ singleton Hyprland Hyprland.qml
 singleton SystemStats SystemStats.qml
 singleton ShellState ShellState.qml
 singleton NotificationService NotificationService.qml
-singleton AiService AiService.qml
+singleton AudioVisualizer AudioVisualizer.qml

@@ -172,8 +172,8 @@ Item {
 
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
-            spacing: 24
+            anchors.topMargin: 8
+            spacing: 20
 
             // Header Section
             RowLayout {
@@ -187,14 +187,14 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: "Manage user shells, prompt engines, frameworks, and command aliases dynamically."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -236,7 +236,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -260,7 +260,7 @@ Item {
             // User Shell Card
             Rectangle {
                 Layout.fillWidth: true
-                height: shellLayout.implicitHeight + 32
+                implicitHeight: shellLayout.implicitHeight + 32
                 radius: 10
                 color: Theme.bgTertiary
                 border.color: Theme.border
@@ -284,14 +284,14 @@ Item {
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: "Choose your primary shell. Modifying requires authentication."
                                 font.pixelSize: 10
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -303,7 +303,7 @@ Item {
                         // Active shell badge
                         Rectangle {
                             height: 24
-                            width: activeShellText.implicitWidth + 16
+                            implicitWidth: activeShellText.implicitWidth + 16
                             radius: 12
                             color: Theme.redBg
                             border.color: Theme.red
@@ -317,7 +317,7 @@ Item {
                                 font.pixelSize: 10
                                 font.bold: true
                                 color: Theme.red
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -333,7 +333,7 @@ Item {
                             model: shellsModel
 
                             delegate: Rectangle {
-                                width: shellLabel.implicitWidth + 36
+                                implicitWidth: shellLabel.implicitWidth + 36
                                 height: 32
                                 radius: 6
                                 color: root.currentShell === model.path ? Theme.redBg : (shellBtnHover.hovered ? Theme.bgSecondary : Theme.bg)
@@ -354,7 +354,7 @@ Item {
                                         id: shellLabel
 
                                         text: model.name
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         font.pixelSize: 10
                                         font.bold: root.currentShell === model.path
                                         color: root.currentShell === model.path ? Theme.fg : Theme.fgMuted
@@ -393,13 +393,13 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             // Starship Card
             Rectangle {
                 Layout.fillWidth: true
-                height: starshipLayout.implicitHeight + 32
+                implicitHeight: starshipLayout.implicitHeight + 32
                 radius: 10
                 color: Theme.bgTertiary
                 border.color: Theme.border
@@ -439,14 +439,14 @@ Item {
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Text {
                                 text: "The minimal, blazing-fast, and infinitely customizable prompt for any shell."
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -456,21 +456,21 @@ Item {
                         }
 
                         Rectangle {
-                            height: 18
-                            width: statusText.implicitWidth + 12
-                            radius: 4
-                            color: root.starshipInstalled ? Qt.rgba(Theme.green.r, Theme.green.g, Theme.green.b, 0.1) : Theme.bgSecondary
+                            implicitHeight: 22
+                            implicitWidth: statusText.implicitWidth + 18
+                            radius: 6
+                            color: root.starshipInstalled ? Qt.rgba(Theme.green.r, Theme.green.g, Theme.green.b, 0.12) : Theme.bgSecondary
                             border.color: root.starshipInstalled ? Theme.green : Theme.border
-                            border.width: 0.5
+                            border.width: 1
 
                             Text {
                                 id: statusText
-
+                                anchors.centerIn: parent
                                 text: root.starshipInstalled ? "Installed" : "Not Found"
-                                font.pixelSize: 8
+                                font.pixelSize: 10
                                 font.bold: true
                                 color: root.starshipInstalled ? Theme.green : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -515,7 +515,7 @@ Item {
                                         text: modelData.name + " Integration"
                                         font.pixelSize: 10
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         Layout.fillWidth: true
                                     }
 
@@ -605,14 +605,14 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
                                     text: "Zsh themes and helper configurations."
                                     font.pixelSize: 8
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -631,7 +631,7 @@ Item {
                                 font.pixelSize: 9
                                 font.bold: true
                                 color: root.omzInstalled ? Theme.green : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Item {
@@ -641,7 +641,7 @@ Item {
                             // Action button
                             Rectangle {
                                 height: 22
-                                width: actionLabelOMZ.implicitWidth + 16
+                                implicitWidth: actionLabelOMZ.implicitWidth + 16
                                 radius: 4
                                 color: actionBtnOMZHover.hovered ? Theme.bgSecondary : Theme.bg
                                 border.color: actionBtnOMZHover.hovered ? Theme.red : Theme.border
@@ -655,7 +655,7 @@ Item {
                                     font.pixelSize: 8
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 HoverHandler {
@@ -718,14 +718,14 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
                                     text: "Fish shell configuration and theme loader."
                                     font.pixelSize: 8
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -744,7 +744,7 @@ Item {
                                 font.pixelSize: 9
                                 font.bold: true
                                 color: root.omfInstalled ? Theme.green : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Item {
@@ -754,7 +754,7 @@ Item {
                             // Action button
                             Rectangle {
                                 height: 22
-                                width: actionLabelOMF.implicitWidth + 16
+                                implicitWidth: actionLabelOMF.implicitWidth + 16
                                 radius: 4
                                 color: actionBtnOMFHover.hovered ? Theme.bgSecondary : Theme.bg
                                 border.color: actionBtnOMFHover.hovered ? Theme.red : Theme.border
@@ -768,7 +768,7 @@ Item {
                                     font.pixelSize: 8
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 HoverHandler {
@@ -814,14 +814,14 @@ Item {
                         font.pixelSize: 12
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: "Create custom alias shortcuts for your shells safely."
                         font.pixelSize: 9
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -854,7 +854,7 @@ Item {
                             font.pixelSize: 9
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -879,7 +879,7 @@ Item {
             // Inline Alias Editor Card
             Rectangle {
                 Layout.fillWidth: true
-                height: root.showAliasEditor ? editorLayout.implicitHeight + 24 : 0
+                implicitHeight: root.showAliasEditor ? editorLayout.implicitHeight + 24 : 0
                 visible: root.showAliasEditor
                 clip: true
                 radius: 10
@@ -899,7 +899,7 @@ Item {
                         font.pixelSize: 10
                         font.bold: true
                         color: Theme.red
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     RowLayout {
@@ -910,12 +910,13 @@ Item {
                         ColumnLayout {
                             spacing: 4
                             Layout.fillWidth: true
+                            Layout.preferredWidth: 1
 
                             Text {
                                 text: "Alias Shortcut"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Rectangle {
@@ -932,7 +933,7 @@ Item {
                                     anchors.fill: parent
                                     anchors.margins: 6
                                     font.pixelSize: 10
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     color: Theme.fg
                                     clip: true
                                     text: root.aliasEditName
@@ -954,7 +955,7 @@ Item {
                                 text: "Expansion Command"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             Rectangle {
@@ -971,7 +972,7 @@ Item {
                                     anchors.fill: parent
                                     anchors.margins: 6
                                     font.pixelSize: 10
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     color: Theme.fg
                                     clip: true
                                     text: root.aliasEditCommand
@@ -1006,7 +1007,7 @@ Item {
                                 text: "Cancel"
                                 font.pixelSize: 9
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             TapHandler {
@@ -1031,7 +1032,7 @@ Item {
                                 font.pixelSize: 9
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             TapHandler {
@@ -1081,7 +1082,7 @@ Item {
                         Text {
                             anchors.centerIn: parent
                             text: modelData.toUpperCase()
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             font.pixelSize: 9
                             font.bold: true
                             color: root.selectedAliasShell === modelData ? Theme.fg : Theme.fgMuted
@@ -1144,14 +1145,14 @@ Item {
                                         font.pixelSize: 11
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     // Managed Badge
                                     Rectangle {
                                         visible: model.managed
                                         height: 14
-                                        width: mBadgeText.implicitWidth + 8
+                                        implicitWidth: mBadgeText.implicitWidth + 8
                                         radius: 3
                                         color: Theme.redBg
                                         border.color: Theme.red
@@ -1165,7 +1166,7 @@ Item {
                                             font.pixelSize: 7
                                             font.bold: true
                                             color: Theme.red
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -1173,7 +1174,7 @@ Item {
                                     Rectangle {
                                         visible: !model.managed
                                         height: 14
-                                        width: uBadgeText.implicitWidth + 8
+                                        implicitWidth: uBadgeText.implicitWidth + 8
                                         radius: 3
                                         color: Theme.bgSecondary
                                         border.color: Theme.border
@@ -1187,7 +1188,7 @@ Item {
                                             font.pixelSize: 7
                                             font.bold: true
                                             color: Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -1198,7 +1199,7 @@ Item {
                                     text: model.command
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
@@ -1294,7 +1295,7 @@ Item {
                 visible: !root.hasAliasesForShell(root.selectedAliasShell)
                 text: "No aliases defined in " + root.selectedAliasShell.toUpperCase() + "."
                 font.pixelSize: 10
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
                 font.italic: true
                 color: Theme.fgDark
                 leftPadding: 8
@@ -1339,7 +1340,7 @@ Item {
                 font.pixelSize: 10
                 font.bold: true
                 color: Theme.fg
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
                 Layout.fillWidth: true
                 elide: Text.ElideRight
             }
@@ -1348,7 +1349,7 @@ Item {
                 text: "✕"
                 font.pixelSize: 10
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
 
                 TapHandler {
                     onTapped: root.showStatusToast = false
@@ -1410,7 +1411,7 @@ Item {
                 font.pixelSize: 11
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
         }

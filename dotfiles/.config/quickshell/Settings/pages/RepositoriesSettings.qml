@@ -242,7 +242,7 @@ Item {
             width: parent.width - 24
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 24
 
             // Header Row
@@ -258,14 +258,14 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: "Manage pacman package sources, configure AUR helpers, optimize mirror speed, and add custom repos."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -286,7 +286,7 @@ Item {
                         text: root.loading ? "Loading..." : "Refresh"
                         font.pixelSize: 11
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     HoverHandler {
@@ -340,14 +340,14 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
                             text: "Speed up package downloads. Tests mirrors and saves the 20 fastest HTTPS servers to your mirrorlist."
                             font.pixelSize: 10
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             elide: Text.ElideRight
                             Layout.fillWidth: true
                         }
@@ -369,7 +369,7 @@ Item {
                             font.pixelSize: 11
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler {
@@ -396,7 +396,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Repeater {
@@ -427,11 +427,11 @@ Item {
                                         font.pixelSize: 12
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Rectangle {
-                                        width: statusText.implicitWidth + 10
+                                        implicitWidth: statusText.implicitWidth + 10
                                         height: 16
                                         radius: 8
                                         color: model.enabled ? "#1a3b1a" : "#2d2d2d"
@@ -446,7 +446,7 @@ Item {
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: model.enabled ? Theme.green : Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -457,7 +457,7 @@ Item {
                                     text: root.getRepoDescription(model.name)
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
@@ -552,7 +552,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Rectangle {
@@ -586,7 +586,7 @@ Item {
                                     font.pixelSize: 10
                                     font.bold: true
                                     color: root.aurHelper !== "none" ? "#38bdf8" : Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -600,14 +600,14 @@ Item {
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Text {
                                     text: root.aurHelper !== "none" ? "Configure build and search options for AUR package installations." : "Install yay or paru to enable community package management."
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -637,7 +637,7 @@ Item {
                                         font.pixelSize: 10
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -680,14 +680,14 @@ Item {
                                         font.pixelSize: 11
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
                                         text: "Prompt to clean build directories before installing community packages."
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -778,14 +778,14 @@ Item {
                                         font.pixelSize: 11
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     Text {
                                         text: "Define package properties to perform matching queries against."
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -808,7 +808,7 @@ Item {
 
                                         delegate: Rectangle {
                                             height: 26
-                                            width: pillText.implicitWidth + 16
+                                            implicitWidth: pillText.implicitWidth + 16
                                             radius: 13
                                             color: root.aurSearchProvider === modelData.value ? Theme.redBg : Theme.bgTertiary
                                             border.color: root.aurSearchProvider === modelData.value ? Theme.red : Theme.border
@@ -822,7 +822,7 @@ Item {
                                                 font.pixelSize: 9
                                                 font.bold: true
                                                 color: root.aurSearchProvider === modelData.value ? Theme.fg : Theme.fgMuted
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                             HoverHandler {
@@ -865,7 +865,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 // Custom Repos List / Empty State
@@ -896,7 +896,7 @@ Item {
                                 font.pixelSize: 11
                                 font.bold: true
                                 color: Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.alignment: Qt.AlignHCenter
                             }
 
@@ -904,7 +904,7 @@ Item {
                                 text: "Add external servers or local directories containing packages below."
                                 font.pixelSize: 9
                                 color: Theme.fgDark
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 Layout.alignment: Qt.AlignHCenter
                             }
 
@@ -936,14 +936,14 @@ Item {
                                             font.pixelSize: 11
                                             font.bold: true
                                             color: Theme.fg
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                         Text {
                                             text: model.server
                                             font.pixelSize: 9
                                             color: Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                             elide: Text.ElideRight
                                             Layout.fillWidth: true
                                         }
@@ -965,7 +965,7 @@ Item {
                                             font.pixelSize: 9
                                             font.bold: true
                                             color: delHover.hovered ? Theme.fg : Theme.red
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                         HoverHandler {
@@ -1009,7 +1009,7 @@ Item {
                             font.pixelSize: 12
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         RowLayout {
@@ -1019,13 +1019,14 @@ Item {
                             // Repository Name
                             ColumnLayout {
                                 Layout.fillWidth: true
+                                Layout.preferredWidth: 1
                                 spacing: 4
 
                                 Text {
                                     text: "Repository Name"
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Rectangle {
@@ -1042,7 +1043,7 @@ Item {
                                         anchors.fill: parent
                                         anchors.margins: 8
                                         font.pixelSize: 11
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         color: Theme.fg
                                         clip: true
                                         text: root.customRepoName
@@ -1051,7 +1052,7 @@ Item {
                                         Text {
                                             text: "e.g., archzfs"
                                             font.pixelSize: 11
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                             color: Theme.fgDark
                                             visible: parent.text === ""
                                             anchors.fill: parent
@@ -1074,7 +1075,7 @@ Item {
                                     text: "Server URL / Mirror Path"
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 Rectangle {
@@ -1091,7 +1092,7 @@ Item {
                                         anchors.fill: parent
                                         anchors.margins: 8
                                         font.pixelSize: 11
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         color: Theme.fg
                                         clip: true
                                         text: root.customRepoUrl
@@ -1100,7 +1101,7 @@ Item {
                                         Text {
                                             text: "e.g., http://archzfs.com/$repo/x86_64"
                                             font.pixelSize: 11
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                             color: Theme.fgDark
                                             visible: parent.text === ""
                                             anchors.fill: parent
@@ -1142,7 +1143,7 @@ Item {
                                     font.pixelSize: 10
                                     font.bold: true
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -1232,7 +1233,7 @@ Item {
                 font.pixelSize: 16
                 font.bold: true
                 color: Theme.fg
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Text {
@@ -1240,7 +1241,7 @@ Item {
                 text: root.mirrorOptimizing ? "Reflector is testing speed & ranking the latest 20 HTTPS servers..." : "Writing configuration changes safely to system..."
                 font.pixelSize: 11
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
         }

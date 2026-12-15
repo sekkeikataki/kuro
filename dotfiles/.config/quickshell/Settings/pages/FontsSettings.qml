@@ -203,7 +203,7 @@ Item {
 
             width: parent.width - 48
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             anchors.left: parent.left
             anchors.leftMargin: 24
             spacing: 28
@@ -218,14 +218,14 @@ Item {
                     font.pixelSize: 18
                     font.bold: true
                     color: Theme.fg
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Text {
                     text: "Configure desktop and flatpak typefaces, search and download Google Fonts, or install custom font files."
                     font.pixelSize: 11
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
             }
@@ -256,7 +256,7 @@ Item {
                         text: root.installStatusMessage
                         color: Theme.fg
                         font.pixelSize: 12
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.fillWidth: true
                         elide: Text.ElideRight
                     }
@@ -266,7 +266,7 @@ Item {
                         text: "✕"
                         color: Theme.fgMuted
                         font.pixelSize: 11
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
 
                         TapHandler {
                             onTapped: root.installStatusMessage = ""
@@ -311,7 +311,7 @@ Item {
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -320,7 +320,7 @@ Item {
                             text: "Register individual TTF, OTF, WOFF, or WOFF2 local font files onto your system using Zenity picker overlays."
                             font.pixelSize: 10
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             wrapMode: Text.Wrap
                             Layout.fillWidth: true
                         }
@@ -345,7 +345,7 @@ Item {
                                 font.pixelSize: 10
                                 font.bold: true
                                 color: zenityHover.hovered ? Theme.fg : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             HoverHandler {
@@ -404,7 +404,7 @@ Item {
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: Theme.fg
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                         }
@@ -413,7 +413,7 @@ Item {
                             text: "Expose your custom host fonts directories to sandboxed flatpaks seamlessly, resolving fallback errors."
                             font.pixelSize: 10
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             wrapMode: Text.Wrap
                             Layout.fillWidth: true
                         }
@@ -438,7 +438,7 @@ Item {
                                 font.pixelSize: 10
                                 font.bold: true
                                 color: flatpakHover.hovered ? Theme.fg : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             HoverHandler {
@@ -484,7 +484,7 @@ Item {
                         font.pixelSize: 13
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.fillWidth: true
                     }
 
@@ -492,7 +492,7 @@ Item {
                         text: root.isSearchingGoogle ? "Querying metadata..." : ""
                         font.pixelSize: 10
                         color: Theme.red
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -528,7 +528,7 @@ Item {
                                 Layout.fillWidth: true
                                 color: Theme.fg
                                 font.pixelSize: 12
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 text: root.searchQuery
                                 clip: true
                                 onTextChanged: root.searchQuery = text
@@ -536,7 +536,7 @@ Item {
                                 Text {
                                     text: "Type a Google Font family name (e.g. Poppins, Playfair Display)..."
                                     font.pixelSize: 12
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     color: Theme.fgDark
                                     visible: parent.text === ""
                                     anchors.fill: parent
@@ -578,7 +578,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         HoverHandler {
@@ -629,7 +629,7 @@ Item {
                                         font.pixelSize: 13
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                         Layout.fillWidth: true
                                     }
@@ -646,7 +646,7 @@ Item {
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: Theme.red
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -657,7 +657,7 @@ Item {
                                     text: model.category + " • By " + model.designers
                                     font.pixelSize: 9
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
@@ -704,7 +704,7 @@ Item {
                                         font.pixelSize: 9
                                         font.bold: true
                                         color: cardInstallHover.hovered ? Theme.fg : Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     HoverHandler {
@@ -733,7 +733,7 @@ Item {
                         anchors.centerIn: parent
                         text: "No Google Fonts loaded or connection error."
                         font.pixelSize: 11
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         color: Theme.fgDark
                     }
 
@@ -755,7 +755,7 @@ Item {
                         font.pixelSize: 13
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.fillWidth: true
                     }
 
@@ -786,7 +786,7 @@ Item {
                                 Layout.fillWidth: true
                                 color: Theme.fg
                                 font.pixelSize: 10
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                                 text: root.localSearchQuery
                                 clip: true
                                 onTextChanged: root.localSearchQuery = text
@@ -794,7 +794,7 @@ Item {
                                 Text {
                                     text: "Filter registered fonts..."
                                     font.pixelSize: 10
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     color: Theme.fgDark
                                     visible: parent.text === ""
                                     anchors.fill: parent
@@ -830,7 +830,7 @@ Item {
                         text: "Preview Text:"
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -848,7 +848,7 @@ Item {
                             anchors.margins: 6
                             color: Theme.fg
                             font.pixelSize: 10
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             text: root.activePreviewText
                             clip: true
                             onTextChanged: root.activePreviewText = text
@@ -887,7 +887,7 @@ Item {
                                         font.pixelSize: 12
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         Layout.fillWidth: true
                                     }
 
@@ -895,7 +895,7 @@ Item {
                                         text: "SYSTEM REGISTERED"
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         font.bold: true
                                     }
 
@@ -923,7 +923,7 @@ Item {
                         visible: root.filteredInstalledFonts.length === 0
                         text: "No registered fonts match your filter criteria."
                         font.pixelSize: 11
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         color: Theme.fgDark
                     }
 

@@ -14,7 +14,7 @@ Item {
     property string batteryName: ""
     property int batteryPercentage: 100
     property string batteryStatus: "Full"
-    property real batteryHealth: 98.2 // typical health calculation
+    property real batteryHealth: 0
 
     // Battery Care
     property int chargeLimit: 80
@@ -67,12 +67,14 @@ Item {
     // Check battery details
     Process {
         id: checkBattery
-        command: ["sh", "-c", "if [ -d /sys/class/power_supply/BAT0 ]; then echo 'BAT:BAT0'; cat /sys/class/power_supply/BAT0/capacity; echo 'STATUS'; cat /sys/class/power_supply/BAT0/status; if [ -f /sys/class/power_supply/BAT0/charge_control_limit_max ]; then echo 'LIMIT'; cat /sys/class/power_supply/BAT0/charge_control_limit_max; fi; elif [ -d /sys/class/power_supply/hidpp_battery_0 ]; then echo 'BAT:MOUSE'; cat /sys/class/power_supply/hidpp_battery_0/capacity; echo 'STATUS'; cat /sys/class/power_supply/hidpp_battery_0/status; else echo 'NONE'; fi"]
+        command: ["sh", "-c", "if [ -d /sys/class/power_supply/BAT0 ]; then echo 'BAT:BAT0'; cat /sys/class/power_supply/BAT0/capacity; echo 'STATUS'; cat /sys/class/power_supply/BAT0/status; if [ -f /sys/class/power_supply/BAT0/charge_control_limit_max ]; then echo 'LIMIT'; cat /sys/class/power_supply/BAT0/charge_control_limit_max; fi; if [ -f /sys/class/power_supply/BAT0/charge_full ] && [ -f /sys/class/power_supply/BAT0/charge_full_design ]; then echo 'HEALTH'; cat /sys/class/power_supply/BAT0/charge_full; cat /sys/class/power_supply/BAT0/charge_full_design; fi; elif [ -d /sys/class/power_supply/hidpp_battery_0 ]; then echo 'BAT:MOUSE'; cat /sys/class/power_supply/hidpp_battery_0/capacity; echo 'STATUS'; cat /sys/class/power_supply/hidpp_battery_0/status; else echo 'NONE'; fi"]
         running: true
         stdout: StdioCollector {
             onStreamFinished: {
                 try {
                     let lines = text.trim().split("\n")
+                    root.batteryCareSupported = false
+                    root.batteryHealth = 0
                     if (lines[0].startsWith("BAT:")) {
                         root.hasBattery = true
                         let type = lines[0].split(":")[1]
@@ -84,6 +86,13 @@ Item {
                         if (idx !== -1) {
                             root.batteryCareSupported = true
                             root.chargeLimit = parseInt(lines[idx + 1])
+                        }
+                        let healthIdx = lines.indexOf("HEALTH")
+                        if (healthIdx !== -1) {
+                            let full = parseFloat(lines[healthIdx + 1])
+                            let design = parseFloat(lines[healthIdx + 2])
+                            if (design > 0)
+                                root.batteryHealth = Math.round(full / design * 1000) / 10
                         }
                     } else {
                         root.hasBattery = false
@@ -135,7 +144,7 @@ Item {
             id: pageCol
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 20
 
             Text {
@@ -143,7 +152,7 @@ Item {
                 font.pixelSize: 14
                 font.bold: true
                 color: Theme.fg
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             // BATTERY DASHBOARD CARD
@@ -184,7 +193,7 @@ Item {
                             font.pixelSize: 14
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
@@ -193,17 +202,17 @@ Item {
                                 : "Continuous direct power source. System running cool."
                             font.pixelSize: 11
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                         
                         // Small health indicator if it's laptop battery
                         Text {
                             text: root.hasBattery && root.batteryName.includes("Internal")
-                                ? "Battery Health: " + root.batteryHealth + "% (Optimal)"
-                                : "Desktop Performance Mode Enabled"
+                                ? (root.batteryHealth > 0 ? "Battery Health: " + root.batteryHealth + "%" : "Battery health information unavailable")
+                                : (root.hasBattery ? "Peripheral battery status" : "Desktop Performance Mode Enabled")
                             font.pixelSize: 9
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
 
@@ -213,7 +222,7 @@ Item {
                         font.pixelSize: 28
                         font.bold: true
                         color: root.hasBattery ? Theme.red : Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                         Layout.rightMargin: 16
                     }
                 }
@@ -225,7 +234,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
@@ -241,7 +250,7 @@ Item {
                     anchors.margins: 16
                     spacing: 12
 
-                    Text { text: "System Power Profile"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                    Text { text: "System Power Profile"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
 
                     RowLayout {
                         Layout.fillWidth: true
@@ -263,7 +272,7 @@ Item {
                                     font.pixelSize: 11
                                     font.bold: root.activeProfile === modelData
                                     color: root.activeProfile === modelData ? Theme.fg : Theme.fgDark
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                                 TapHandler {
@@ -284,7 +293,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
@@ -304,11 +313,11 @@ Item {
                         Layout.fillWidth: true
                         ColumnLayout {
                             spacing: 2
-                            Text { text: "Battery Care Charge Limit"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                            Text { text: "Limit maximum charge to preserve chemical cells lifespan"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
+                            Text { text: "Battery Care Charge Limit"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                            Text { text: "Limit maximum charge to preserve chemical cells lifespan"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
                         }
                         Item { Layout.fillWidth: true }
-                        Text { text: root.chargeLimit + "%"; font.pixelSize: 12; font.bold: true; color: Theme.red; font.family: "Outfit" }
+                        Text { text: root.chargeLimit + "%"; font.pixelSize: 12; font.bold: true; color: Theme.red; font.family: Theme.fontFamily }
                     }
 
                     Slider {
@@ -335,7 +344,7 @@ Item {
                                 : "No compatible rechargeable laptop battery limits detected (AC mode Active)."
                             font.pixelSize: 10
                             color: Theme.fgDark
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
                     }
                 }
@@ -347,7 +356,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             Rectangle {
@@ -369,9 +378,9 @@ Item {
                         spacing: 6
                         RowLayout {
                             Layout.fillWidth: true
-                            Text { text: "Turn off display after inactivity"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                            Text { text: "Turn off display after inactivity"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                             Item { Layout.fillWidth: true }
-                            Text { text: root.screenSleepTime + " min"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: "Outfit" }
+                            Text { text: root.screenSleepTime + " min"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: Theme.fontFamily }
                         }
                         Slider {
                             Layout.fillWidth: true
@@ -391,9 +400,9 @@ Item {
                         spacing: 6
                         RowLayout {
                             Layout.fillWidth: true
-                            Text { text: "Suspend system after inactivity"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
+                            Text { text: "Suspend system after inactivity"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
                             Item { Layout.fillWidth: true }
-                            Text { text: root.systemSleepTime + " min"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: "Outfit" }
+                            Text { text: root.systemSleepTime + " min"; font.pixelSize: 11; font.bold: true; color: Theme.red; font.family: Theme.fontFamily }
                         }
                         Slider {
                             Layout.fillWidth: true
@@ -412,8 +421,8 @@ Item {
                         Layout.fillWidth: true
                         ColumnLayout {
                             spacing: 2
-                            Text { text: "Suspend on Lid Close"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: "Outfit" }
-                            Text { text: "Puts the computer to sleep when laptop lid is shut"; font.pixelSize: 10; color: Theme.fgMuted; font.family: "Outfit" }
+                            Text { text: "Suspend on Lid Close"; font.pixelSize: 12; font.bold: true; color: Theme.fg; font.family: Theme.fontFamily }
+                            Text { text: "Puts the computer to sleep when laptop lid is shut"; font.pixelSize: 10; color: Theme.fgMuted; font.family: Theme.fontFamily }
                         }
                         Item { Layout.fillWidth: true }
                         Rectangle {

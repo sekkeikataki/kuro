@@ -603,7 +603,7 @@ Item {
 
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.leftMargin: 20
@@ -637,7 +637,7 @@ Item {
                         text: (root.hasDocker || root.hasPodman || root.hasKvm) ? "Running in Sandbox Demo Mode for testing." : "No Docker, Podman, or KVM engines detected. Running in interactive Demo Mode."
                         font.pixelSize: 11
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Rectangle {
@@ -655,7 +655,7 @@ Item {
                             font.pixelSize: 9
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         TapHandler {
@@ -713,7 +713,7 @@ Item {
                         font.pixelSize: 18
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
@@ -726,7 +726,7 @@ Item {
                         }
                         font.pixelSize: 11
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -759,7 +759,7 @@ Item {
                                 font.pixelSize: 10
                                 font.bold: !root.isDemo
                                 color: !root.isDemo ? Theme.fg : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             TapHandler {
@@ -787,7 +787,7 @@ Item {
                                 font.pixelSize: 10
                                 font.bold: root.isDemo
                                 color: root.isDemo ? Theme.fg : Theme.fgMuted
-                                font.family: "Outfit"
+                                font.family: Theme.fontFamily
                             }
 
                             TapHandler {
@@ -815,7 +815,7 @@ Item {
                     font.pixelSize: 10
                     font.bold: true
                     color: Theme.fgDark
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 // Docker Badge
@@ -842,7 +842,7 @@ Item {
                             text: "Docker"
                             font.pixelSize: 9
                             color: root.hasDocker ? Theme.fg : Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -873,7 +873,7 @@ Item {
                             text: "Podman"
                             font.pixelSize: 9
                             color: root.hasPodman ? Theme.fg : Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -904,7 +904,7 @@ Item {
                             text: "KVM / Virsh"
                             font.pixelSize: 9
                             color: root.hasKvm ? Theme.fg : Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -938,7 +938,7 @@ Item {
                             text: "Refresh"
                             font.pixelSize: 9
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -972,7 +972,7 @@ Item {
                     font.pixelSize: 13
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Rectangle {
@@ -1053,7 +1053,7 @@ Item {
                                     text: "Applying Lifecycle Change..."
                                     font.pixelSize: 10
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -1098,7 +1098,7 @@ Item {
                                         font.pixelSize: 13
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                     }
 
@@ -1106,7 +1106,7 @@ Item {
                                         text: model.image
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                     }
 
@@ -1159,7 +1159,7 @@ Item {
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: model.status === "Running" ? Theme.green : model.status === "Paused" ? Theme.yellow : Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -1186,7 +1186,7 @@ Item {
                                             text: "CPU"
                                             font.pixelSize: 8
                                             color: Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                         Item {
@@ -1198,7 +1198,7 @@ Item {
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: Theme.fg
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -1232,7 +1232,7 @@ Item {
                                             text: "RAM"
                                             font.pixelSize: 8
                                             color: Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                         Item {
@@ -1244,7 +1244,7 @@ Item {
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: Theme.fg
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -1290,7 +1290,7 @@ Item {
                                         text: model.ports ? model.ports : "No port bindings configured"
                                         font.pixelSize: 9
                                         color: Theme.fgDark
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -1303,7 +1303,7 @@ Item {
                                     text: `Created: ${model.created}`
                                     font.pixelSize: 9
                                     color: Theme.fgDark
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -1334,7 +1334,7 @@ Item {
                                         text: model.ports ? model.ports : ""
                                         font.pixelSize: 8
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         visible: model.status === "Running"
                                     }
 
@@ -1456,7 +1456,7 @@ Item {
                     font.pixelSize: 13
                     font.bold: true
                     color: Theme.fgMuted
-                    font.family: "Outfit"
+                    font.family: Theme.fontFamily
                 }
 
                 Rectangle {
@@ -1537,7 +1537,7 @@ Item {
                                     text: "Hypervisor executing task..."
                                     font.pixelSize: 10
                                     color: Theme.fg
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                 }
 
                             }
@@ -1580,7 +1580,7 @@ Item {
                                         font.pixelSize: 13
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                     }
 
@@ -1588,7 +1588,7 @@ Item {
                                         text: "Libvirt Hypervisor VM (QEMU/KVM)"
                                         font.pixelSize: 9
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         elide: Text.ElideRight
                                     }
 
@@ -1640,7 +1640,7 @@ Item {
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: model.state === "Running" ? Theme.green : Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -1666,7 +1666,7 @@ Item {
                                             text: "CPU Pressure"
                                             font.pixelSize: 8
                                             color: Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                         Item {
@@ -1678,7 +1678,7 @@ Item {
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: Theme.fg
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -1711,7 +1711,7 @@ Item {
                                             text: "RAM Allocated"
                                             font.pixelSize: 8
                                             color: Theme.fgMuted
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                         Item {
@@ -1723,7 +1723,7 @@ Item {
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: Theme.fg
-                                            font.family: "Outfit"
+                                            font.family: Theme.fontFamily
                                         }
 
                                     }
@@ -1769,7 +1769,7 @@ Item {
                                         text: "Hypervisor Allocation: 8.0 GB RAM Max"
                                         font.pixelSize: 9
                                         color: Theme.fgDark
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                 }
@@ -1802,7 +1802,7 @@ Item {
                                         text: "QEMU Virtualized Architecture"
                                         font.pixelSize: 8
                                         color: Theme.fgMuted
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                         visible: model.state === "Running"
                                     }
 

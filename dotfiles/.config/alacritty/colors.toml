@@ -1,0 +1,12 @@
+# Managed by Quickshell apply_theme.py (preset: elite-crimson)
+[colors.primary]
+background = "#0a0a0c"
+foreground = "#f4f4f6"
+
+[colors.cursor]
+text = "#0a0a0c"
+cursor = "#ff3333"
+
+[colors.selection]
+text = "#ffffff"
+background = "#591111"

@@ -189,7 +189,7 @@ Item {
 
             width: parent.width
             anchors.top: parent.top
-            anchors.topMargin: 40
+            anchors.topMargin: 8
             spacing: 20
 
             // Header Section
@@ -204,14 +204,14 @@ Item {
                         font.pixelSize: 14
                         font.bold: true
                         color: Theme.fg
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                     Text {
                         text: "Manage user accounts access to hardware, virtualization containers, and administrative roles."
                         font.pixelSize: 10
                         color: Theme.fgMuted
-                        font.family: "Outfit"
+                        font.family: Theme.fontFamily
                     }
 
                 }
@@ -253,7 +253,7 @@ Item {
                             font.pixelSize: 10
                             font.bold: true
                             color: Theme.fg
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                     }
@@ -277,7 +277,7 @@ Item {
             // Elegant Session Warning Banner
             Rectangle {
                 Layout.fillWidth: true
-                height: warningLayout.implicitHeight + 24
+                implicitHeight: warningLayout.implicitHeight + 24
                 radius: 10
                 color: Qt.rgba(Theme.yellow.r, Theme.yellow.g, Theme.yellow.b, 0.08)
                 border.color: Theme.yellow
@@ -316,14 +316,14 @@ Item {
                             font.pixelSize: 11
                             font.bold: true
                             color: Theme.yellow
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                         }
 
                         Text {
                             text: "You have modified group memberships for groups marked with the yellow warning badge. You must log out and log back in, or restart active terminals and system sessions for these permissions to take effect."
                             font.pixelSize: 9
                             color: Theme.fgMuted
-                            font.family: "Outfit"
+                            font.family: Theme.fontFamily
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
                         }
@@ -340,7 +340,7 @@ Item {
                 font.pixelSize: 12
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
             // ListView of Groups
@@ -413,14 +413,14 @@ Item {
                                         font.pixelSize: 12
                                         font.bold: true
                                         color: Theme.fg
-                                        font.family: "Outfit"
+                                        font.family: Theme.fontFamily
                                     }
 
                                     // Restart badge
                                     Rectangle {
                                         visible: model.restart_required
                                         height: 16
-                                        width: restartBadgeText.implicitWidth + 10
+                                        implicitWidth: restartBadgeText.implicitWidth + 10
                                         radius: 4
                                         color: Qt.rgba(Theme.yellow.r, Theme.yellow.g, Theme.yellow.b, 0.1)
                                         border.color: Theme.yellow
@@ -443,7 +443,7 @@ Item {
                                                 font.pixelSize: 8
                                                 font.bold: true
                                                 color: Theme.yellow
-                                                font.family: "Outfit"
+                                                font.family: Theme.fontFamily
                                             }
 
                                         }
@@ -456,7 +456,7 @@ Item {
                                     text: root.getGroupDescription(model.name)
                                     font.pixelSize: 10
                                     color: Theme.fgMuted
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -465,7 +465,7 @@ Item {
                                     text: model.members ? ("Members: " + model.members) : "No members"
                                     font.pixelSize: 8
                                     color: Theme.fgDark
-                                    font.family: "Outfit"
+                                    font.family: Theme.fontFamily
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
@@ -612,7 +612,7 @@ Item {
                 font.pixelSize: 10
                 font.bold: true
                 color: Theme.fg
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
                 Layout.fillWidth: true
                 elide: Text.ElideRight
             }
@@ -621,7 +621,7 @@ Item {
                 text: "✕"
                 font.pixelSize: 10
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
 
                 TapHandler {
                     onTapped: root.showStatusToast = false
@@ -683,7 +683,7 @@ Item {
                 font.pixelSize: 11
                 font.bold: true
                 color: Theme.fgMuted
-                font.family: "Outfit"
+                font.family: Theme.fontFamily
             }
 
         }
