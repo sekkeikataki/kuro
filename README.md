@@ -4,29 +4,29 @@
 
 *Current Release: **Kuro v1.0 — Crimson Glass***
 
-![Kuro Desktop](assets/desktop.jpg)
+![Kuro Desktop](assets/v1/desktop.jpg)
 
 ### Feature Showcase
 
 | Command Palette (`SUPER + D`) | Theme & Shell Studio (`SUPER + I`) |
 | :---: | :---: |
-| ![Command Palette](assets/launcher.jpg) | ![Settings Control Center](assets/settings.jpg) |
+| ![Command Palette](assets/v1/launcher.jpg) | ![Settings Control Center](assets/v1/settings.jpg) |
 
 | Live Theme Switching (`SUPER + Shift + T`) | Control Center (`SUPER + C`) |
 | :---: | :---: |
-| ![Cyber Violet Preset](assets/theme-cyber.jpg) | ![Control Center](assets/control-center.jpg) |
+| ![Cyber Violet Preset](assets/v1/theme-cyber.jpg) | ![Control Center](assets/v1/control-center.jpg) |
 
 | Wallpaper Carousel (`SUPER + W`) | System Monitor |
 | :---: | :---: |
-| ![Wallpaper Carousel](assets/wallpaper-picker.jpg) | ![System Monitor](assets/system-monitor.jpg) |
+| ![Wallpaper Carousel](assets/v1/wallpaper-picker.jpg) | ![System Monitor](assets/v1/system-monitor.jpg) |
 
 | Native PipeWire / IPC MediaOSD | Auto-Hide Glass Dock |
 | :---: | :---: |
-| ![Media OSD](assets/media-osd.jpg) | ![Glass Dock](assets/dock.jpg) |
+| ![Media OSD](assets/v1/media-osd.jpg) | ![Glass Dock](assets/v1/dock.jpg) |
 
-| Power & Session Menu (`SUPER + X`) | Bundled 4K Wallpaper (`assets/kuro-crimson-glass-4k.jpg`) |
+| Power & Session Menu (`SUPER + X`) | Bundled 4K Wallpaper (`assets/v1/kuro-crimson-glass-4k.jpg`) |
 | :---: | :---: |
-| ![Session Menu](assets/session-menu.jpg) | ![Kuro 4K Wallpaper](assets/kuro-crimson-glass-4k.jpg) |
+| ![Session Menu](assets/v1/session-menu.jpg) | ![Kuro 4K Wallpaper](assets/v1/kuro-crimson-glass-4k.jpg) |
 
 ---
 
