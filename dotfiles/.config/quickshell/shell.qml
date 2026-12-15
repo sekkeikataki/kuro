@@ -18,7 +18,9 @@ ShellRoot {
     SettingsWindow {
         id: settingsWindow
     }
-    Launcher {}
+    Launcher {
+        id: launcherWidget
+    }
     WallpaperPicker {}
     WindowOverview {}
     Dock {}
@@ -37,6 +39,16 @@ ShellRoot {
 
         function toggleLauncher(): void {
             ShellState.launcherVisible = !ShellState.launcherVisible;
+        }
+
+        function openLauncherApps(): void {
+            ShellState.launcherVisible = true;
+            launcherWidget.activeTab = "app";
+            launcherWidget.filterResults();
+        }
+
+        function toggleSystemMonitor(): void {
+            ShellState.systemMonitorVisible = !ShellState.systemMonitorVisible;
         }
 
         function toggleControlCenter(): void {

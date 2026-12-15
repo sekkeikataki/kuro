@@ -6,15 +6,27 @@
 
 ![Kuro Desktop](assets/desktop.jpg)
 
-### Showcase
+### Feature Showcase
 
-| Theme & Shell Studio (`SUPER + I`) | Control Center (`SUPER + C`) |
+| Command Palette (`SUPER + D`) | Theme & Shell Studio (`SUPER + I`) |
 | :---: | :---: |
-| ![Settings Control Center](assets/settings.jpg) | ![Control Center](assets/control-center.jpg) |
+| ![Command Palette](assets/launcher.jpg) | ![Settings Control Center](assets/settings.jpg) |
 
-| Wallpaper Carousel (`SUPER + W`) | Session & Power Menu (`SUPER + X`) |
+| Live Theme Switching (`SUPER + Shift + T`) | Control Center (`SUPER + C`) |
 | :---: | :---: |
-| ![Wallpaper Carousel](assets/wallpaper-picker.jpg) | ![Session Menu](assets/session-menu.jpg) |
+| ![Cyber Violet Preset](assets/theme-cyber.jpg) | ![Control Center](assets/control-center.jpg) |
+
+| Wallpaper Carousel (`SUPER + W`) | System Monitor |
+| :---: | :---: |
+| ![Wallpaper Carousel](assets/wallpaper-picker.jpg) | ![System Monitor](assets/system-monitor.jpg) |
+
+| Native PipeWire / IPC MediaOSD | Auto-Hide Glass Dock |
+| :---: | :---: |
+| ![Media OSD](assets/media-osd.jpg) | ![Glass Dock](assets/dock.jpg) |
+
+| Power & Session Menu (`SUPER + X`) | Bundled 4K Wallpaper (`assets/kuro-crimson-glass-4k.jpg`) |
+| :---: | :---: |
+| ![Session Menu](assets/session-menu.jpg) | ![Kuro 4K Wallpaper](assets/kuro-crimson-glass-4k.jpg) |
 
 ---
 
