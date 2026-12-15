@@ -26,6 +26,7 @@ jobs:
 
           files = [
               "dotfiles/.config/swaync/config.json",
+              "dotfiles/.config/quickshell/theme.json",
           ]
           for f in files:
               text = open(f).read()

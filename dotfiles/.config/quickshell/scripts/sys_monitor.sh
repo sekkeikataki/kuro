@@ -54,7 +54,7 @@ if [ -z "$CPU_TEMP_FILE" ]; then
 fi
 
 while true; do
-    read -r cpu user nice system idle iowait irq softirq steal guest guest_nice < /proc/stat
+    read -r _ user nice system idle iowait irq softirq steal _ _ < /proc/stat
     cpu_active=$((user + nice + system + irq + softirq + steal))
     cpu_total=$((cpu_active + idle + iowait))
 
@@ -75,7 +75,7 @@ while true; do
 
     total_mem=1
     avail_mem=1
-    while read -r name value unit; do
+    while read -r name value _; do
         case "$name" in
             MemTotal:) total_mem=$value ;;
             MemAvailable:) avail_mem=$value; break ;;
